@@ -270,7 +270,7 @@ export const workflowNotes = [
     tag: "Relay Vanguard / Warudo / Troubleshooting",
     summary: "무선은 되지만 iTunes에 iPhone이 잠깐 보였다 사라지고 유선 페이셜이 실패했다. 앱 재설치만으로는 복구되지 않았고, Apple USB 드라이버 연결 방식을 바꾼 뒤 iTunes와 RhyLive 유선 동작이 복구됐다.",
     points: [
-      "Apple USB 538.0.0.0 / WinUSB에서 공식 서명된 6.0.9999.69 / USBAAPL64로 변경했다.",
+      "2023년 표기 538.0.0.0 / WinUSB에서 약 6년 이전인 2017년 표기 6.0.9999.69 / USBAAPL64로 바꾼 뒤 정상 동작했다.",
       "Windows 보안 기능은 유지했다. 드라이버 변경 후 복구는 확인됐지만 정확한 내부 실패 원리는 미확정이다.",
       "기존 드라이버 백업, 기기 ID·서명 검증, iTunes 인식과 실제 유선 페이셜 전후 비교를 기록했다."
     ],
