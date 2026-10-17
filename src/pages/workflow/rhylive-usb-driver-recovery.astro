@@ -1,0 +1,88 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+const base = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+---
+<BaseLayout title="RhyLive 유선 페이셜 연결 끊김: Apple USB 드라이버 복구 | Relay Vanguard" description="Windows 11에서 iTunes에 iPhone이 잠깐 보였다 사라지고 Warudo RhyLive 유선 페이셜이 실패한 사례. Apple USB 드라이버 변경 전후와 복구 범위를 기록했다.">
+  <header class="site-header">
+    <a class="brand" href={base}>Yougif</a>
+    <nav aria-label="트러블슈팅 메뉴"><a href={`${base}projects/relay-vanguard/`}>Relay Vanguard</a><a href={`${base}workflow/`}>운영 기록</a><a href="#recovery">복구 순서</a></nav>
+  </header>
+  <main class="workflow-page usb-guide">
+    <section class="section research-hero workflow-hero" aria-labelledby="page-title">
+      <div>
+        <p class="kicker">Relay Vanguard / Troubleshooting · 2026-10-17</p>
+        <h1 id="page-title">무선은 되는데<br />유선 페이셜이 끊긴다면</h1>
+        <p class="lead">Windows 11에서 iPhone이 iTunes에 잠깐 나타났다가 사라졌다. Warudo의 RhyLive 유선 연결도 실패했다. 앱 재설치만으로는 복구되지 않았지만, Apple USB 드라이버 연결 방식을 바꾼 뒤 iTunes 인식과 유선 페이셜이 돌아왔다.</p>
+        <p class="private-note">Warudo 0.15.1 · iTunes 12.13.11.1 · Apple Mobile Device Support 20.0.0.35 · Windows 11 Pro 빌드 26300 · AMD 데스크톱 환경의 단일 복구 사례다.</p>
+      </div>
+    </section>
+    <figure class="section"><img src={`${base}assets/media/rhylive-usb-driver-recovery.svg`} alt="Apple USB 538 WinUSB에서 Apple USB 6.0 USBAAPL64로 바꾼 뒤 유선 연결이 복구된 이번 사례의 전후 비교" width="1200" height="560" style="width:100%;height:auto;border-radius:20px" /></figure>
+    <section class="section research-panel" aria-labelledby="result-title">
+      <div class="section-heading"><p class="kicker">결과</p><h2 id="result-title">바뀐 것은 Apple USB 드라이버</h2></div>
+      <div class="driver-compare">
+        <article class="workflow-note"><div class="note-meta"><strong>변경 전 · 연결 실패</strong></div><h3>Apple USB 538.0.0.0</h3><p><code>appleusb.inf</code> · 2023-06-14</p><p>WinUSB 기반 연결. Windows에는 장치가 정상으로 남아 있어도 iTunes 인식이 유지되지 않았고 RhyLive 유선 연결이 실패했다.</p></article>
+        <article class="workflow-note"><div class="note-meta"><strong>변경 후 · 동작 복구</strong></div><h3>Apple USB 6.0.9999.69</h3><p><code>usbaapl64.inf</code> · 2017-05-19</p><p>USBAAPL64 방식. Apple 공식 설치 파일에서 추출한 드라이버로 바꾼 뒤 iTunes에 iPhone이 표시됐고, 사용자가 RhyLive 유선 동작을 확인했다.</p></article>
+      </div>
+      <div class="workflow-note"><h3>구형이 무조건 더 좋다는 결론은 아니다</h3><p><strong>확정:</strong> 이번 PC에서 드라이버 변경 직후 iTunes 인식과 유선 페이셜이 복구됐다. <strong>유력:</strong> 기존 드라이버 방식과 현재 소프트웨어 구성 사이의 호환 문제다. <strong>미확정:</strong> 드라이버 내부의 정확한 실패 원리와 다른 PC에서도 동일하게 발생하는지는 검증하지 않았다. 원래 드라이버로 되돌려 재현하는 역방향 비교도 하지 않았다.</p></div>
+    </section>
+    <section class="section research-panel" aria-labelledby="evidence-title">
+      <div class="section-heading"><p class="kicker">증상과 근거</p><h2 id="evidence-title">“안 보임”보다 “보였다가 사라짐”이 중요했다</h2></div>
+      <div class="workflow-note-grid">
+        <article class="workflow-note"><h3>Windows와 iTunes의 상태가 달랐다</h3><p>Windows는 Apple USB 장치를 정상으로 표시했지만, iTunes에서는 연결된 기기가 사라졌다. 장치 관리자에서 정상이라고 해서 Apple의 기기 통신 세션까지 정상인 것은 아니었다.</p></article>
+        <article class="workflow-note"><h3>앱보다 앞단의 연결 실패</h3><p>iTunes 로그에는 기기 통신 포트 62078 연결 실패와 연결 해제 오류가 있었다. Warudo 로그도 기기 감지와 앱 연결 실패·해제를 반복했다. 해당 로그들은 발생 시각이 서로 달라 하나의 사건처럼 합치지 않았다.</p></article>
+        <article class="workflow-note"><h3>무선 동작은 별도 확인</h3><p>RhyLive 무선은 정상 동작했다. 얼굴 추적 전체가 고장 난 상황과 USB 연결만 실패하는 상황을 분리해야 했다.</p></article>
+      </div>
+      <article class="workflow-note"><h3>아이폰 연결 실패 로그의 핵심</h3><pre><code>USBMuxConnectByPort failed ... port 62078: Input/output error
+AMDeviceConnect ... 0xe8000084 (kAMDDeviceDisconnectedError)
+Could not start session ... kAMDDeviceDisconnectedError
+Far end closed connection</code></pre><p>장치 이름과 기기 식별자는 생략했다. Windows의 USB 장치 제거 기록도 있었지만, 수동 케이블 재연결과 자동 끊김을 구분할 수 없어 케이블 불량의 증거로 단정하지 않았다.</p></article>
+    </section>
+    <section class="section research-panel" aria-labelledby="security-title">
+      <div class="section-heading"><p class="kicker">보안과 오해</p><h2 id="security-title">바이러스도, 보안 해제 해결법도 아니었다</h2></div>
+      <div class="workflow-note-grid">
+        <article class="workflow-note"><h3>기존 드라이버도 정식 Apple 제품</h3><p>기존 538 드라이버의 공급자는 Apple이며 Microsoft Windows Hardware Compatibility Publisher 서명이 확인됐다. 새로 적용한 드라이버의 INF·SYS·CAT 파일도 유효한 Microsoft 서명이 확인됐다. 악성코드가 원인이라는 증거는 없었다.</p></article>
+        <article class="workflow-note"><h3>Windows 보안 설정 유지</h3><p>메모리 무결성 등 보안 기능은 끄지 않았다. 조회한 최근 코드 무결성·Defender 기록에는 Apple/iTunes 관련 차단이 나오지 않았다. 이것만으로 모든 보안 간섭을 배제할 수는 없지만, 보안 해제 없이 복구됐다.</p></article>
+        <article class="workflow-note"><h3>DLL 경고만으로 파일을 바꾸지 않기</h3><p>로그에 <code>SHLWAPI.dll</code> 로드 경고가 있었지만, 실제 iTunes 프로세스에는 정상 서명된 Windows 시스템 DLL이 로드돼 있었다. 경고 한 줄을 근거로 DLL을 내려받거나 덮어쓰지 않았다.</p></article>
+      </div>
+    </section>
+    <section class="section research-panel" id="recovery" aria-labelledby="recovery-title">
+      <div class="section-heading"><p class="kicker">복구 기록</p><h2 id="recovery-title">재설치와 드라이버 변경은 별개였다</h2></div>
+      <ol class="workflow-loop">
+        <li><span>01</span><strong>연결 상태 분리</strong><p>Windows 장치 인식, iTunes 인식, RhyLive 무선·유선, Warudo 수신 상태를 각각 비교했다. iTunes에서 잠깐 보였다가 사라지는 증상을 기록했다.</p></li>
+        <li><span>02</span><strong>관련 프로그램 재설치</strong><p>iTunes와 Apple Mobile Device Support를 제거하고 Apple 서명이 유효한 공식 설치 파일로 다시 설치했다. USB 지원 구성요소가 빠진 상태를 검출해 별도로 설치했지만, 인식 문제는 남았다.</p></li>
+        <li><span>03</span><strong>현재 드라이버 백업</strong><p>실제 사용 중인 Apple USB 패키지를 내보내 원복 경로를 확보했다. 기기 식별자와 지원 하드웨어 ID를 대조했다. 컴퓨터 전체의 USB 드라이버를 삭제하지 않았다.</p></li>
+        <li><span>04</span><strong>서명된 Apple 드라이버로 비교</strong><p>Apple 공식 iTunes 12.10.11.2 설치 파일에서 USB 드라이버만 추출했다. 구형 iTunes 본체는 설치하지 않았다. 서명과 지원 기기 ID를 검증한 뒤 해당 아이폰에 USBAAPL64 드라이버를 적용했다.</p></li>
+        <li><span>05</span><strong>실제 동작 검증</strong><p>장치 상태 정상, USBAAPL64 서비스 바인딩, Apple 연결 서비스 실행을 확인했다. iTunes에서 아이폰 표시를 확인했고, 사용자가 RhyLive 유선 연결 성공을 확인했다. 장기간 안정성은 별도 관찰이 필요하다.</p></li>
+      </ol>
+      <p class="private-note">현재 iTunes 설치 파일이 재설치한 것은 앱과 연결 지원 구성요소였다. 이미 Windows에 남아 있던 USB 드라이버 바인딩까지 바뀐 것은 아니었다. 따라서 “재설치했으니 드라이버도 바뀌었을 것”이라고 가정하면 안 된다.</p>
+    </section>
+    <section class="section research-panel" aria-labelledby="next-title">
+      <div class="section-heading"><p class="kicker">다음에 같은 증상이 생기면</p><h2 id="next-title">버전보다 실제 드라이버와 전후 결과를 본다</h2></div>
+      <div class="workflow-note"><ul>
+        <li>무선은 되는데 유선만 실패하고 iTunes에서도 기기가 사라지는 경우, RhyLive 그래프 변경보다 USB 연결 계층부터 분리한다.</li>
+        <li>Windows가 기기를 정상으로 표시해도 iTunes의 연결 유지 여부를 따로 본다.</li>
+        <li>드라이버 교체는 원복 가능한 <strong>진단용 비교 테스트</strong>로 시작한다. 서명·기기 ID·현재 드라이버 백업 없이 특정 버전을 강제 적용하지 않는다.</li>
+        <li>이번 글의 버전을 모든 PC에 권장하지 않는다. 업데이트 후 재발하면 실제 연결된 INF·버전·서비스가 바뀌었는지부터 비교한다. Windows Update나 보안 기능을 일괄 중지하지 않는다.</li>
+        <li>USB 장치 자체가 계속 사라진다면 케이블·포트 비교도 별도로 진행한다. iTunes에 안 보인다는 사실 하나로 하드웨어 불량을 확정하지 않는다.</li>
+      </ul></div>
+      <p>iTunes 인식이 유지되는데 Warudo 시작 직후에만 실패하는 별도 증상은 <a href={`${base}workflow/rhylive-startup-recovery/`}>RhyLive 시작 수신기 복구 기록</a>을 참고한다. 이번 USB 드라이버 사례와 같은 원인으로 취급하지 않는다.</p>
+    </section>
+    <section class="section research-panel" aria-labelledby="sources-title">
+      <div class="section-heading"><p class="kicker">참고 자료</p><h2 id="sources-title">공식 문서와 사용자 사례 구분</h2></div>
+      <div class="workflow-note"><ul>
+        <li><a href="https://docs.warudo.app/ko/docs/mocap/rhylive">Warudo 공식 RhyLive 문서</a>: 유선 실행 순서와 iTunes 설치 관련 안내. 538 드라이버 결함을 공식 확정한 문서는 아니다.</li>
+        <li><a href="https://support.apple.com/en-us/102347">Apple 공식 연결 서비스 재시작 안내</a>: 기기 미인식 시 연결 서비스를 점검하는 근거.</li>
+        <li><a href="https://learn.microsoft.com/en-us/windows-hardware/drivers/devtest/pnputil-command-syntax">Microsoft PnPUtil 공식 문서</a>: 드라이버 목록·백업·설치와 우선순위 동작.</li>
+        <li><a href="https://steamcommunity.com/app/2079120/discussions/0/7439433895932505913/">Warudo 개발자 답변, 2023년</a>: 무선은 되지만 유선이 실패하는 보고에 앱 실행 순서를 안내했다. 해결 확인이 없어 참고 정황으로만 사용했다.</li>
+        <li><a href="https://www.reddit.com/r/sideloadly/comments/1uzcspy/finally_fixed_iphone_not_showing_up_in_itunes_on/">Windows 사용자 복구 사례, 2026년</a>: 538 드라이버에서 USBAAPL64로 전환해 인식이 복구됐다는 작성자 보고. 현재 PC와 모든 버전·조건이 같지는 않으며, 최종 판단은 로컬 전후 결과에 근거했다.</li>
+      </ul></div>
+    </section>
+  </main>
+</BaseLayout>
+<style>
+  .driver-compare { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-bottom:1rem; }
+  .usb-guide code { overflow-wrap:anywhere; }
+  .usb-guide pre { overflow-x:auto; max-width:100%; padding:1rem; border-radius:12px; background:#080f1b; font-size:.82rem; line-height:1.65; }
+  .usb-guide li { margin-block:.6rem; }
+  @media(max-width:700px){ .driver-compare { grid-template-columns:1fr; } }
+</style>

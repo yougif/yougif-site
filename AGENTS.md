@@ -40,3 +40,10 @@ npm run build
 npm run validate
 # Scan for forbidden strings, real-name material, and professional career terms.
 ```
+
+## Latest content handoff — 2026-10-17
+
+- Added the RhyLive USB driver recovery article at `/workflow/rhylive-usb-driver-recovery/`, its original SVG cover, a Workflow card, a Relay Vanguard troubleshooting section, and a related link from the startup recovery guide.
+- Local evidence: iTunes reinstall did not restore recognition; switching Apple USB 538.0.0.0 / WinUSB to Apple-signed 6.0.9999.69 / USBAAPL64 restored iTunes recognition and the user confirmed wired tracking. Exact internal mechanism and long-term stability remain unconfirmed. Security settings were preserved.
+- Validation passed: Cloudflare build, site validation, and diff whitespace checks. No device identifiers or personal filesystem paths are included in the new article.
+- Publish this change to the `yougif` Cloudflare Pages project. Keep the professional site and unrelated identity out of this repo.
