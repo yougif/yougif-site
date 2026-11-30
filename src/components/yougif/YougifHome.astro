@@ -1,0 +1,1922 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { copy, localeMeta, locales, type Locale } from "../../data/yougif-i18n";
+import { channelBase, clipBase, galleryBase, heroBase, relayTeam, trackBase } from "../../data/yougif-home";
+
+type Props = { locale: Locale };
+const { locale } = Astro.props as Props;
+const t = copy[locale];
+const meta = localeMeta[locale];
+
+const base = import.meta.env.BASE_URL.endsWith("/")
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+const siteScript = `${base}scripts/site.js`;
+const hrefFor = (target: Locale) => `${base}${localeMeta[target].path}`;
+const alternates = locales.map((target) => ({
+  hreflang: localeMeta[target].htmlLang,
+  href: `${base}${localeMeta[target].path}`
+}));
+
+const chzzk = channelBase[0];
+const youtube = channelBase[2];
+const xChannel = channelBase[3];
+const galleryTeamImage = galleryBase[3];
+---
+<BaseLayout
+  title={t.title}
+  description={t.description}
+  lang={meta.htmlLang}
+  ogLocale={meta.ogLocale}
+  alternates={alternates}
+  image="/assets/media/yg/pubg-hero.webp"
+>
+  <div class="yg">
+    <header class="yg-header">
+      <a class="yg-brand" href="#top" aria-label={`${t.hero.a11y.creatorName} — home`}>
+        <span class="yg-brand-lat">YOUGIF</span>
+        <span class="yg-brand-kr">{t.hero.korean}</span>
+      </a>
+      <nav class="yg-nav" aria-label={t.navAria}>
+        {t.nav.map((item) => (
+          <a href={item.href}><em>{item.no}</em>{item.label}</a>
+        ))}
+      </nav>
+      <div class="yg-lang" role="group" aria-label={t.langSwitchAria}>
+        {locales.map((target) => (
+          <a
+            href={hrefFor(target)}
+            class={target === locale ? "is-active" : ""}
+            hreflang={localeMeta[target].htmlLang}
+            aria-current={target === locale ? "page" : undefined}
+            title={localeMeta[target].switchLabel}
+          >
+            {localeMeta[target].label}
+          </a>
+        ))}
+      </div>
+      <a class="yg-header-cta" href={chzzk.href} target="_blank" rel="noopener">
+        {t.headerCta}<span aria-hidden="true">↗</span>
+      </a>
+    </header>
+
+    <main id="top">
+      <section class="yg-hero" aria-labelledby="hero-title">
+        <div class="yg-hero-glow" aria-hidden="true"></div>
+        <div class="yg-hero-copy">
+          <p class="yg-eyebrow"><span class="yg-dot" aria-hidden="true"></span>{t.hero.eyebrow}<span class="yg-sep">/</span>{t.hero.region}</p>
+          <h1 id="hero-title">
+            <span class="yg-h1-kr">{t.hero.korean}</span>
+            <span class="yg-h1-lat">{t.hero.latin}</span>
+          </h1>
+          <p class="yg-hero-line">{t.hero.line.pre}<em class="ember">{t.hero.line.ember}</em>{t.hero.line.mid}<em class="ice">{t.hero.line.ice}</em>{t.hero.line.post}</p>
+          <p class="yg-hero-lead">{t.hero.lead}</p>
+          <div class="yg-hero-actions">
+            <a class="yg-btn yg-btn--live" href={chzzk.href} target="_blank" rel="noopener">
+              {t.hero.ctaLive}<span aria-hidden="true">↗</span>
+            </a>
+            <a class="yg-btn yg-btn--ghost" href={youtube.href} target="_blank" rel="noopener">{t.hero.ctaYoutube}</a>
+            <a class="yg-btn yg-btn--text" href={xChannel.href} target="_blank" rel="noopener">
+              {t.hero.ctaX} <span class="yg-handle">{t.hero.ctaXHandle}</span>
+            </a>
+          </div>
+          <div class="yg-track-pills" aria-label={t.hero.trackPillsAria}>
+            {trackBase.map((track, index) => (
+              <a class={`yg-track-pill yg-track-pill--${track.accent}`} href={`#track-${track.id}`}>
+                <span>TRACK {track.no}</span>
+                <strong>{t.tracks.items[index].title}</strong>
+              </a>
+            ))}
+            <a class="yg-track-pill yg-track-pill--team" href={relayTeam.site} target="_blank" rel="noopener">
+              <span>{t.hero.teamPillLabel}</span>
+              <strong>{t.hero.teamPillValue} ↗</strong>
+            </a>
+          </div>
+        </div>
+
+        <figure class="yg-monitor">
+          <div class="yg-monitor-frame">
+            <div class="yg-monitor-bar" aria-hidden="true">
+              <span class="yg-monitor-dots"><i></i><i></i><i></i></span>
+              <span class="yg-monitor-label">{t.hero.agendaNote}</span>
+              <span class="yg-monitor-res">{t.hero.monitorRes}</span>
+            </div>
+            <img src={heroBase.image} alt={t.hero.imageAlt} width="1600" height="900" fetchpriority="high" />
+          </div>
+          <figcaption class="yg-creator-chip">
+            <img src={heroBase.portrait} alt="" width="395" height="315" loading="lazy" />
+            <span>
+              <strong>{t.hero.korean}</strong>
+              <em>{t.hero.role}</em>
+            </span>
+          </figcaption>
+        </figure>
+
+        <div class="yg-hero-facts">
+          {t.facts.map((fact) => (
+            <div>
+              <span class="yg-fact-label">{fact.label}</span>
+              <strong>{fact.value}</strong>
+              <em>{fact.note}</em>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="yg-section yg-tracks" id="projects" aria-labelledby="tracks-title">
+        <header class="yg-sec-head">
+          <span class="yg-sec-index" aria-hidden="true">01</span>
+          <p class="yg-kicker">{t.tracks.kicker}</p>
+          <h2 id="tracks-title">{t.tracks.titleA}<br />{t.tracks.titleB}</h2>
+          <p class="yg-sec-lead">{t.tracks.lead}</p>
+        </header>
+
+        <div class="yg-track-list">
+          {trackBase.map((project, index) => {
+            const item = t.tracks.items[index];
+            return (
+              <article class={`yg-track project-card yg-track--${project.accent}`} id={`track-${project.id}`}>
+                <div class="yg-track-media">
+                  <div class="yg-track-shot">
+                    <img src={project.image} alt={item.imageAlt} width="1600" height="900" loading="lazy" />
+                    <span class="yg-track-badge">TRACK {project.no}</span>
+                  </div>
+                  <p class="yg-track-caption">{item.imageNote}</p>
+                </div>
+                <div class="yg-track-body">
+                  <p class="yg-track-kicker">{item.kicker}</p>
+                  <h3>
+                    {item.title}
+                    <span>{item.titleEn}</span>
+                  </h3>
+                  <p class="yg-track-lead">{item.lead}</p>
+                  <ul class="yg-track-points">
+                    {item.points.map((point) => (
+                      <li>
+                        <strong>{point.title}</strong>
+                        <span>{point.body}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <div class="yg-track-actions">
+                    <a class={`yg-btn yg-btn--solid yg-btn--${project.accent}`} href={project.primaryHref} target="_blank" rel="noopener">
+                      {item.primary}<span aria-hidden="true">↗</span>
+                    </a>
+                    {item.secondary.map((label, linkIndex) => (
+                      <a class="yg-chip" href={project.secondaryHrefs[linkIndex]} target="_blank" rel="noopener">{label}</a>
+                    ))}
+                  </div>
+                  <a class="yg-track-detail" href={project.href} aria-label={`${item.title} — ${t.tracks.detail}`}>
+                    {t.tracks.detail} <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      <section class="yg-section yg-clips" id="automation" aria-labelledby="clips-title">
+        <header class="yg-sec-head">
+          <span class="yg-sec-index" aria-hidden="true">02</span>
+          <p class="yg-kicker">{t.clips.kicker}</p>
+          <h2 id="clips-title">{t.clips.titleA}<br />{t.clips.titleB}</h2>
+          <p class="yg-sec-lead">{t.clips.lead}</p>
+        </header>
+
+        <div class="yg-reels">
+          {clipBase.map((reel, index) => {
+            const item = t.clips.items[index];
+            return (
+              <a class="yg-reel" href={reel.href} target="_blank" rel="noopener" aria-label={t.clips.linkAria(item.title)}>
+                <img src={reel.image} alt="" width="640" height="1138" loading="lazy" />
+                <span class="yg-reel-tag">{reel.tag}</span>
+                <span class="yg-reel-play" aria-hidden="true">▶</span>
+                <span class="yg-reel-text">
+                  <strong>{item.title}</strong>
+                  <em>{item.meta}</em>
+                </span>
+              </a>
+            );
+          })}
+        </div>
+
+        <div class="yg-reel-foot">
+          <p>{t.clips.foot}</p>
+          <a class="yg-textlink" href={`${youtube.href}/shorts`} target="_blank" rel="noopener">
+            {t.clips.all} <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="yg-section yg-gallery-section" id="gallery" aria-labelledby="gallery-title">
+        <header class="yg-sec-head">
+          <span class="yg-sec-index" aria-hidden="true">03</span>
+          <p class="yg-kicker">{t.gallery.kicker}</p>
+          <h2 id="gallery-title">{t.gallery.titleA}<br />{t.gallery.titleB}</h2>
+          <p class="yg-sec-lead">{t.gallery.lead}</p>
+        </header>
+
+        <div class="gallery-grid">
+          {galleryBase.map((still, index) => {
+            const item = t.gallery.items[index];
+            return (
+              <button
+                class={still.fit === "contain" ? "gallery-item is-contain" : "gallery-item"}
+                type="button"
+                data-lightbox-src={still.src}
+                data-lightbox-alt={item.alt}
+              >
+                <img src={still.src} alt={item.alt} loading="lazy" />
+                <span class="yg-still-text">
+                  <strong>{item.label}</strong>
+                  <em>{item.note}</em>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      <section class="yg-section yg-routine" id="workflow" aria-labelledby="routine-title">
+        <header class="yg-sec-head">
+          <span class="yg-sec-index" aria-hidden="true">04</span>
+          <p class="yg-kicker">{t.routine.kicker}</p>
+          <h2 id="routine-title">{t.routine.titleA}<br />{t.routine.titleB}</h2>
+          <p class="yg-sec-lead">{t.routine.lead}</p>
+        </header>
+
+        <ol class="flow-list yg-flow">
+          {t.routine.steps.map((step) => (
+            <li>
+              <span>{step.no}</span>
+              <strong>{step.title}</strong>
+              <p>{step.body}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="yg-section yg-channels" id="links" aria-labelledby="channels-title">
+        <header class="yg-sec-head">
+          <span class="yg-sec-index" aria-hidden="true">05</span>
+          <p class="yg-kicker">{t.channels.kicker}</p>
+          <h2 id="channels-title">{t.channels.titleA}<br />{t.channels.titleB}</h2>
+          <p class="yg-sec-lead">{t.channels.lead}</p>
+        </header>
+
+        <div class="yg-channel-grid">
+          {channelBase.map((channel, index) => {
+            const item = t.channels.items[index];
+            return (
+              <a class={`yg-channel yg-channel--${channel.id}`} href={channel.href} target="_blank" rel="noopener" style={`--accent:${channel.accent}`}>
+                <span class="yg-channel-role">{channel.role}</span>
+                <strong>{item.name}</strong>
+                <em>{channel.handle}</em>
+                <span class="yg-channel-note">{item.note}</span>
+                <span class="yg-channel-arrow" aria-hidden="true">↗</span>
+              </a>
+            );
+          })}
+        </div>
+
+        <div class="yg-team-card">
+          <div class="yg-team-copy">
+            <p class="yg-kicker">{t.channels.team.kicker}</p>
+            <h3>{t.channels.team.title}</h3>
+            <p>{t.channels.team.body}</p>
+            <div class="yg-team-actions">
+              <a class="yg-btn yg-btn--solid yg-btn--ice" href={relayTeam.site} target="_blank" rel="noopener">
+                {t.channels.team.primary}<span aria-hidden="true">↗</span>
+              </a>
+              <a class="yg-chip" href={relayTeam.discord} target="_blank" rel="noopener">{t.channels.team.secondary}</a>
+            </div>
+          </div>
+          <div class="yg-team-visual">
+            <img src={galleryTeamImage.src} alt={t.channels.team.imageAlt} width="1400" height="788" loading="lazy" />
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="yg-footer">
+      <div class="yg-footer-mark" aria-hidden="true">YOUGIF</div>
+      <div class="yg-footer-row">
+        <p>{t.footer.copyright}</p>
+        <nav aria-label={t.footer.navAria}>
+          <a href="#links">{t.footer.links.channels}</a>
+          <a href={relayTeam.site} target="_blank" rel="noopener">{t.footer.links.relay}</a>
+          <a href={`${base}workflow/`}>{t.footer.links.workflow}</a>
+          <a href="https://www.twitch.tv/yougifu" target="_blank" rel="noopener">{t.footer.links.twitch}</a>
+          <a href="https://www.instagram.com/vrc_yougif/" target="_blank" rel="noopener">{t.footer.links.instagram}</a>
+        </nav>
+        <p class="yg-footer-note">{t.footer.note}</p>
+      </div>
+    </footer>
+  </div>
+
+  <div class="modal" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label={t.lightbox.aria}>
+    <div class="modal-panel lightbox-panel">
+      <button class="close-button" type="button" data-close-lightbox aria-label={t.lightbox.close}>×</button>
+      <img id="lightbox-image" alt="" />
+    </div>
+  </div>
+
+  <script src={siteScript} is:inline></script>
+</BaseLayout>
+
+<style>
+  .yg {
+    --paper: #05060a;
+    --panel: #0a0d13;
+    --panel-2: #0f141c;
+    --line: rgba(255, 255, 255, 0.09);
+    --line-strong: rgba(255, 255, 255, 0.16);
+    --text: #f4f6fa;
+    --muted: #98a3b3;
+    --ember: #ff6a1a;
+    --ember-soft: #ffb066;
+    --ice: #7cb7ff;
+    --ice-soft: #cfe3ff;
+    --wrap: min(1240px, 100% - 2 * clamp(1.1rem, 4vw, 3.5rem));
+    position: relative;
+    isolation: isolate;
+    background:
+      radial-gradient(120% 90% at 12% -10%, rgba(255, 106, 26, 0.14), transparent 55%),
+      radial-gradient(90% 70% at 92% 8%, rgba(47, 107, 255, 0.12), transparent 58%),
+      linear-gradient(180deg, #07080d 0%, var(--paper) 40%, #04050a 100%);
+    color: var(--text);
+    font-family: "Inter YG", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+      "Apple SD Gothic Neo", "Pretendard", "Roboto", "Malgun Gothic", "Noto Sans KR", Arial, sans-serif;
+  }
+
+  :global(html[lang="ja"]) .yg {
+    --yg-wb: normal;
+  }
+
+  .yg ::selection {
+    background: rgba(255, 106, 26, 0.32);
+  }
+
+  .yg main {
+    display: block;
+  }
+
+  /* ---------------------------------------------------------------- header */
+
+  .yg-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    gap: clamp(0.8rem, 3vw, 2.4rem);
+    width: 100%;
+    padding: 0.95rem max(clamp(1.1rem, 4vw, 3.5rem), calc((100% - 1240px) / 2));
+    border-bottom: 1px solid var(--line);
+    background: linear-gradient(180deg, rgba(5, 6, 10, 0.94), rgba(5, 6, 10, 0.72));
+    backdrop-filter: blur(18px);
+  }
+
+  .yg-brand {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.55rem;
+    margin-right: auto;
+    white-space: nowrap;
+  }
+
+  .yg-brand-lat {
+    font-family: "Oswald YG", "Inter YG", "Inter", sans-serif;
+    font-weight: 700;
+    font-size: 1.28rem;
+    letter-spacing: 0.16em;
+    line-height: 1;
+  }
+
+  .yg-brand-kr {
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .yg-nav {
+    display: flex;
+    gap: clamp(0.5rem, 2vw, 1.3rem);
+  }
+
+  .yg-nav a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.32rem;
+    padding: 0.3rem 0;
+    color: #b9c2d0;
+    font-size: 0.84rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: color 0.18s ease;
+  }
+
+  .yg-nav a em {
+    color: rgba(255, 255, 255, 0.32);
+    font-family: "Oswald YG", "Inter YG", sans-serif;
+    font-style: normal;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+  }
+
+  .yg-nav a:hover,
+  .yg-nav a:focus-visible {
+    color: #fff;
+  }
+
+  .yg-header-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.52rem 0.95rem;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--ember), #ff3d1f);
+    box-shadow: 0 8px 24px rgba(255, 90, 26, 0.28);
+    color: #fff;
+    font-size: 0.82rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .yg-lang {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .yg-lang a {
+    padding: 0.28rem 0.5rem;
+    border-radius: 999px;
+    color: #8e99ab;
+    font-family: "Oswald YG", "Inter YG", "Inter", sans-serif;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    line-height: 1;
+    transition: color 0.16s ease, background 0.16s ease;
+  }
+
+  .yg-lang a:hover,
+  .yg-lang a:focus-visible {
+    color: #fff;
+  }
+
+  .yg-lang a.is-active {
+    background: rgba(255, 255, 255, 0.1);
+    color: #fff;
+  }
+
+  .yg-header-cta:hover,
+  .yg-header-cta:focus-visible {
+    background: linear-gradient(135deg, #ff7c33, #ff4a24);
+  }
+
+  /* ------------------------------------------------------------------ hero */
+
+  .yg-hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+    align-items: center;
+    gap: clamp(2rem, 4.5vw, 4.5rem);
+    width: var(--wrap);
+    margin: 0 auto;
+    min-height: clamp(540px, 78svh, 820px);
+    padding: clamp(2.6rem, 6vw, 5rem) 0 clamp(1.6rem, 3vw, 2.4rem);
+  }
+
+  .yg-hero-glow {
+    position: absolute;
+    z-index: -1;
+    left: -18%;
+    bottom: -30%;
+    width: 70%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 106, 26, 0.2), transparent 62%);
+    filter: blur(10px);
+    pointer-events: none;
+  }
+
+  .yg-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0 0 clamp(1.1rem, 2vw, 1.5rem);
+    color: #b3bdcb;
+    font-family: "Oswald YG", "Inter YG", "Inter", sans-serif;
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+  }
+
+  .yg-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ember);
+    box-shadow: 0 0 0 4px rgba(255, 106, 26, 0.14);
+  }
+
+  .yg-sep {
+    color: rgba(255, 255, 255, 0.22);
+  }
+
+  .yg-h1-kr {
+    display: block;
+    color: #dfe5ef;
+    font-size: clamp(1.05rem, 1.7vw, 1.35rem);
+    font-weight: 700;
+    letter-spacing: 0.42em;
+    margin-bottom: 0.5rem;
+  }
+
+  .yg-h1-lat {
+    display: block;
+    font-family: "Oswald YG", "Inter YG", "Inter", sans-serif;
+    font-size: clamp(4.4rem, 10vw, 8rem);
+    font-weight: 600;
+    letter-spacing: 0.015em;
+    line-height: 0.86;
+    background: linear-gradient(150deg, #ffffff 18%, #cfd7e4 58%, #8e99ab 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .yg-hero-line {
+    margin: clamp(1.1rem, 2.2vw, 1.6rem) 0 0;
+    font-size: clamp(1.28rem, 2.3vw, 1.85rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.32;
+  }
+
+  .yg-hero-line em {
+    font-style: normal;
+  }
+
+  .yg-hero-line .ember {
+    color: #ff8a3d;
+  }
+
+  .yg-hero-line .ice {
+    color: #93c4ff;
+  }
+
+  .yg-hero-lead {
+    max-width: 34rem;
+    margin: 0.85rem 0 0;
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.75;
+    word-break: var(--yg-wb, keep-all);
+  }
+
+  .yg-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    margin-top: clamp(1.5rem, 3vw, 2.2rem);
+  }
+
+  .yg-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 2.9rem;
+    padding: 0.72rem 1.3rem;
+    border-radius: 999px;
+    font-size: 0.94rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .yg-btn:hover,
+  .yg-btn:focus-visible {
+    transform: translateY(-1px);
+  }
+
+  .yg-btn--live {
+    background: linear-gradient(135deg, var(--ember), #ff3d1f);
+    box-shadow: 0 14px 34px rgba(255, 80, 20, 0.32);
+    color: #fff;
+  }
+
+  .yg-btn--live:hover {
+    box-shadow: 0 18px 40px rgba(255, 80, 20, 0.42);
+  }
+
+  .yg-btn--ghost {
+    border: 1px solid var(--line-strong);
+    background: rgba(255, 255, 255, 0.03);
+    color: #e8edf6;
+  }
+
+  .yg-btn--ghost:hover {
+    border-color: rgba(255, 255, 255, 0.32);
+    background: rgba(255, 255, 255, 0.07);
+  }
+
+  .yg-btn--text {
+    padding-inline: 0.5rem;
+    color: #cfd7e4;
+  }
+
+  .yg-handle {
+    color: var(--muted);
+    font-weight: 500;
+    font-size: 0.85em;
+  }
+
+  .yg-btn--solid {
+    color: #0a0b0f;
+  }
+
+  .yg-btn--ember {
+    background: linear-gradient(135deg, var(--ember-soft), var(--ember));
+    box-shadow: 0 12px 30px rgba(255, 106, 26, 0.24);
+  }
+
+  .yg-btn--ice {
+    background: linear-gradient(135deg, var(--ice-soft), var(--ice));
+    box-shadow: 0 12px 30px rgba(80, 140, 255, 0.24);
+  }
+
+  .yg-track-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-top: clamp(1.5rem, 3vw, 2rem);
+  }
+
+  .yg-track-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.5rem 0.85rem 0.5rem 0.65rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.02);
+    transition: border-color 0.18s ease, background 0.18s ease;
+  }
+
+  .yg-track-pill span {
+    color: #8e99ab;
+    font-family: "Oswald YG", "Inter YG", sans-serif;
+    font-size: 0.66rem;
+    letter-spacing: 0.16em;
+  }
+
+  .yg-track-pill strong {
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+
+  .yg-track-pill::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  .yg-track-pill--ember::before {
+    color: var(--ember);
+  }
+
+  .yg-track-pill--ice::before {
+    color: var(--ice);
+  }
+
+  .yg-track-pill--team::before {
+    color: #cfd7e4;
+    box-shadow: 0 0 0 3px rgba(124, 183, 255, 0.14);
+  }
+
+  .yg-track-pill:hover,
+  .yg-track-pill:focus-visible {
+    border-color: var(--line-strong);
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  /* --------------------------------------------------------------- monitor */
+
+  .yg-monitor {
+    position: relative;
+    margin: 0;
+    perspective: 1400px;
+  }
+
+  .yg-monitor-frame {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 16px;
+    background: var(--panel);
+    box-shadow:
+      0 40px 90px rgba(0, 0, 0, 0.6),
+      0 0 0 1px rgba(255, 255, 255, 0.03),
+      0 24px 80px rgba(255, 106, 26, 0.14);
+    transform: rotate(-1.1deg);
+    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .yg-monitor:hover .yg-monitor-frame {
+    transform: rotate(0deg) translateY(-2px);
+  }
+
+  .yg-monitor-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    background: linear-gradient(180deg, #0e131b, #0a0e15);
+    color: #9aa5b5;
+    font-family: "Oswald YG", "Inter YG", "Inter", sans-serif;
+    font-size: 0.66rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .yg-monitor-dots {
+    display: inline-flex;
+    gap: 4px;
+  }
+
+  .yg-monitor-dots i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  .yg-monitor-dots i:first-child {
+    background: rgba(255, 106, 26, 0.8);
+  }
+
+  .yg-monitor-label {
+    margin-right: auto;
+  }
+
+  .yg-monitor-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .yg-creator-chip {
+    position: absolute;
+    left: -1.1rem;
+    bottom: -1.4rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 0.95rem 0.5rem 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 999px;
+    background: rgba(8, 11, 17, 0.92);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(12px);
+  }
+
+  .yg-creator-chip img {
+    width: 2.6rem;
+    height: 2.6rem;
+    object-fit: cover;
+    border-radius: 50%;
+    background: #14171f;
+  }
+
+  .yg-creator-chip strong {
+    display: block;
+    font-size: 0.86rem;
+    font-weight: 700;
+  }
+
+  .yg-creator-chip em {
+    display: block;
+    color: var(--muted);
+    font-size: 0.68rem;
+    font-style: normal;
+  }
+
+  .yg-hero-facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-column: 1 / -1;
+    gap: clamp(1rem, 3vw, 2.5rem);
+    margin-top: clamp(2rem, 4vw, 3.2rem);
+    padding-top: 1.35rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .yg-hero-facts div {
+    display: grid;
+    gap: 0.18rem;
+  }
+
+  .yg-fact-label {
+    color: #7f8a9a;
+    font-family: "Oswald YG", "Inter YG", sans-serif;
+    font-size: 0.66rem;
+    letter-spacing: 0.2em;
+  }
+
+  .yg-hero-facts strong {
+    font-size: clamp(0.98rem, 1.5vw, 1.12rem);
+    font-weight: 700;
+  }
+
+  .yg-hero-facts em {
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-style: normal;
+  }
+
+  /* -------------------------------------------------------------- sections */
+
+  .yg-section {
+    width: var(--wrap);
+    margin: 0 auto;
+    padding: clamp(3.4rem, 7vw, 6.5rem) 0;
+    border-top: 1px solid var(--line);
+    scroll-margin-top: 84px;
+  }
+
+  .yg-section:last-of-type {
+    padding-bottom: clamp(3rem, 6vw, 5rem);
+  }
+
+  .yg-sec-head {
+    position: relative;
+    margin-bottom: clamp(1.8rem, 4vw, 2.8rem);
+  }
+
+  .yg-sec-index {
+    position: absolute;
+    top: -1.4rem;
+    right: 0;
+    color: rgba(255, 255, 255, 0.05);
+    font-family: "Oswald YG", "Inter YG", sans-serif;
+    font-size: clamp(4rem, 9vw, 8rem);
+    font-weight: 600;
+    line-height: 0.8;
+    letter-spacing: 0.02em;
+    pointer-events: none;
+  }
+
+  .yg-kicker {
+    margin: 0 0 0.7rem;
+    color: #8f9aab;
+    font-family: "Oswald YG", "Inter YG", "Inter", sans-serif;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+  }
+
+  .yg-sec-head h2 {
+    margin: 0;
+    font-size: clamp(2rem, 4.4vw, 3.4rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.08;
+  }
+
+  .yg-sec-lead {
+    max-width: 42rem;
+    margin: 0.9rem 0 0;
+    color: var(--muted);
+    font-size: 0.98rem;
+    line-height: 1.72;
+    word-break: var(--yg-wb, keep-all);
+  }
+
+  /* ---------------------------------------------------------------- tracks */
+
+  .yg-track-list {
+    display: grid;
+    gap: clamp(1.2rem, 2.4vw, 1.8rem);
+  }
+
+  .yg-track {
+    display: grid;
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0)) ,
+      var(--panel);
+    scroll-margin-top: 84px;
+    transition: border-color 0.25s ease, transform 0.25s ease;
+  }
+
+  /* The shared `.project-card` styles in global.css belong to the old card grid. */
+  .yg-track.project-card {
+    gap: 0;
+    padding: 0;
+    cursor: default;
+  }
+
+  .yg-track :where(span) {
+    text-transform: none;
+  }
+
+  .yg-track:nth-child(even) {
+    grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  }
+
+  .yg-track:nth-child(even) .yg-track-media {
+    order: 2;
+  }
+
+  .yg-track:hover {
+    border-color: var(--line-strong);
+  }
+
+  .yg-track--ember {
+    --accent: var(--ember);
+    --accent-soft: rgba(255, 106, 26, 0.16);
+  }
+
+  .yg-track--ice {
+    --accent: var(--ice);
+    --accent-soft: rgba(124, 183, 255, 0.14);
+  }
+
+  .yg-track-media {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(0.85rem, 1.6vw, 1.2rem);
+    padding: clamp(1.2rem, 2.6vw, 2.2rem);
+    background:
+      radial-gradient(75% 70% at 35% 30%, var(--accent-soft, rgba(255, 255, 255, 0.05)), transparent 70%),
+      linear-gradient(160deg, #080b11, #05070b 70%);
+  }
+
+  .yg-track-shot {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 12px;
+    background: #05070b;
+    box-shadow: 0 26px 60px rgba(0, 0, 0, 0.55);
+  }
+
+  .yg-track-shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .yg-track-shot::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgba(5, 6, 10, 0.55), transparent 42%);
+    pointer-events: none;
+  }
+
+  .yg-track-badge {
+    position: absolute;
+    top: 0.7rem;
+    left: 0.7rem;
+    z-index: 2;
+    padding: 0.3rem 0.6rem;
+    border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+    border-radius: 999px;
+    background: rgba(5, 6, 10, 0.75);
+    color: var(--accent);
+    font-family: "Oswald YG", "Inter YG", sans-serif;
+    font-size: 0.62rem;
+    letter-spacing: 0.16em;
+    backdrop-filter: blur(6px);
+  }
+
+  .yg-track-caption {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.55);
+    font-family: "Oswald YG", "Inter YG", "Inter", sans-serif;
+    font-size: 0.66rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .yg-track-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    padding: clamp(1.4rem, 3vw, 2.6rem);
+  }
+
+  .yg-track-kicker {
+    margin: 0;
+    color: var(--accent);
+    font-family: "Oswald YG", "Inter YG", "Inter", sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  .yg-track-body h3 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.55rem;
+    margin: 0;
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+  }
+
+  .yg-track-body h3 span {
+    color: rgba(255, 255, 255, 0.28);
+    font-family: "Oswald YG", "Inter YG", sans-serif;
+    font-size: 0.42em;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .yg-track-lead {
+    margin: 0;
+    color: #c3cbd8;
+    font-size: 0.98rem;
+    line-height: 1.7;
+    word-break: var(--yg-wb, keep-all);
+  }
+
+  .yg-track-points {
+    display: grid;
+    gap: 0;
+    margin: 0.2rem 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+
+  .yg-track-points li {
+    display: grid;
+    grid-template-columns: minmax(7.5rem, 0.42fr) minmax(0, 1fr);
+    gap: 0.8rem;
+    padding: 0.72rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .yg-track-points strong {
+    color: #eef2f8;
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+
+  .yg-track-points span {
+    color: var(--muted);
+    font-size: 0.86rem;
+    line-height: 1.62;
+    word-break: var(--yg-wb, keep-all);
+  }
+
+  .yg-track-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.45rem;
+  }
+
+  .yg-chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.9rem;
+    padding: 0.6rem 0.95rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: #dbe2ee;
+    font-size: 0.85rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: border-color 0.18s ease, background 0.18s ease;
+  }
+
+  .yg-chip:hover,
+  .yg-chip:focus-visible {
+    border-color: var(--line-strong);
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .yg-track-detail {
+    margin-top: auto;
+    padding-top: 0.9rem;
+    color: #8e99ab;
+    font-size: 0.82rem;
+    transition: color 0.18s ease;
+  }
+
+  .yg-track-detail:hover,
+  .yg-track-detail:focus-visible {
+    color: #fff;
+  }
+
+  /* ----------------------------------------------------------------- clips */
+
+  .yg-reels {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(0.7rem, 1.6vw, 1.1rem);
+  }
+
+  .yg-reel {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--panel);
+    aspect-ratio: 9 / 15;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+  }
+
+  .yg-reel:hover,
+  .yg-reel:focus-visible {
+    transform: translateY(-4px);
+    border-color: var(--line-strong);
+  }
+
+  .yg-reel img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease, filter 0.3s ease;
+  }
+
+  .yg-reel:hover img {
+    transform: scale(1.04);
+    filter: brightness(1.06);
+  }
+
+  .yg-reel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(4, 6, 10, 0.5) 0%, transparent 26%, transparent 46%, rgba(4, 6, 10, 0.9) 100%);
+  }
+
+  .yg-reel-tag {
+    position: absolute;
+    top: 0.65rem;
+    left: 0.65rem;
+    z-index: 2;
+    padding: 0.24rem 0.5rem;
+    border-radius: 6px;
+    background: rgba(5, 6, 10, 0.72);
+    color: #eceff5;
+    font-family: "Oswald YG", "Inter YG", sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.14em;
+    backdrop-filter: blur(6px);
+  }
+
+  .yg-reel-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 2;
+    display: grid;
+    width: 2.8rem;
+    height: 2.8rem;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    background: rgba(5, 6, 10, 0.42);
+    color: #fff;
+    font-size: 0.72rem;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    backdrop-filter: blur(6px);
+  }
+
+  .yg-reel:hover .yg-reel-play,
+  .yg-reel:focus-visible .yg-reel-play {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.04);
+  }
+
+  .yg-reel-text {
+    position: absolute;
+    right: 0.7rem;
+    bottom: 0.75rem;
+    left: 0.7rem;
+    z-index: 2;
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .yg-reel-text strong {
+    font-size: 0.86rem;
+    font-weight: 700;
+    line-height: 1.4;
+    max-height: 2.8em;
+    overflow: hidden;
+    word-break: var(--yg-wb, keep-all);
+  }
+
+  .yg-reel-text em {
+    color: rgba(255, 255, 255, 0.58);
+    font-size: 0.72rem;
+    font-style: normal;
+  }
+
+  .yg-reel-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 1.1rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .yg-reel-foot p {
+    margin: 0;
+    color: #7f8a9a;
+    font-family: "Oswald YG", "Inter YG", sans-serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+  }
+
+  .yg-textlink {
+    color: #dfe5ef;
+    font-size: 0.86rem;
+    font-weight: 600;
+  }
+
+  .yg-textlink:hover,
+  .yg-textlink:focus-visible {
+    color: var(--ember-soft);
+  }
+
+  /* --------------------------------------------------------------- gallery */
+
+  .yg .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.55rem, 1.2vw, 0.85rem);
+  }
+
+  .yg .gallery-item {
+    position: relative;
+    overflow: hidden;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--panel);
+    aspect-ratio: 4 / 3;
+    cursor: zoom-in;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .yg .gallery-item:nth-child(1) {
+    grid-column: span 2;
+    grid-row: span 2;
+    aspect-ratio: auto;
+  }
+
+  .yg .gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.45s ease;
+  }
+
+  .yg .gallery-item:hover,
+  .yg .gallery-item:focus-visible {
+    border-color: var(--line-strong);
+    transform: translateY(-2px);
+  }
+
+  .yg .gallery-item:hover img {
+    transform: scale(1.03);
+  }
+
+  .yg .gallery-item:nth-child(3) img {
+    object-position: top center;
+  }
+
+  .yg .gallery-item.is-contain img {
+    object-fit: contain;
+    padding: 0.9rem;
+  }
+
+  .yg-still-text {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    padding: 1.6rem 0.7rem 0.6rem;
+    background: linear-gradient(0deg, rgba(4, 6, 10, 0.92), transparent);
+    color: #fff;
+    text-align: left;
+  }
+
+  .yg-still-text strong {
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: none;
+  }
+
+  .yg-still-text em {
+    color: rgba(255, 255, 255, 0.55);
+    text-transform: none;
+    font-family: "Oswald YG", "Inter YG", sans-serif;
+    font-size: 0.62rem;
+    font-style: normal;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+  }
+
+  /* --------------------------------------------------------------- routine */
+
+  .yg .flow-list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+  }
+
+  .yg .flow-list li {
+    display: grid;
+    gap: 0.4rem;
+    align-content: start;
+    padding: 1.4rem clamp(0.9rem, 2vw, 1.5rem) 1.6rem 0;
+    border-right: 1px solid var(--line);
+  }
+
+  .yg .flow-list li:last-child {
+    border-right: 0;
+  }
+
+  .yg .flow-list li > span {
+    color: var(--ember);
+    font-family: "Oswald YG", "Inter YG", sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+  }
+
+  .yg .flow-list strong {
+    font-size: clamp(1.1rem, 1.8vw, 1.4rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .yg .flow-list p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.65;
+    word-break: var(--yg-wb, keep-all);
+  }
+
+  /* -------------------------------------------------------------- channels */
+
+  .yg-channel-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.6rem, 1.4vw, 0.9rem);
+  }
+
+  .yg-channel {
+    position: relative;
+    display: grid;
+    gap: 0.28rem;
+    padding: 1.15rem 1.25rem 1.25rem;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background:
+      linear-gradient(135deg, color-mix(in srgb, var(--accent) 12%, transparent), transparent 62%),
+      var(--panel);
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .yg-channel::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), transparent 72%);
+    opacity: 0.85;
+  }
+
+  .yg-channel:hover,
+  .yg-channel:focus-visible {
+    border-color: var(--line-strong);
+    transform: translateY(-2px);
+  }
+
+  .yg-channel-role {
+    color: color-mix(in srgb, var(--accent) 70%, #ffffff 30%);
+    font-family: "Oswald YG", "Inter YG", sans-serif;
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+  }
+
+  .yg-channel strong {
+    font-size: 1.38rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .yg-channel em {
+    color: #cdd5e2;
+    font-size: 0.82rem;
+    font-style: normal;
+    word-break: break-all;
+  }
+
+  .yg-channel-note {
+    color: var(--muted);
+    font-size: 0.78rem;
+    word-break: var(--yg-wb, keep-all);
+  }
+
+  .yg-channel-arrow {
+    position: absolute;
+    top: 1rem;
+    right: 1.1rem;
+    color: #6f7a8b;
+    font-size: 0.95rem;
+    transition: color 0.2s ease, transform 0.2s ease;
+  }
+
+  .yg-channel:hover .yg-channel-arrow {
+    color: #fff;
+    transform: translate(2px, -2px);
+  }
+
+  .yg-team-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(1rem, 3vw, 2.4rem);
+    align-items: center;
+    margin-top: clamp(1rem, 2vw, 1.4rem);
+    padding: clamp(1.3rem, 3vw, 2.2rem);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background:
+      radial-gradient(90% 120% at 0% 0%, rgba(124, 183, 255, 0.12), transparent 60%),
+      var(--panel);
+  }
+
+  .yg-team-copy h3 {
+    margin: 0.1rem 0 0.7rem;
+    font-size: clamp(1.4rem, 2.6vw, 2rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  .yg-team-copy p:last-of-type {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.7;
+    word-break: var(--yg-wb, keep-all);
+  }
+
+  .yg-team-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.2rem;
+  }
+
+  .yg-team-visual {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+  }
+
+  .yg-team-visual img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: 15rem;
+    object-fit: cover;
+  }
+
+  /* ---------------------------------------------------------------- footer */
+
+  .yg-footer {
+    position: relative;
+    width: var(--wrap);
+    margin: 0 auto;
+    padding: clamp(1.5rem, 3vw, 2.4rem) 0 2.6rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .yg-footer-mark {
+    color: rgba(255, 255, 255, 0.045);
+    font-family: "Oswald YG", "Inter YG", sans-serif;
+    font-size: clamp(3.2rem, 13vw, 9rem);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    line-height: 0.86;
+    pointer-events: none;
+  }
+
+  .yg-footer-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    margin-top: 1rem;
+    color: #7f8a9a;
+    font-size: 0.78rem;
+  }
+
+  .yg-footer-row p {
+    margin: 0;
+  }
+
+  .yg-footer-row nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .yg-footer-row nav a {
+    color: #b9c2d0;
+  }
+
+  .yg-footer-row nav a:hover,
+  .yg-footer-row nav a:focus-visible {
+    color: #fff;
+  }
+
+  .yg-footer-note {
+    color: #5f6a7a;
+  }
+
+  /* ------------------------------------------------------------- lightbox */
+
+  .yg + .modal .modal-panel {
+    border-radius: 14px;
+  }
+
+  /* ------------------------------------------------------------ responsive */
+
+  @media (max-width: 1080px) {
+    .yg-nav {
+      display: none;
+    }
+
+    .yg-hero {
+      grid-template-columns: minmax(0, 1fr);
+      gap: clamp(2rem, 5vw, 3rem);
+      min-height: 0;
+      padding-top: clamp(2rem, 5vw, 3.4rem);
+    }
+
+    .yg-monitor {
+      max-width: 42rem;
+    }
+
+    .yg-creator-chip {
+      left: 0.8rem;
+      bottom: 0.8rem;
+    }
+
+    .yg-track,
+    .yg-track:nth-child(even) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .yg-track:nth-child(even) .yg-track-media {
+      order: 0;
+    }
+
+    .yg-track-media {
+      min-height: 0;
+      padding: 0.85rem;
+    }
+
+    .yg-track-shot {
+      border-radius: 10px;
+    }
+
+    .yg-channel-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .yg .flow-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .yg .flow-list li:nth-child(2n) {
+      border-right: 0;
+    }
+
+    .yg .flow-list li:nth-child(-n + 2) {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .yg-team-card {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 760px) {
+    .yg-header-cta span {
+      display: none;
+    }
+
+    .yg-header {
+      gap: 0.55rem;
+    }
+
+    .yg-lang a {
+      padding: 0.26rem 0.4rem;
+      font-size: 0.64rem;
+    }
+
+    .yg-reels {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .yg .gallery-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .yg .gallery-item:nth-child(1) {
+      grid-column: span 2;
+      aspect-ratio: 16 / 10;
+    }
+
+    .yg .gallery-item:last-child {
+      grid-column: span 2;
+      aspect-ratio: 16 / 10;
+    }
+
+    .yg-hero-facts {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.85rem;
+    }
+
+    .yg-hero-facts div {
+      grid-template-columns: 6.5rem minmax(0, 1fr);
+      align-items: baseline;
+      gap: 0.6rem;
+      padding-bottom: 0.7rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .yg-hero-facts div:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .yg-hero-facts em {
+      grid-column: 2;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .yg {
+      --wrap: min(100% - 2rem, 34rem);
+    }
+
+    .yg-header {
+      padding: 0.7rem 0;
+      gap: 0.5rem;
+    }
+
+    .yg-brand-lat {
+      font-size: 1.08rem;
+      letter-spacing: 0.12em;
+    }
+
+    .yg-brand-kr {
+      font-size: 0.72rem;
+    }
+
+    .yg-header-cta {
+      padding: 0.46rem 0.8rem;
+      font-size: 0.76rem;
+    }
+
+    .yg-hero {
+      padding-top: 1.8rem;
+    }
+
+    .yg-h1-kr {
+      letter-spacing: 0.34em;
+      font-size: 1rem;
+    }
+
+    .yg-h1-lat {
+      font-size: clamp(3.5rem, 19vw, 4.4rem);
+    }
+
+    .yg-hero-line {
+      font-size: 1.22rem;
+    }
+
+    .yg-hero-lead {
+      font-size: 0.94rem;
+      line-height: 1.7;
+    }
+
+    .yg-hero-glow {
+      display: none;
+    }
+
+    .yg-hero-actions {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.5rem;
+    }
+
+    .yg-hero-actions .yg-btn {
+      justify-content: center;
+      width: 100%;
+    }
+
+    .yg-btn--text {
+      justify-content: flex-start;
+      padding-left: 0.2rem;
+    }
+
+    .yg-hero-actions .yg-btn--text {
+      justify-content: flex-start;
+      width: auto;
+    }
+
+    .yg-track-pill {
+      flex: 1 1 auto;
+      justify-content: center;
+    }
+
+    .yg-monitor-frame {
+      transform: none;
+      border-radius: 12px;
+    }
+
+    .yg-monitor-bar {
+      font-size: 0.58rem;
+      letter-spacing: 0.1em;
+    }
+
+    .yg-creator-chip {
+      gap: 0.45rem;
+      padding: 0.4rem 0.7rem 0.4rem 0.4rem;
+    }
+
+    .yg-creator-chip img {
+      width: 2.2rem;
+      height: 2.2rem;
+    }
+
+    .yg-sec-index {
+      top: -0.6rem;
+      font-size: 3.4rem;
+    }
+
+    .yg-sec-head h2 {
+      font-size: clamp(1.75rem, 8.4vw, 2.2rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+    }
+
+    .yg-sec-lead {
+      font-size: 0.92rem;
+    }
+
+    .yg-track {
+      border-radius: 16px;
+    }
+
+    .yg-track-body {
+      padding: 1.15rem 1.05rem 1.3rem;
+      gap: 0.7rem;
+    }
+
+    .yg-track-body h3 {
+      font-size: 1.62rem;
+    }
+
+    .yg-track-body h3 span {
+      font-size: 0.4em;
+    }
+
+    .yg-track-points li {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.2rem;
+      padding: 0.65rem 0;
+    }
+
+    .yg-track-actions {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.45rem;
+    }
+
+    .yg-track-actions .yg-btn,
+    .yg-track-actions .yg-chip {
+      justify-content: center;
+      width: 100%;
+    }
+
+    .yg-track-detail {
+      padding-top: 0.75rem;
+    }
+
+    .yg .flow-list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .yg .flow-list li {
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+      padding: 1.1rem 0 1.2rem;
+    }
+
+    .yg .flow-list li:last-child {
+      border-bottom: 0;
+    }
+
+    .yg-channel-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .yg-team-card {
+      padding: 1.1rem;
+      border-radius: 14px;
+    }
+
+    .yg-team-actions .yg-btn,
+    .yg-team-actions .yg-chip {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .yg-still-text {
+      padding: 1.2rem 0.55rem 0.5rem;
+    }
+
+    .yg-still-text em {
+      display: none;
+    }
+
+    .yg-footer-row {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .yg-footer-mark {
+      font-size: clamp(2.6rem, 16vw, 4rem);
+    }
+  }
+</style>
