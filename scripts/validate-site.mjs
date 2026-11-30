@@ -46,28 +46,91 @@ for (const [file, content] of text) {
   }
 }
 
-const page = readFileSync(join(root, "src", "pages", "index.astro"), "utf8");
 const localAssetText = [...text.values()].join("\n");
-const distHtmlPath = join(root, "dist", "index.html");
-if (existsSync(distHtmlPath)) {
-  const distHtml = readFileSync(distHtmlPath, "utf8");
-  const drivePrefixPattern = new RegExp(`([A-Z]:${"\\\\"})`, "i");
-  if (drivePrefixPattern.test(distHtml)) {
-    errors.push("Built HTML exposes a local filesystem path");
-  }
-}
 const clientScript = readFileSync(join(root, "public", "scripts", "site.js"), "utf8");
 const css = readFileSync(join(root, "src", "styles", "global.css"), "utf8");
-const requiredSections = ["top", "projects", "gallery", "workflow", "automation", "links"];
-const ids = new Set([...page.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]));
-for (const sectionId of requiredSections) {
-  if (!ids.has(sectionId)) {
-    errors.push(`Missing required section: #${sectionId}`);
+const landingComponent = join(root, "src", "components", "yougif", "YougifHome.astro");
+
+if (existsSync(landingComponent)) {
+  const component = readFileSync(landingComponent, "utf8");
+  if (!component.includes("project-card") || !component.includes("project.href")) {
+    errors.push("Project card markup is missing in the landing component");
+  }
+  if (!component.includes("gallery-grid") || !component.includes("lightbox")) {
+    errors.push("Gallery lightbox markup is missing in the landing component");
+  }
+  if (!component.includes("data-lightbox-src")) {
+    errors.push("Gallery lightbox data attributes are missing in the landing component");
   }
 }
-for (const match of page.matchAll(/href="#([^"]+)"/g)) {
-  if (!ids.has(match[1])) {
-    errors.push(`Missing internal anchor target: #${match[1]}`);
+
+const localeFile = join(root, "src", "data", "yougif-i18n.ts");
+if (!existsSync(localeFile)) {
+  errors.push("Missing locale dictionary: src/data/yougif-i18n.ts");
+} else {
+  const localeText = readFileSync(localeFile, "utf8");
+  for (const key of ["const ko: HomeCopy", "const en: HomeCopy", "const ja: HomeCopy"]) {
+    if (!localeText.includes(key)) errors.push(`Missing locale dictionary entry: ${key}`);
+  }
+  if (!localeText.includes("자세히 보기")) {
+    errors.push("Korean landing copy lost its project detail label");
+  }
+}
+
+/* ---------------------------------------------------------- built pages */
+
+const requiredSections = ["top", "projects", "gallery", "workflow", "automation", "links"];
+const landingRoutes = [
+  { file: join(root, "dist", "index.html"), lang: "ko", label: "/" },
+  { file: join(root, "dist", "en", "index.html"), lang: "en", label: "/en/" },
+  { file: join(root, "dist", "ja", "index.html"), lang: "ja", label: "/ja/" }
+];
+
+for (const route of landingRoutes) {
+  if (!existsSync(route.file)) {
+    errors.push(`Missing built landing page: ${route.label} (run npm run build first)`);
+    continue;
+  }
+
+  const html = readFileSync(route.file, "utf8");
+
+  if (!html.includes(`<html lang="${route.lang}"`)) {
+    errors.push(`Wrong <html lang> on ${route.label}`);
+  }
+
+  const backslash = String.fromCharCode(92);
+  const drivePrefixPattern = new RegExp("[A-Z]:" + backslash + backslash, "i");
+  if (drivePrefixPattern.test(html)) {
+    errors.push(`Built HTML exposes a local filesystem path on ${route.label}`);
+  }
+
+  const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]));
+  for (const sectionId of requiredSections) {
+    if (!ids.has(sectionId)) {
+      errors.push(`Missing required section: #${sectionId} on ${route.label}`);
+    }
+  }
+  for (const match of html.matchAll(/href="#([^"]+)"/g)) {
+    if (!ids.has(match[1])) {
+      errors.push(`Missing internal anchor target: #${match[1]} on ${route.label}`);
+    }
+  }
+
+  if (!html.includes('class="is-active"') || !html.includes('aria-current="page"')) {
+    errors.push(`Language switcher is missing its active state on ${route.label}`);
+  }
+  if (!html.includes('hreflang="en"') || !html.includes('hreflang="ja"')) {
+    errors.push(`Language alternates are missing on ${route.label}`);
+  }
+  if (!html.includes("gallery-item")) {
+    errors.push(`Gallery items are missing on ${route.label}`);
+  }
+}
+
+if (existsSync(join(root, "dist", "index.html"))) {
+  const homeHtml = readFileSync(join(root, "dist", "index.html"), "utf8");
+  if (!homeHtml.includes("자세히 보기")) {
+    errors.push("Korean landing page is missing its project detail link");
   }
 }
 
@@ -78,14 +141,6 @@ for (const match of localAssetText.matchAll(/\/yougif-site\/([A-Za-z0-9_./% -]+)
   if (!existsSync(full)) {
     errors.push(`Missing public asset: /${target}`);
   }
-}
-
-if (!page.includes("project-card") || !page.includes("project.href") || !page.includes("자세히 보기")) {
-  errors.push("Project detail link markup is missing");
-}
-
-if (!page.includes("gallery-grid") || !page.includes("lightbox")) {
-  errors.push("Gallery lightbox markup is missing");
 }
 
 const projectDetailRoutes = [
