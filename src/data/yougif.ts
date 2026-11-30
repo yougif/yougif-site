@@ -48,7 +48,7 @@ export const projects = [
     href: `${base}projects/relay-vanguard/`,
     homeHref: `${base}relay-vanguard/`,
     intro:
-      "Relay Vanguard는 'One Ring, Many Voices'를 슬로건으로 누구나 쉽게 시작하고 오래 즐기는 VR 복싱 문화를 만드는 팀 프로젝트다. 단순 친목을 넘어 매주 월/토 21:00 정기 연습, 팀 비주얼 관리, 데이터 기반 피드백, 그리고 Shorts 하이라이트 자동화까지 연결되는 운영 단위로 만든다.",
+      "Relay Vanguard는 'One Ring, Many Voices'를 슬로건으로 누구나 쉽게 시작하고 오래 즐기는 VR 복싱 문화를 만드는 팀 프로젝트다. 단순 친목을 넘어 정기 연습(1월 초까지 매주 토 21:00, 이후 월·토 병행), 팀 비주얼 관리, 데이터 기반 피드백, 그리고 Shorts 하이라이트 자동화까지 연결되는 운영 단위로 만든다.",
     highlights: [
       "VRChat VRC Boxing 월드를 기반으로 잽, 스트레이트, 리커버리, U자 스텝 등 기본기 중심의 체계적인 훈련 흐름을 만든다.",
       "과도한 친목보다 기술 향상과 운동 자체에 집중하는 분위기를 유지하며, 모든 참가자가 소외 없이 성장할 수 있는 환경을 지향한다.",

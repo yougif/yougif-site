@@ -18,6 +18,7 @@ import {
   notices,
   promoChannels,
   staffNote,
+  coachingNotes,
   scheduleRule,
   nextSession,
   followingSessions
@@ -428,6 +429,16 @@ const staffLine = staffNote.map((person) => `${person.name} ${person.role}`).joi
             </li>
           ))}
         </ol>
+
+        <div class="rv-coaching">
+          {coachingNotes.map((note) => (
+            <article class="rv-coaching-card">
+              <p class="rv-eyebrow">{note.kicker}</p>
+              <h3>{note.title}</h3>
+              <p>{note.body}</p>
+            </article>
+          ))}
+        </div>
       </section>
 
       <!-- ============================================================ 05 GALLERY -->
@@ -550,7 +561,8 @@ const staffLine = staffNote.map((person) => `${person.name} ${person.role}`).joi
           <img class="rv-join-bg" src={images.banner} alt="" width="1600" height="900" loading="lazy" />
           <div class="rv-join-body">
             <p class="rv-eyebrow">Open Studio</p>
-            <h3>매주 월·토 21:00,<br />Group+ 인스턴스에서 만납니다.</h3>
+            <h3>매주 토 21:00,<br />Group+ 인스턴스에서 만납니다.</h3>
+            <p class="rv-join-schedule">{site.scheduleNote} · {site.scheduleAfter}</p>
             <div class="rv-join-actions">
               <a class="rv-btn rv-btn--primary" href={links.group} target="_blank" rel="noopener">
                 VRChat 그룹 참가
@@ -589,11 +601,11 @@ const staffLine = staffNote.map((person) => `${person.name} ${person.role}`).joi
           <article class="rv-contact">
             <h3>문의</h3>
             <dl>
-              <div><dt>Discord</dt><dd>yougif</dd></div>
+              <div><dt>Discord</dt><dd>yougif · REBINOA</dd></div>
               <div><dt>VRChat</dt><dd>유 기 프</dd></div>
               <div><dt>Group</dt><dd>{site.groupCode}</dd></div>
             </dl>
-            <p>가입 문의와 최종 승인은 Discord yougif로 모읍니다.</p>
+            <p>가입 문의와 최종 승인은 Discord yougif 또는 REBINOA(@rebinoa)로 모읍니다.</p>
           </article>
         </div>
       </section>
@@ -2209,6 +2221,32 @@ const staffLine = staffNote.map((person) => `${person.name} ${person.role}`).joi
     justify-self: start;
   }
 
+  @media (min-width: 900px) {
+    .rv-lang-panel {
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      grid-template-areas:
+        "quote points"
+        "quote cta";
+      column-gap: clamp(1.2rem, 3vw, 2.4rem);
+      align-items: start;
+    }
+
+    .rv-lang-quote {
+      grid-area: quote;
+    }
+
+    .rv-lang-points {
+      grid-area: points;
+      padding-left: 1rem;
+      border-left: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .rv-lang-panel .rv-btn {
+      grid-area: cta;
+      align-self: end;
+    }
+  }
+
   /* ------------------------------------------------------------- STEPS */
   .rv-steps {
     display: grid;
@@ -2253,6 +2291,40 @@ const staffLine = staffNote.map((person) => `${person.name} ${person.role}`).joi
   .rv-step p {
     font-size: 0.82rem;
     line-height: 1.65;
+    color: var(--rv-dim);
+    word-break: keep-all;
+  }
+
+  /* ------------------------------------------------------------- COACHING */
+  .rv-coaching {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.7rem, 1.6vw, 1rem);
+    margin-top: clamp(1.6rem, 4vw, 2.4rem);
+  }
+
+  .rv-coaching-card {
+    display: grid;
+    gap: 0.45rem;
+    align-content: start;
+    padding: clamp(1rem, 2.4vw, 1.5rem);
+    border-radius: 18px;
+    border: 1px solid var(--rv-line);
+    background:
+      radial-gradient(80% 120% at 100% 0%, rgba(255, 47, 61, 0.1), transparent 60%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.012));
+    min-width: 0;
+  }
+
+  .rv-coaching-card h3 {
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+
+  .rv-coaching-card p {
+    font-size: 0.85rem;
+    line-height: 1.7;
     color: var(--rv-dim);
     word-break: keep-all;
   }
@@ -2406,6 +2478,12 @@ const staffLine = staffNote.map((person) => `${person.name} ${person.role}`).joi
     line-height: 1.24;
     letter-spacing: -0.02em;
     word-break: keep-all;
+  }
+
+  .rv-join-schedule {
+    margin-top: -0.3rem;
+    font-size: 0.86rem;
+    color: #cdd5e2;
   }
 
   .rv-join-actions {
@@ -2805,6 +2883,10 @@ const staffLine = staffNote.map((person) => `${person.name} ${person.role}`).joi
 
     .rv-hl-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .rv-coaching {
+      grid-template-columns: minmax(0, 1fr);
     }
 
     .rv-channels {
