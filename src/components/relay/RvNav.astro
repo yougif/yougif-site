@@ -1,0 +1,66 @@
+---
+const { base = "/", group, groupShort, code } = Astro.props as {
+  base: string;
+  group: string;
+  groupShort: string;
+  code: string;
+};
+
+const navItems: [string, string, string][] = [
+  ["#news", "01", "소식"],
+  ["#team", "02", "팀"],
+  ["#world", "03", "VRC Boxing"],
+  ["#training", "04", "훈련"],
+  ["#gallery", "05", "갤러리"],
+  ["#join", "06", "참가"]
+];
+---
+<header class="rv-nav" data-nav>
+  <div class="rv-nav-inner">
+    <a class="rv-brand" href="#top" aria-label="Relay Vanguard 처음으로">
+      <img class="rv-brand-mark" src={`${base}assets/media/relay-vanguard/emblem.webp`} alt="" width="351" height="351" />
+      <span class="rv-brand-text">
+        <strong>RELAY VANGUARD</strong>
+        <em>VRC BOXING TEAM</em>
+      </span>
+    </a>
+
+    <nav class="rv-nav-links" aria-label="Relay Vanguard 페이지 섹션">
+      {navItems.map(([href, num, label]) => (
+        <a href={href} data-nav-link>
+          <span aria-hidden="true">{num}</span>
+          {label}
+        </a>
+      ))}
+    </nav>
+
+    <div class="rv-nav-actions">
+      <a class="rv-btn rv-btn--sm rv-btn--primary" href={group} target="_blank" rel="noopener">VRChat 그룹</a>
+      <button
+        class="rv-nav-toggle"
+        type="button"
+        data-nav-toggle
+        aria-expanded="false"
+        aria-controls="rv-nav-sheet"
+        aria-label="메뉴 열기"
+      >
+        <span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="rv-nav-sheet" id="rv-nav-sheet" data-nav-sheet hidden>
+    <nav aria-label="모바일 메뉴">
+      {navItems.map(([href, num, label]) => (
+        <a href={href} data-nav-link>
+          <span aria-hidden="true">{num}</span>
+          {label}
+        </a>
+      ))}
+    </nav>
+    <div class="rv-nav-sheet-cta">
+      <a class="rv-btn rv-btn--primary" href={group} target="_blank" rel="noopener">VRChat 그룹 참가</a>
+      <a class="rv-btn" href={groupShort} target="_blank" rel="noopener">{code}</a>
+    </div>
+  </div>
+</header>

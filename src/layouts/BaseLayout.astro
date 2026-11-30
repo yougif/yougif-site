@@ -1,11 +1,26 @@
 ---
-const { title = "Yougif", description = "유기프 방송, VRC Boxing, Relay Vanguard, 숏폼 자동화." } = Astro.props;
+const {
+  title = "Yougif",
+  description = "유기프 방송, VRC Boxing, Relay Vanguard, 숏폼 자동화.",
+  ogImage,
+  ogType = "website",
+  ogSiteName = "Relay Vanguard",
+  themeColor = "#05060a"
+} = Astro.props;
 import "../styles/global.css";
 
 const base = import.meta.env.BASE_URL.endsWith("/")
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
 const favicon = `${base}favicon.svg`;
+const origin = Astro.site?.origin ?? "";
+const canonicalPath = `${Astro.url.pathname}`;
+const canonical = origin ? `${origin}${canonicalPath}` : undefined;
+const socialImage = ogImage
+  ? ogImage.startsWith("http")
+    ? ogImage
+    : `${origin}${ogImage}`
+  : undefined;
 ---
 <!doctype html>
 <html lang="ko">
@@ -13,8 +28,27 @@ const favicon = `${base}favicon.svg`;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    <meta name="theme-color" content={themeColor} />
     <title>{title}</title>
     <link rel="icon" type="image/svg+xml" href={favicon} />
+    {canonical ? <link rel="canonical" href={canonical} /> : null}
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={ogSiteName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical ? <meta property="og:url" content={canonical} /> : null}
+    {socialImage ? <meta property="og:image" content={socialImage} /> : null}
+    {socialImage ? <meta property="og:image:width" content="1200" /> : null}
+    {socialImage ? <meta property="og:image:height" content="630" /> : null}
+
+    <meta name="twitter:card" content={socialImage ? "summary_large_image" : "summary"} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {socialImage ? <meta name="twitter:image" content={socialImage} /> : null}
+    {socialImage ? <meta name="twitter:image:alt" content={`${ogSiteName} 대표 이미지`} /> : null}
+
+    <slot name="head" />
   </head>
   <body>
     <slot />

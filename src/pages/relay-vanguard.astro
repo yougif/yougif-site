@@ -1,537 +1,3562 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { channels } from "../data/yougif";
+import RvNav from "../components/relay/RvNav.astro";
+import RvLightbox from "../components/relay/RvLightbox.astro";
+import {
+  site,
+  links,
+  images,
+  members,
+  languageGuides,
+  vrcBoxingPoints,
+  operatingLoop,
+  rules,
+  posters,
+  fieldShots,
+  gearShots,
+  videos,
+  notices,
+  promoChannels,
+  staffNote,
+  scheduleRule,
+  nextSession,
+  followingSessions
+} from "../data/relay-vanguard";
 
 const base = import.meta.env.BASE_URL.endsWith("/")
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
 
-const channelByLabel = new Map(channels.map((channel) => [channel.label, channel]));
-const relayYoutube = channelByLabel.get("Relay Vanguard YouTube");
-const relayX = channelByLabel.get("Relay Vanguard X");
-const instagram = channelByLabel.get("Instagram");
-const vrchatGroupUrl = "https://vrchat.com/home/group/grp_1cf18497-a232-4847-ba68-eea5b168a56e";
-const vrchatMembersUrl = `${vrchatGroupUrl}/members`;
-const yougifVrchatUrl = "https://vrchat.com/home/user/usr_7d6ccbbb-95d3-4416-8e1d-8c5c1f8374d6";
-const rebinoaVrchatUrl = "https://vrchat.com/home/user/usr_91d006cb-f8f3-4acd-a914-3e027f63fadf";
-const yougifChzzkUrl = "https://chzzk.naver.com/9b3c8f69447bed843261721afb6a96f4";
-const vrchatShortUrl = "https://vrc.group/RLYVG.8352";
-const vrchatBannerImage = "https://api.vrchat.cloud/api/1/file/file_a87b183b-a277-45ce-b304-bde98ca3d787/1/file";
-const yougifChzzkImage = "https://nng-phinf.pstatic.net/MjAyNTEwMTRfMTEy/MDAxNzYwMzY3Njk5MDA2.ys_l7qsBE5fr1OunHMihrkC6dlJFl5WlNj9p47WmRNgg.T1hqJ0nM9YOxAu81KJsjQNGvQHjsIdOyVBbR5xjLBGYg.PNG/image.png";
-
-const heroImage = `${base}assets/media/relay-thumbnail.png`;
-const logoImage = `${base}assets/media/relay-vanguard-logo.png`;
-const posterImage = `${base}assets/media/relay-final-a4.jpg`;
-const shortsImage = `${base}assets/media/relay-example-shorts.png`;
-const characterImage = `${base}assets/media/relay-vanguard-character.png`;
-const relayPhotoBase = `${base}assets/media/relay-vanguard/`;
-const binyangPhoto = `${relayPhotoBase}binyang-20260602.png`;
-const katinorPhoto = `${relayPhotoBase}katinor-20260518.png`;
-const practicePhoto = `${relayPhotoBase}practice-20260602.png`;
-const rebinoaPhoto = `${relayPhotoBase}rebinoa-20260524.png`;
-const sandyPhoto = `${relayPhotoBase}sandy-network.svg`;
-const yeonmuziHumanPhoto = `${relayPhotoBase}yeonmuzi-human-20260530.png`;
-const yeonmuziRabbitPhoto = `${relayPhotoBase}yeonmuzi-rabbit-20260523.png`;
-const avatarFor = (handle: string, provider = "x") => `https://unavatar.io/${provider}/${handle}`;
-
-const promotionLinks = [
-  relayYoutube
-    ? ["YouTube", "팀 훈련 영상과 Shorts", relayYoutube.href]
-    : null,
-  relayX
-    ? ["X", "훈련 공지와 활동 기록", relayX.href]
-    : null,
-  ["Shorts", "자동화로 만든 훈련 하이라이트", "https://www.youtube.com/shorts/4ZHtmbQDv18"],
-  ["VRChat Group", "Group+ 훈련 참가와 멤버 확인", vrchatGroupUrl],
-  instagram
-    ? ["Instagram", "Reels와 팀 비주얼", instagram.href]
-    : null
-].filter(Boolean);
-
-const teamMembers = [
-  {
-    role: "팀장",
-    name: "유 기 프",
-    alias: "yougif / 팀장",
-    body:
-      "Relay Vanguard 팀장. 팀 운영 전반, 방송 세팅, 녹화본 관리, 그리고 Shorts/Reels 검수 흐름을 총괄하며 훈련 장면이 가치 있는 콘텐츠로 이어지게 만든다.",
-    href: yougifVrchatUrl,
-    cta: "VRChat",
-    avatar: yougifChzzkImage,
-    streamHref: yougifChzzkUrl,
-    streamCta: "치지직",
-    extraLinks: [
-      ["X", "https://x.com/vrc_yougif"]
-    ],
-    badges: ["Official Player", "Leader", "Operation", "Coach"]
-  },
-  {
-    role: "부팀장",
-    name: "yeonmuzi_연무지",
-    alias: "연무지님 / 부팀장",
-    body:
-      "Relay Vanguard 부팀장. 팀 비주얼의 중심이자 훈련 포스터 방향을 결정하며, 초보자가 들어오기 쉬운 연습 분위기와 코칭 흐름을 함께 잡는다.",
-    href: relayX?.href ?? "https://x.com/relay_vanguard",
-    cta: "팀 X",
-    avatar: yeonmuziHumanPhoto,
-    avatarPosition: "center 28%",
-    badges: ["Official Player", "Vice Leader", "Operation", "Coach"]
-  },
-  {
-    role: "팀원",
-    name: "Katinor",
-    alias: "Katinor Rayner / 카티노르님",
-    body:
-      "카티노르님. 호기심 많은 오토코노코 토끼, 버츄얼 아티스트로 소개되는 스트리머. Relay Vanguard 운영팀과 코치진으로 훈련 피드백과 팀 활동을 함께 이끈다.",
-    href: "https://x.com/KatinorRayner",
-    cta: "X",
-    avatar: katinorPhoto,
-    avatarPosition: "72% center",
-    streamHref: "https://chzzk.naver.com/live/b84b8caa552b148c4386229fdeb76e7d",
-    streamCta: "치지직",
-    badges: ["Official Player", "Streamer", "Operation", "Coach"]
-  },
-  {
-    role: "운영팀",
-    name: "sandy_it",
-    alias: "샌디님 / 네트워크·디스코드 운영",
-    body:
-      "SNRD NETWORKS LIMITED를 운영하는 네트워크 담당 엔지니어. AS209710 운영과 VSTYLE X LINK 흐름을 함께 다루며, Relay Vanguard 운영팀으로 커뮤니티 동선과 디스코드 운영 흐름을 지원한다.",
-    href: "https://x.com/sandy_it05",
-    cta: "X",
-    avatar: sandyPhoto,
-    streamHref: "https://snrd.net",
-    streamCta: "SNRD",
-    extraLinks: [
-      ["VSTYLE X LINK", "https://vstylelink.com"]
-    ],
-    badges: ["Operation", "Network", "Discord"]
-  },
-  {
-    role: "팀원",
-    name: "☞★빈남입니다☆☜",
-    alias: "빈냥님",
-    body:
-      "빈냥님. Relay Vanguard 훈련과 팀 활동에 함께하는 멤버. VRC Boxing 방송팀의 활동 기록과 연결되는 개인 X 계정을 함께 안내한다.",
-    href: "https://x.com/vrcBinMaen",
-    cta: "X",
-    avatar: binyangPhoto,
-    avatarPosition: "center 24%",
-    badges: ["Official Player"]
-  },
-  {
-    role: "팀원",
-    name: "시로",
-    alias: "aosorasiho",
-    body:
-      "시로님. Relay Vanguard 팀 활동에 함께하는 멤버. 훈련 공지와 팀 활동 흐름은 Relay Vanguard X와 개인 X 링크로 이어서 확인할 수 있다.",
-    href: "https://x.com/aosorasiho",
-    cta: "X",
-    avatar: avatarFor("aosorasiho")
-  },
-  {
-    role: "팀원",
-    name: "レビノア",
-    alias: "레비노아님",
-    body:
-      "레비노아님. Relay Vanguard 팀 활동과 VRC Boxing 흐름에 함께하는 멤버. X 게시글을 통해 실제 활동 기록도 함께 연결한다.",
-    href: rebinoaVrchatUrl,
-    cta: "VRChat",
-    avatar: rebinoaPhoto,
-    avatarPosition: "64% center",
-    extraLinks: [
-      ["X", "https://x.com/Rebinoa_Phesyu"]
-    ],
-    badges: ["Official Player"]
-  },
-  {
-    role: "팀원",
-    name: "LEEDORA",
-    alias: "이도라님",
-    body:
-      "이도라님. 마작방송, 테이블탑 방송 등 여러 방송을 하는 스트리머. 마작을 배우고 싶은 사람에게 안내할 수 있는 친근한 방송/게임 진행자다.",
-    href: "https://x.com/IngMajag",
-    cta: "X",
-    avatar: avatarFor("IngMajag?fallback=false"),
-    streamHref: "https://chzzk.naver.com/703ac32bfe9fa3200bda5a2477ef20a2",
-    streamCta: "치지직",
-    badges: ["Official Player", "Streamer"]
-  },
-  {
-    role: "팀원",
-    name: "Rapiya",
-    alias: "라피야님",
-    body:
-      "라피야님. VRC Main, Boxing을 중심으로 활동하는 스트리머. Relay Vanguard 운영팀과 코치진으로 스파링 감각과 VRC Boxing 훈련 방향을 함께 잡는다.",
-    href: "https://x.com/Rape_ya",
-    cta: "X",
-    avatar: avatarFor("Rape_ya"),
-    streamHref: "https://chzzk.naver.com/3d3aeb6baff8270c257053c5993648fd",
-    streamCta: "치지직",
-    badges: ["Official Player", "Streamer", "Operation", "Coach"]
-  }
-];
-
-const vrcBoxingPoints = [
-  "잽과 스트레이트의 차이, 카운터 타이밍, 바디 블로우 등 기본기부터 실전 기술까지 체계적으로 다룬다.",
-  "공격 후 즉시 가드 자세로 돌아오는 '리커버리'와 링을 넓게 쓰는 'U자 스텝'을 기초 훈련의 핵심으로 삼는다.",
-  "단순한 타격 연습을 넘어 샌드백 치기 요령, 거리 조절, 상대 움직임 읽기 등 심리전과 전략을 함께 배운다."
-];
-
-const groupPoints = [
-  "VRC Boxing & Combat Sports Community. 'We train, we fight, we relay.'",
-  "과도한 친목보다는 운동과 실력 향상에 집중하며, 모든 멤버가 소외 없이 기술을 연마할 수 있는 분위기를 지향한다.",
-  "정기 연습회는 매주 월요일과 토요일 오후 9시(21:00)에 진행되며, 누구나 참여 가능한 Group+ 인스턴스로 열린다.",
-  "방송 친화형 오픈 스튜디오로서 모든 참가자는 방송, 녹화, 클립 편집 및 공개에 동의한 것으로 간주한다.",
-  "스포츠맨십과 매너를 최우선으로 하며, 실력의 우열보다 꾸준한 참여와 소통을 정식 팀원 선발의 기준으로 삼는다."
-];
-
-const languageGuides = [
-  {
-    lang: "한국어",
-    title: "One Ring, Many Voices",
-    body:
-      "누구나 쉽게 시작하고 오래 즐기는 VR 복싱 문화를 만듭니다. 실력보다 꾸준함과 스포츠십을 중요하게 생각하며, 시행착오와 작은 깨달음을 통해 함께 성장하는 오픈 스튜디오를 지향합니다.",
-    cta: "VRChat 그룹 열기"
-  },
-  {
-    lang: "English",
-    title: "One Ring, Many Voices",
-    body:
-      "A broadcast-friendly open studio for VRC Boxing. We value consistency and sportsmanship over skill, pursuing a culture of growing together through trial and error.",
-    cta: "Open VRChat Group"
-  },
-  {
-    lang: "日本語",
-    title: "一人の링, 多くの声",
-    body:
-      "誰もが簡単に始められ, 長く楽しめるVRボクシング文化を目指します. 実력보다 継続과 スポーツマンシップを重視し, 共に成長するオープンスタジオです.",
-    cta: "VRChat그룹"
-  }
-];
-
-const membershipRules = [
-  "정식 팀원은 실력보다 꾸준함, 소통 능력, 그리고 스포츠십을 최우선으로 선발한다.",
-  "스트리머가 아니거나 타 팀 소속이라도 방송 송출 동의만 있다면 정기 연습회 참여에 제한이 없다.",
-  "공식 가입 문의와 최종 승인은 Discord 'yougif'를 통해 체계적으로 진행된다."
-];
-
-const foundingReasons = [
-  "누구나 쉽게 시작하고 오래 즐기는 VR 복싱 환경을 만들기 위해 시작했다.",
-  "단순한 승패보다 시행착오와 작은 깨달음을 통해 함께 성장하는 과정을 가치 있게 여긴다.",
-  "선봉에 서서 릴레이를 이어가듯, 훈련 장면을 숏폼 콘텐츠로 재생산하여 VRC Boxing의 재미를 널리 알리고자 한다."
-];
-
-const operatingLoop = [
-  ["01", "공지", "X(@relay_vanguard)를 통해 정기 연습(월/토 21:00) 일정과 오늘의 훈련 테마를 공지한다."],
-  ["02", "입장", "VRChat Group+ 인스턴스에 입장하여 방송 동의 가이드 및 훈련 수칙을 확인한다."],
-  ["03", "기초", "잽, 스트레이트, 리커버리, U자 스텝 등 기본기와 발보법을 집중적으로 반복 숙달한다."],
-  ["04", "응용", "샌드백 치기, 거리 조절, 카운터 타이밍 등 실전 기술을 피드백과 함께 연습한다."],
-  ["05", "기록", "훈련 하이라이트를 YouTube Shorts '기초 꿀팁' 시리즈와 X 아카이브로 남겨 공유한다."]
-];
-
-const examples = [
-  {
-    label: "YouTube Shorts",
-    title: "기초 꿀팁: 리커버리 (Recovery)",
-    body: "공격 후 즉시 방어 자세로 돌아오는 '리커버리'의 중요성과 실전 적용법을 다룬다.",
-    image: shortsImage,
-    href: "https://www.youtube.com/shorts/4ZHtmbQDv18",
-    cta: "Shorts 보기"
-  },
-  {
-    label: "Footwork",
-    title: "안전한 이동: U자 스텝",
-    body: "상대의 사각지대를 잡고 링을 넓게 쓰는 효율적인 발보법(Footwork) 교육 영상.",
-    image: practicePhoto,
-    href: "https://www.youtube.com/shorts/vrc_ustep_placeholder",
-    cta: "기술 보기"
-  },
-  {
-    label: "Tactics",
-    title: "카운터와 거리 조절",
-    body: "상대의 움직임을 읽고 정확한 타이밍에 카운터를 꽂는 전략적인 스파링 장면.",
-    image: posterImage,
-    href: "https://www.youtube.com/shorts/vrc_counter_placeholder",
-    cta: "전략 보기"
-  },
-  {
-    label: "Practice Photo",
-    title: "최근 연습회 단체 사진",
-    body: "2026년 6월 2일 연습회에서 남긴 단체 사진. Relay Vanguard가 훈련, 팀원, 방송 자료를 한 흐름으로 쌓는 모습을 보여준다.",
-    image: practicePhoto,
-    href: vrchatGroupUrl,
-    cta: "VRChat 그룹"
-  },
-  {
-    label: "X Notice",
-    title: "정기 연습회 공지",
-    body: "언제, 어디서, 어떤 방식으로 들어오면 되는지 먼저 보이게 한다. 모집 글은 길게 설명하기보다 바로 행동할 수 있게 쓴다.",
-    image: posterImage,
-    href: "https://x.com/relay_vanguard/status/2037382268763992209",
-    cta: "X 공지 보기"
-  },
-  {
-    label: "Team Visual",
-    title: "연무지 토끼폼 비주얼",
-    body: "부팀장 연무지의 토끼폼도 팀 비주얼과 방송 장면에 같이 남긴다. 캐릭터, 훈련장, VRC Boxing 로고가 한 화면에서 연결된다.",
-    image: yeonmuziRabbitPhoto,
-    href: relayX?.href ?? "https://x.com/relay_vanguard",
-    cta: "팀 X 보기"
-  },
-  {
-    label: "Member Post",
-    title: "Rebinoa 활동 기록",
-    body: "팀원 게시글도 Relay Vanguard의 실제 활동 흐름을 보여주는 자료로 연결한다.",
-    image: rebinoaPhoto,
-    href: "https://x.com/Rebinoa_Phesyu/status/2062000967281942741?s=20",
-    cta: "Rebinoa 글 보기"
-  }
-];
-
-const contacts = [
-  ["VRChat", "유 기 프 계정으로 문의", yougifVrchatUrl],
-  ["Discord", "yougif", "디스코드에서는 yougif 로 문의"],
-  ["VRChat Group", "Relay Vanguard 그룹", vrchatGroupUrl],
-  ["Group Code", "RLYVG.8352", vrchatShortUrl],
-  ["X", "@relay_vanguard", relayX?.href ?? "https://x.com/relay_vanguard"]
-];
+const origin = Astro.site?.origin ?? "";
+const ogImage = origin ? `${origin}${images.og}` : images.og;
+const title = "Relay Vanguard | VRC Boxing 방송팀";
+const description = site.description;
+const scheduleShort = site.scheduleText;
+const staffLine = staffNote.map((person) => `${person.name} ${person.role}`).join(" · ");
 ---
-<BaseLayout
-  title="Relay Vanguard | VRC Boxing 방송팀"
-  description="Relay Vanguard는 팀장 유기프가 운영하는 한국어 VRC Boxing 방송팀입니다. VRChat 훈련, YouTube Shorts, X 공지, Reels 활동을 연결합니다."
->
-  <header class="site-header">
-    <a class="brand" href={base}>Relay Vanguard</a>
-    <nav aria-label="Relay Vanguard 메뉴">
-      <a href="#team">우리 팀</a>
-      <a href="#group">VRChat 그룹</a>
-      <a href="#languages">Languages</a>
-      <a href="#vrcboxing">VRC Boxing</a>
-      <a href="#operation">훈련 방식</a>
-      <a href="#media">실제 장면</a>
-      <a href="#contact">연락처</a>
-    </nav>
-  </header>
 
-  <main class="relay-home-page">
-    <section class="relay-home-hero" aria-labelledby="relay-title">
-      <div class="relay-hero-copy">
-        <p class="kicker">VRC Boxing Broadcast Team</p>
-        <h1 id="relay-title">Relay Vanguard</h1>
-        <p class="lead">
-          팀장 유기프가 운영하는 한국어 VRC Boxing 방송팀. VRChat 훈련, 팀 공지,
-          YouTube Shorts, Instagram Reels, X 기록을 한 흐름으로 연결한다.
-        </p>
-        <div class="hero-actions">
-          {promotionLinks.map(([label, , href]) => (
-            <a class={label === "YouTube" ? "button primary" : "button ghost"} href={href}>{label}</a>
-          ))}
-        </div>
-      </div>
-      <div class="relay-hero-stage" aria-label="Relay Vanguard 대표 이미지">
-        <img class="relay-hero-main" src={heroImage} alt="Relay Vanguard VRC Boxing 썸네일" />
-        <img class="relay-hero-logo" src={logoImage} alt="Relay Vanguard 로고" />
-      </div>
-    </section>
+<BaseLayout title={title} description={description} ogImage={ogImage} ogType="website" ogSiteName="Relay Vanguard">
+  <Fragment slot="head">
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta name="author" content="Relay Vanguard" />
+  </Fragment>
 
-    <section class="relay-section relay-promo" aria-labelledby="promo-title">
-      <div class="section-heading">
-        <p class="kicker">Follow The Team</p>
-        <h2 id="promo-title">X와 유튜브에서 이어진다</h2>
-      </div>
-      <div class="relay-channel-grid">
-        {promotionLinks.map(([label, body, href]) => (
-          <a href={href} rel={label === "X" || label === "Instagram" ? "me" : undefined}>
-            <strong>{label}</strong>
-            <span>{body}</span>
-          </a>
-        ))}
-      </div>
-    </section>
+  <div class="rv-page">
+    <RvNav base={base} group={links.group} groupShort={links.groupShort} code={site.groupCode} />
 
-    <section class="relay-section relay-group" id="group" aria-labelledby="group-title">
-      <div class="section-heading">
-        <p class="kicker">VRChat Group</p>
-        <h2 id="group-title">공식 그룹과 참가 기준</h2>
-      </div>
-      <div class="relay-group-layout">
-        <figure class="relay-group-cover">
-          <img src={vrchatBannerImage} alt="Relay Vanguard VRChat 그룹 배너" loading="lazy" />
-          <figcaption>VRChat Group · RLYVG.8352 · KOR</figcaption>
-        </figure>
-        <div class="relay-contact-panel">
-          <p>
-            공식 VRChat 그룹은 Group+ 훈련 참가, 멤버 확인, 공지 동선의 기준점이다.
-            문의와 최종 가입 승인은 팀장 유기프, Discord <strong>yougif</strong>로 모은다.
+    <main id="top">
+      <!-- ============================================================ HERO -->
+      <section class="rv-hero" aria-labelledby="rv-hero-title">
+        <img class="rv-hero-bg" src={images.hero} alt="" width="1280" height="720" fetchpriority="high" />
+        <div class="rv-hero-glow" aria-hidden="true"></div>
+
+        <div class="rv-hero-inner">
+          <p class="rv-hero-kicker">
+            <span>VRC Boxing</span>
+            <span>Broadcast Team</span>
+            <span>KOR</span>
           </p>
-          <ul class="relay-principle-list">
-            {groupPoints.map((item) => <li>{item}</li>)}
-          </ul>
-          <div class="relay-stat-grid">
-            <span><strong>RLYVG.8352</strong>Group Code</span>
-            <span><strong>23</strong>Members</span>
-            <span><strong>KOR</strong>Language</span>
+
+          <h1 class="rv-hero-title" id="rv-hero-title">
+            <span>Relay</span>
+            <span>Vanguard</span>
+          </h1>
+
+          <p class="rv-hero-tagline">{site.tagline}</p>
+          <p class="rv-hero-slogan">{site.slogan}</p>
+          <p class="rv-hero-lead">
+            VRChat 복싱을 방송 가능한 오픈 스튜디오처럼 운영하는 한국어 팀.
+            링 위의 훈련이 그대로 클립이 되고, 그 클립이 다시 다음 연습의 기준이 됩니다.
+          </p>
+
+          <div class="rv-hero-actions">
+            <a class="rv-btn rv-btn--primary" href={links.group} target="_blank" rel="noopener">
+              VRChat 그룹 참가
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a class="rv-btn" href="#news">정기 연습·공지 보기</a>
           </div>
-          <div class="relay-member-actions">
-            <a href={vrchatGroupUrl}>VRChat 그룹</a>
-            <a href={vrchatShortUrl}>vrc.group</a>
-            <a href={vrchatMembersUrl}>멤버 보기</a>
+
+          <p class="rv-hero-next">
+            <span class="rv-dot" aria-hidden="true"></span>
+            다음 연습
+            <strong data-next-date>{nextSession?.label}</strong>
+            <span>21:00 KST</span>
+            <em data-next-count>D-</em>
+          </p>
+        </div>
+
+        <div class="rv-hero-bar">
+          <div>
+            <span>Regular Practice</span>
+            <strong>{scheduleShort}</strong>
+            <em>{site.scheduleNote}</em>
+          </div>
+          <div>
+            <span>Group Code</span>
+            <strong>{site.groupCode}</strong>
+            <em>vrc.group/RLYVG.8352</em>
+          </div>
+          <div>
+            <span>Studio</span>
+            <strong>방송 친화형 오픈 스튜디오</strong>
+            <em>녹화 · 클립 편집 환영</em>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="relay-section relay-languages" id="languages" aria-labelledby="languages-title">
-      <div class="section-heading">
-        <p class="kicker">Language Guide</p>
-        <h2 id="languages-title">다국어 안내</h2>
-      </div>
-      <div class="relay-language-grid">
-        {languageGuides.map((guide) => (
-          <article>
-            <span>{guide.lang}</span>
-            <strong>{guide.title}</strong>
-            <p>{guide.body}</p>
-            <a href={vrchatGroupUrl}>{guide.cta}</a>
-          </article>
-        ))}
-      </div>
-      <div class="relay-rule-strip" aria-label="가입 규칙">
-        {membershipRules.map((rule) => <p>{rule}</p>)}
-      </div>
-    </section>
+      <!-- ============================================================ 01 NEWS -->
+      <section class="rv-sec" id="news" aria-labelledby="rv-news-title">
+        <div class="rv-sec-head">
+          <span class="rv-sec-num" aria-hidden="true">01</span>
+          <div class="rv-sec-heading">
+            <p class="rv-eyebrow">Latest</p>
+            <h2 id="rv-news-title">최신 소식과 다음 연습</h2>
+          </div>
+          <p class="rv-sec-lead">
+            공지는 X에서, 훈련 장면은 YouTube에서 이어집니다. 페이지를 벗어나지 않고 타임라인과
+            플레이어를 그대로 불러옵니다.
+          </p>
+        </div>
 
-    <section class="relay-section relay-team" id="team" aria-labelledby="team-title">
-      <div class="section-heading">
-        <p class="kicker">Team</p>
-        <h2 id="team-title">팀장과 팀원</h2>
-      </div>
-      <div class="relay-member-grid">
-        {teamMembers.map((member) => (
-          <article>
-            {member.avatar ? (
-              <img
-                class="relay-member-avatar"
-                src={member.avatar}
-                alt={`${member.name} 프로필 이미지`}
-                loading="lazy"
-                style={member.avatarPosition ? `object-position: ${member.avatarPosition}` : undefined}
-              />
-            ) : null}
-            <span>{member.role}</span>
-            <strong>{member.name}</strong>
-            {member.alias ? <small class="relay-member-alias">{member.alias}</small> : null}
-            {member.badges?.length ? (
-              <div class="relay-member-badges">
-                {member.badges.map((badge) => <em>{badge}</em>)}
+        <div class="rv-news-grid">
+          <!-- X -->
+          <article class="rv-panel rv-xcard" aria-labelledby="rv-x-title">
+            <header class="rv-xcard-head">
+              <img class="rv-xcard-mark" src={images.emblem} alt="" width="351" height="351" loading="lazy" />
+              <div>
+                <strong id="rv-x-title">Relay Vanguard</strong>
+                <span>@relay_vanguard</span>
               </div>
-            ) : null}
-            <p>{member.body}</p>
-            <div class="relay-member-actions">
-              <a href={member.href}>{member.cta}</a>
-              {member.streamHref ? <a href={member.streamHref}>{member.streamCta}</a> : null}
-              {member.extraLinks?.map(([label, href]) => <a href={href}>{label}</a>)}
+              <a class="rv-mini-btn" href={links.relayX} target="_blank" rel="noopener">팔로우</a>
+            </header>
+
+            <div class="rv-xcard-static" data-x-static>
+              <p class="rv-xcard-label">최신 포스트</p>
+              <ul class="rv-notice-list">
+                {notices.map((notice) => (
+                  <li>
+                    <a href={notice.href} target="_blank" rel="noopener">
+                      <span class="rv-notice-date">{notice.date}</span>
+                      <strong>{notice.title}</strong>
+                      <p>{notice.body}</p>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <p class="rv-xcard-note" data-x-note>
+                최신 글은 X에서 바로 확인할 수 있습니다. 아래 타임라인은 불러오는 데 성공한 경우에만 표시됩니다.
+              </p>
+            </div>
+
+            <div class="rv-xcard-embed" data-x-embed hidden>
+              <a
+                class="twitter-timeline"
+                data-theme="dark"
+                data-height="420"
+                data-dnt="true"
+                data-chrome="noheader nofooter transparent"
+                href="https://x.com/relay_vanguard"
+              >X의 @relay_vanguard</a>
             </div>
           </article>
-        ))}
-      </div>
-    </section>
 
-    <section class="relay-section relay-explain" id="vrcboxing" aria-labelledby="vrc-title">
-      <div class="relay-principle-copy">
-        <p class="kicker">What We Play</p>
-        <h2 id="vrc-title">VRC Boxing이란</h2>
-        <p>
-          VRC Boxing은 VRChat 안에서 실제 몸 움직임을 이용해 복싱을 하는 활동이다.
-          Relay Vanguard는 이 활동을 한국어 훈련, 방송 화면, 숏폼 편집에 맞게 풀어낸다.
-        </p>
-      </div>
-      <div class="relay-character-panel">
-        <img src={characterImage} alt="Relay Vanguard 캐릭터 비주얼" loading="lazy" />
-      </div>
-      <ul class="relay-principle-list">
-        {vrcBoxingPoints.map((item) => <li>{item}</li>)}
-      </ul>
-    </section>
+          <div class="rv-news-stack">
+            <!-- NEXT SESSION -->
+            <article class="rv-panel rv-next" aria-labelledby="rv-next-title">
+              <div class="rv-next-top">
+                <p class="rv-eyebrow">Next Session</p>
+                <span class="rv-live" data-next-state>정기 연습</span>
+              </div>
+              <h3 id="rv-next-title" data-next-date>{nextSession?.label}</h3>
+              <p class="rv-next-time">
+                21:00 – 23:00 <span>KST</span> · <strong data-next-count>D-</strong>
+              </p>
+              <p class="rv-next-note">
+                1월 초까지 토요일 21:00 집중 운영입니다. 이후에는 월·토 21:00로 돌아갑니다.
+                처음이면 방송 동의와 훈련 수칙만 확인하고 그대로 들어오세요.
+              </p>
+              <div class="rv-next-foot">
+                <span>{site.groupCode}</span>
+                <a class="rv-mini-btn" href={links.group} target="_blank" rel="noopener">그룹 열기</a>
+              </div>
+              {followingSessions.length ? (
+                <p class="rv-next-follow">
+                  다음 회차 {followingSessions.map((session) => session.label).join(" · ")}
+                </p>
+              ) : null}
+            </article>
 
-    <section class="relay-section relay-reason" aria-labelledby="reason-title">
-      <div class="section-heading">
-        <p class="kicker">Why We Started</p>
-        <h2 id="reason-title">방송팀을 만든 계기</h2>
-      </div>
-      <div class="relay-text-grid">
-        {foundingReasons.map((reason) => (
-          <article>
-            <p>{reason}</p>
-          </article>
-        ))}
-      </div>
-    </section>
+            <!-- YOUTUBE -->
+            <article class="rv-panel rv-yt" data-yt aria-labelledby="rv-yt-title">
+              <div class="rv-yt-head">
+                <p class="rv-eyebrow">YouTube</p>
+                <h3 id="rv-yt-title">훈련 하이라이트</h3>
+                <a class="rv-mini-btn" href={links.relayYoutube} target="_blank" rel="noopener">@RelayVanguard</a>
+              </div>
 
-    <section class="relay-section relay-loop" id="operation" aria-labelledby="operation-title">
-      <div class="section-heading">
-        <p class="kicker">How We Operate</p>
-        <h2 id="operation-title">훈련 방식</h2>
-      </div>
-      <ol class="relay-loop-list">
-        {operatingLoop.map(([step, title, body]) => (
-          <li>
-            <span>{step}</span>
-            <strong>{title}</strong>
-            <p>{body}</p>
-          </li>
-        ))}
-      </ol>
-    </section>
+              <div class="rv-yt-stage" data-yt-stage>
+                <button class="rv-yt-facade" type="button" data-yt-facade data-yt-video={videos[0].id} aria-label={`${videos[0].title} 영상 재생`}>
+                  <img src={videos[0].thumb} alt="" width="960" height="540" loading="lazy" />
+                  <span class="rv-yt-veil" aria-hidden="true"></span>
+                  <span class="rv-yt-play" aria-hidden="true"></span>
+                  <span class="rv-yt-caption">
+                    <strong>{videos[0].title}</strong>
+                    <em>{videos[0].note}</em>
+                  </span>
+                </button>
+                <p class="rv-yt-fallback" data-yt-fallback hidden>
+                  플레이어를 불러오지 못했습니다.
+                  <a href={links.relayYoutube} target="_blank" rel="noopener">YouTube에서 보기 ↗</a>
+                </p>
+              </div>
 
-    <section class="relay-section relay-showcase" id="media" aria-labelledby="media-title">
-      <div class="section-heading">
-        <p class="kicker">Actual Media</p>
-        <h2 id="media-title">실제 훈련 장면</h2>
-      </div>
-      <div class="relay-showcase-grid">
-        {examples.map((example) => (
-          <a class="relay-showcase-card" href={example.href}>
-            <img src={example.image} alt={`${example.title} 미리보기`} loading="lazy" />
-            <span>{example.label}</span>
-            <strong>{example.title}</strong>
-            <p>{example.body}</p>
-            <em>{example.cta}</em>
-          </a>
-        ))}
-      </div>
-    </section>
+              <div class="rv-yt-chips" role="group" aria-label="다른 영상 선택">
+                {videos.map((video, index) => (
+                  <button
+                    type="button"
+                    class="rv-yt-chip"
+                    data-yt-video={video.id}
+                    aria-pressed={index === 0 ? "true" : "false"}
+                  >
+                    <strong>{video.title}</strong>
+                    <span>{video.note}</span>
+                  </button>
+                ))}
+              </div>
+            </article>
+          </div>
+        </div>
+        <div class="rv-highlights">
+          <div class="rv-gallery-label">
+            <span>Highlights</span>
+            <p>숏츠와 영상으로 보는 링 위의 순간</p>
+          </div>
+          <div class="rv-hl-grid">
+            {videos.map((video) => (
+              <button
+                class="rv-hl-card"
+                type="button"
+                data-video-id={video.id}
+                data-video-title={video.title}
+                data-video-kind={video.kind}
+                aria-label={`${video.title} 재생`}
+              >
+                <span class="rv-hl-media">
+                  <img src={video.thumb} alt={`${video.title} 미리보기`} width="960" height="540" loading="lazy" />
+                  <span class="rv-hl-play" aria-hidden="true"></span>
+                  <span class="rv-hl-tag">{video.kind}</span>
+                </span>
+                <span class="rv-hl-foot">
+                  <strong>{video.title}</strong>
+                  <em>{video.note}{video.date ? ` · ${video.date}` : ""}</em>
+                </span>
+              </button>
+            ))}
+          </div>
+          <p class="rv-hl-note">
+            카드를 누르면 이 자리에서 바로 재생됩니다. 플레이어가 막히는 환경에서는
+            <a href={links.relayYoutube} target="_blank" rel="noopener">YouTube 채널에서 보기 ↗</a>
+          </p>
+        </div>
+      </section>
 
-    <section class="relay-section relay-contact" id="contact" aria-labelledby="contact-title">
-      <div class="section-heading">
-        <p class="kicker">Contact</p>
-        <h2 id="contact-title">함께하는 방법</h2>
-      </div>
-      <div class="relay-contact-panel">
-        <p>
-          참가 전에는 방송과 녹화에 들어갈 수 있다는 점, 닉네임/아바타/음성이 노출될 수 있다는 점,
-          기본 매너와 스포츠맨십을 지키는 점을 먼저 확인한다.
-        </p>
-        <div class="relay-contact-grid">
-          {contacts.map(([label, title, value]) => (
-            <article>
-              <span>{label}</span>
-              <strong>{title}</strong>
-              {value.startsWith("http") ? <a href={value}>바로가기</a> : <p>{value}</p>}
+      <!-- ============================================================ 02 TEAM -->
+      <section class="rv-sec" id="team" aria-labelledby="rv-team-title">
+        <div class="rv-sec-head">
+          <span class="rv-sec-num" aria-hidden="true">02</span>
+          <div class="rv-sec-heading">
+            <p class="rv-eyebrow">Roster</p>
+            <h2 id="rv-team-title">링과 방송을 함께 만드는 9명</h2>
+          </div>
+          <p class="rv-sec-lead">
+            팀장과 운영·코치진, 그리고 꾸준히 연습에 나오는 팀원. 실력보다 참여와 스포츠맨십을
+            기준으로 모였습니다.
+          </p>
+        </div>
+
+        <div class="rv-roster">
+          {members.map((member) => (
+            <article class={`rv-member${member.lead ? " rv-member--lead" : ""}`}>
+              <div class="rv-member-media" data-media>
+                <span class="rv-member-initials" aria-hidden="true">{member.initials}</span>
+                {member.avatar ? (
+                  <img
+                    src={member.avatar}
+                    alt={`${member.name} 프로필`}
+                    loading="lazy"
+                    data-avatar
+                    style={member.avatarPosition ? `object-position: ${member.avatarPosition}` : undefined}
+                  />
+                ) : null}
+                <span class="rv-member-role">{member.role}</span>
+              </div>
+
+              <div class="rv-member-body">
+                <h3>
+                  {member.name}
+                  {member.alias ? <small>{member.alias}</small> : null}
+                </h3>
+                <ul class="rv-chips" aria-label="역할">
+                  {member.badges.map((badge) => <li>{badge}</li>)}
+                </ul>
+                <p>{member.body}</p>
+                <div class="rv-member-links">
+                  <a href={member.href} target="_blank" rel="noopener">{member.cta}</a>
+                  {member.streamHref ? (
+                    <a href={member.streamHref} target="_blank" rel="noopener">{member.streamCta}</a>
+                  ) : null}
+                  {member.extraLinks?.map(([label, href]) => (
+                    <a href={href} target="_blank" rel="noopener">{label}</a>
+                  ))}
+                </div>
+              </div>
             </article>
           ))}
         </div>
+
+        <p class="rv-staff-note">
+          <span>Staff</span>
+          {staffLine}
+        </p>
+      </section>
+
+      <!-- ============================================================ 03 WORLD -->
+      <section class="rv-sec" id="world" aria-labelledby="rv-world-title">
+        <div class="rv-sec-head">
+          <span class="rv-sec-num" aria-hidden="true">03</span>
+          <div class="rv-sec-heading">
+            <p class="rv-eyebrow">VRC Boxing</p>
+            <h2 id="rv-world-title">우리가 하는 운동</h2>
+          </div>
+          <p class="rv-sec-lead">
+            VRC Boxing은 VRChat 안에서 몸을 움직여 복싱을 하는 활동입니다. Relay Vanguard는 이
+            활동을 한국어 훈련, 방송 화면, 숏폼 편집에 맞게 풀어냅니다.
+          </p>
+        </div>
+
+        <div class="rv-world">
+          <div class="rv-world-copy">
+            <p class="rv-official">2026.05.11 VRC BOXING 공식팀 승격</p>
+            <ul class="rv-points">
+              {vrcBoxingPoints.map((point) => <li>{point}</li>)}
+            </ul>
+            <div class="rv-world-facts">
+              <div><strong>공식팀</strong><span>2026.05.11 VRC BOXING</span></div>
+              <div><strong>토 21:00</strong><span>1월 초까지 집중 운영</span></div>
+              <div><strong>2H</strong><span>회당 연습 시간</span></div>
+            </div>
+          </div>
+          <figure class="rv-world-art">
+            <img src={images.character} alt="Relay Vanguard 캐릭터 비주얼" width="1265" height="527" loading="lazy" />
+          </figure>
+        </div>
+
+        <div class="rv-lang" data-lang>
+          <div class="rv-lang-head">
+            <div>
+              <p class="rv-eyebrow">Language Guide</p>
+              <h3>세 언어로 같은 안내</h3>
+            </div>
+            <div class="rv-tabs" role="tablist" aria-label="안내 언어 선택">
+              {languageGuides.map((guide, index) => (
+                <button
+                  type="button"
+                  role="tab"
+                  class="rv-tab"
+                  id={`rv-tab-${guide.id}`}
+                  aria-controls={`rv-panel-${guide.id}`}
+                  aria-selected={index === 0 ? "true" : "false"}
+                  tabindex={index === 0 ? 0 : -1}
+                  data-lang-tab={guide.id}
+                >
+                  <span>{guide.label}</span>
+                  <em>{guide.name}</em>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div class="rv-lang-panels">
+            {languageGuides.map((guide, index) => (
+              <div
+                class="rv-lang-panel"
+                role="tabpanel"
+                id={`rv-panel-${guide.id}`}
+                aria-labelledby={`rv-tab-${guide.id}`}
+                lang={guide.lang}
+                data-lang-panel={guide.id}
+                hidden={index !== 0}
+              >
+                <div class="rv-lang-quote">
+                  <p class="rv-lang-title">{guide.title}</p>
+                  <p class="rv-lang-body">{guide.body}</p>
+                </div>
+                <ul class="rv-lang-points">
+                  {guide.points.map((point) => <li>{point}</li>)}
+                </ul>
+                <a class="rv-btn rv-btn--primary" href={links.group} target="_blank" rel="noopener">
+                  {guide.cta}
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ 04 TRAINING -->
+      <section class="rv-sec" id="training" aria-labelledby="rv-training-title">
+        <div class="rv-sec-head">
+          <span class="rv-sec-num" aria-hidden="true">04</span>
+          <div class="rv-sec-heading">
+            <p class="rv-eyebrow">How We Operate</p>
+            <h2 id="rv-training-title">한 번의 연습이 남기는 것</h2>
+          </div>
+          <p class="rv-sec-lead">
+            공지로 시작해 기록으로 끝납니다. 링 위에서 배운 것이 다음 연습과 다음 클립의 기준이
+            되도록 다섯 단계를 반복합니다.
+          </p>
+        </div>
+
+        <ol class="rv-steps">
+          {operatingLoop.map(([step, name, body]) => (
+            <li class="rv-step">
+              <span class="rv-step-num" aria-hidden="true">{step}</span>
+              <strong>{name}</strong>
+              <p>{body}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <!-- ============================================================ 05 GALLERY -->
+      <section class="rv-sec" id="gallery" aria-labelledby="rv-gallery-title">
+        <div class="rv-sec-head">
+          <span class="rv-sec-num" aria-hidden="true">05</span>
+          <div class="rv-sec-heading">
+            <p class="rv-eyebrow">Archive</p>
+            <h2 id="rv-gallery-title">포스터와 링 위의 기록</h2>
+          </div>
+          <p class="rv-sec-lead">
+            10월에서 11월로 이어진 포스터 변천, 연습회 사진, 그리고 팀 글러브와 유니폼까지.
+            이미지를 누르면 크게 열립니다.
+          </p>
+        </div>
+
+        <div class="rv-gallery-group">
+          <div class="rv-gallery-label">
+            <span>Poster Archive</span>
+            <p>모집 문구와 비주얼이 바뀐 순서대로</p>
+          </div>
+          <div class="rv-gallery-grid rv-gallery-grid--posters">
+            {posters.map((item, index) => (
+              <button
+                class="rv-tile rv-tile--poster"
+                type="button"
+                data-lb-src={item.src}
+                data-lb-title={item.title}
+                data-lb-text={item.caption}
+                data-lb-meta={item.meta}
+                data-lb-alt={item.alt}
+                aria-label={`${item.title} 크게 보기`}
+              >
+                <span class="rv-tile-media">
+                  <img src={item.src} alt={item.alt} loading="lazy" />
+                </span>
+                <span class="rv-tile-foot">
+                  <span class="rv-tile-meta">{item.meta}</span>
+                  <strong>{item.title}</strong>
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div class="rv-gallery-group">
+          <div class="rv-gallery-label">
+            <span>Training Floor</span>
+            <p>연습회에서 남긴 장면</p>
+          </div>
+          <div class="rv-gallery-grid rv-gallery-grid--wide">
+            {fieldShots.map((item) => (
+              <button
+                class="rv-tile rv-tile--wide"
+                type="button"
+                data-lb-src={item.src}
+                data-lb-title={item.title}
+                data-lb-text={item.caption}
+                data-lb-meta={item.meta}
+                data-lb-alt={item.alt}
+                aria-label={`${item.title} 크게 보기`}
+              >
+                <span class="rv-tile-media">
+                  <img src={item.src} alt={item.alt} loading="lazy" />
+                </span>
+                <span class="rv-tile-foot">
+                  <span class="rv-tile-meta">{item.meta}</span>
+                  <strong>{item.title}</strong>
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div class="rv-gallery-group">
+          <div class="rv-gallery-label">
+            <span>Gear &amp; Artwork</span>
+            <p>글러브, 텍스처, 유니폼</p>
+          </div>
+          <div class="rv-gallery-grid rv-gallery-grid--wide">
+            {gearShots.map((item) => (
+              <button
+                class="rv-tile rv-tile--wide"
+                type="button"
+                data-lb-src={item.src}
+                data-lb-title={item.title}
+                data-lb-text={item.caption}
+                data-lb-meta={item.meta}
+                data-lb-alt={item.alt}
+                aria-label={`${item.title} 크게 보기`}
+              >
+                <span class="rv-tile-media">
+                  <img src={item.src} alt={item.alt} loading="lazy" />
+                </span>
+                <span class="rv-tile-foot">
+                  <span class="rv-tile-meta">{item.meta}</span>
+                  <strong>{item.title}</strong>
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================ 06 JOIN -->
+      <section class="rv-sec rv-sec--join" id="join" aria-labelledby="rv-join-title">
+        <div class="rv-sec-head">
+          <span class="rv-sec-num" aria-hidden="true">06</span>
+          <div class="rv-sec-heading">
+            <p class="rv-eyebrow">Join</p>
+            <h2 id="rv-join-title">링 위에서 기다립니다</h2>
+          </div>
+          <p class="rv-sec-lead">
+            처음이어도 괜찮습니다. 방송에 나올 수 있다는 점만 받아들이면, 그룹 코드 하나로 바로
+            들어올 수 있습니다.
+          </p>
+        </div>
+
+        <div class="rv-join-hero">
+          <img class="rv-join-bg" src={images.banner} alt="" width="1600" height="900" loading="lazy" />
+          <div class="rv-join-body">
+            <p class="rv-eyebrow">Open Studio</p>
+            <h3>매주 월·토 21:00,<br />Group+ 인스턴스에서 만납니다.</h3>
+            <div class="rv-join-actions">
+              <a class="rv-btn rv-btn--primary" href={links.group} target="_blank" rel="noopener">
+                VRChat 그룹 참가
+                <span aria-hidden="true">↗</span>
+              </a>
+              <button class="rv-btn" type="button" data-share>이 페이지 공유</button>
+            </div>
+
+            <div class="rv-code" role="group" aria-label="그룹 코드">
+              <span class="rv-code-label">Group Code</span>
+              <strong>{site.groupCode}</strong>
+              <button class="rv-mini-btn" type="button" data-copy={site.groupCode}>복사</button>
+              <a class="rv-mini-btn" href={links.groupShort} target="_blank" rel="noopener">vrc.group</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="rv-channels">
+          {promoChannels.map((channel) => (
+            <a class="rv-channel" href={channel.href} target="_blank" rel="noopener">
+              <span class="rv-channel-label">{channel.label}</span>
+              <strong>{channel.value}</strong>
+              <em>{channel.note}</em>
+              <span class="rv-channel-go" aria-hidden="true">{channel.action} ↗</span>
+            </a>
+          ))}
+        </div>
+
+        <div class="rv-join-bottom">
+          <article class="rv-rules">
+            <h3>참가 전에 확인할 것</h3>
+            <ul>
+              {rules.map((rule) => <li>{rule}</li>)}
+            </ul>
+          </article>
+          <article class="rv-contact">
+            <h3>문의</h3>
+            <dl>
+              <div><dt>Discord</dt><dd>yougif</dd></div>
+              <div><dt>VRChat</dt><dd>유 기 프</dd></div>
+              <div><dt>Group</dt><dd>{site.groupCode}</dd></div>
+            </dl>
+            <p>가입 문의와 최종 승인은 Discord yougif로 모읍니다.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="rv-footer">
+      <div class="rv-footer-brand">
+        <img src={images.emblem} alt="" width="351" height="351" loading="lazy" />
+        <div>
+          <strong>RELAY VANGUARD</strong>
+          <span>{site.tagline} · {site.motto}</span>
+        </div>
       </div>
-    </section>
-    <section class="section research-panel" id="troubleshooting" aria-labelledby="troubleshooting-title">
-      <div class="section-heading"><p class="kicker">Troubleshooting</p><h2 id="troubleshooting-title">방송 장비 문제 해결 기록</h2></div>
-      <article class="workflow-note">
-        <div class="note-meta"><span>2026-10-17</span><strong>Warudo / RhyLive / iPhone USB</strong></div>
-        <h3>무선은 되는데 유선 페이셜이 끊긴다면</h3>
-        <p>iTunes에 아이폰이 잠깐 보였다 사라진 증상을 Apple USB 드라이버 변경으로 복구한 기록. 보안 기능을 끄지 않고 실제 연결 방식과 전후 결과를 비교했다.</p>
-        <a class="button ghost" href={`${base}workflow/rhylive-usb-driver-recovery/`}>문제 해결 글 보기</a>
-      </article>
-    </section>
-  </main>
+      <nav class="rv-footer-links" aria-label="Relay Vanguard 링크">
+        <a href={links.group} target="_blank" rel="noopener">VRChat 그룹</a>
+        <a href={links.relayX} target="_blank" rel="noopener">X</a>
+        <a href={links.relayYoutube} target="_blank" rel="noopener">YouTube</a>
+        <a href={links.instagram} target="_blank" rel="noopener">Instagram</a>
+        <a href={`${base}`}>Yougif 홈</a>
+      </nav>
+      <p class="rv-footer-note">© 2026 Relay Vanguard · VRC BOXING</p>
+    </footer>
+
+    <div class="rv-video" data-video-modal hidden>
+      <div class="rv-video-backdrop" data-video-close aria-hidden="true"></div>
+      <div class="rv-video-panel" role="dialog" aria-modal="true" aria-labelledby="rv-video-label">
+        <div class="rv-video-head">
+          <span class="rv-video-kind" data-video-kind></span>
+          <strong id="rv-video-label" data-video-label></strong>
+          <button class="rv-mini-btn" type="button" data-video-close>닫기 ✕</button>
+        </div>
+        <div class="rv-video-stage" data-video-stage></div>
+        <p class="rv-video-note">
+          재생이 되지 않으면 <a href={links.relayYoutube} target="_blank" rel="noopener">YouTube 채널</a>에서 확인하세요.
+        </p>
+      </div>
+    </div>
+
+    <RvLightbox />
+    <div class="rv-toast" data-toast role="status" aria-live="polite"></div>
+  </div>
 </BaseLayout>
+
+<style is:global>
+  .rv-page {
+    --rv-black: #05060a;
+    --rv-panel: #0b0e15;
+    --rv-panel-2: #10141d;
+    --rv-line: rgba(255, 255, 255, 0.1);
+    --rv-line-strong: rgba(255, 255, 255, 0.22);
+    --rv-text: #f2f5fa;
+    --rv-dim: #98a3b5;
+    --rv-red: #ff2f3d;
+    --rv-red-deep: #b30f1e;
+    --rv-silver: #cfd8e6;
+    --rv-blue: #8ab4ff;
+    --rv-display: "Oswald", "Arial Narrow", "Haettenschweiler", system-ui, sans-serif;
+    --rv-sans: "Inter", -apple-system, "Apple SD Gothic Neo", "Pretendard", "Malgun Gothic",
+      "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+    --rv-pad: clamp(1.1rem, 4.5vw, 3.2rem);
+    --rv-max: 1240px;
+    position: relative;
+    color: var(--rv-text);
+    font-family: var(--rv-sans);
+    background:
+      radial-gradient(80% 45% at 15% 0%, rgba(255, 47, 61, 0.1), transparent 70%),
+      radial-gradient(70% 40% at 88% 12%, rgba(138, 180, 255, 0.08), transparent 70%),
+      var(--rv-black);
+    overflow-x: clip;
+  }
+
+  .rv-page :where(h1, h2, h3, h4, p, ul, ol, li, figure, dl, dd, dt) {
+    margin: 0;
+  }
+
+  .rv-page :where(ul, ol) {
+    padding: 0;
+    list-style: none;
+  }
+
+  .rv-page :where(a) {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .rv-page :where(img) {
+    display: block;
+    max-width: 100%;
+  }
+
+  .rv-page :where(button) {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+
+  .rv-page :where([hidden]) {
+    display: none !important;
+  }
+
+  .rv-page :where(:focus-visible) {
+    outline: 2px solid var(--rv-red);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  body.rv-no-scroll {
+    overflow: hidden;
+  }
+
+  /* ------------------------------------------------------------- 공통 */
+  .rv-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.9rem 1.5rem;
+    border-radius: 999px;
+    border: 1px solid var(--rv-line-strong);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--rv-text);
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.01em;
+    transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    white-space: nowrap;
+  }
+
+  .rv-btn:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.09);
+  }
+
+  .rv-btn--primary {
+    background: linear-gradient(180deg, #ff3a47, #c00e1e);
+    border-color: transparent;
+    box-shadow: 0 16px 34px -18px rgba(255, 47, 61, 0.95);
+  }
+
+  .rv-btn--primary:hover {
+    background: linear-gradient(180deg, #ff5460, #d21122);
+  }
+
+  .rv-btn--sm {
+    padding: 0.55rem 1rem;
+    font-size: 0.84rem;
+  }
+
+  .rv-mini-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.38rem 0.8rem;
+    border-radius: 999px;
+    border: 1px solid var(--rv-line-strong);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--rv-text);
+    background: rgba(255, 255, 255, 0.05);
+    transition: background 0.18s ease, border-color 0.18s ease;
+    white-space: nowrap;
+  }
+
+  .rv-mini-btn:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.4);
+  }
+
+  .rv-eyebrow {
+    font-family: var(--rv-display);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    color: var(--rv-red);
+  }
+
+  /* ------------------------------------------------------------- NAV */
+  .rv-nav {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: rgba(5, 6, 10, 0.55);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid transparent;
+    transition: background 0.25s ease, border-color 0.25s ease;
+  }
+
+  .rv-nav.is-scrolled,
+  .rv-nav.is-open {
+    background: rgba(5, 6, 10, 0.92);
+    border-bottom-color: var(--rv-line);
+  }
+
+  .rv-nav-inner {
+    width: min(var(--rv-max), 100% - var(--rv-pad));
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: clamp(0.8rem, 2vw, 2rem);
+    padding: 0.7rem 0;
+  }
+
+  .rv-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex: 0 0 auto;
+  }
+
+  .rv-brand-mark {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 10px rgba(255, 47, 61, 0.35));
+  }
+
+  .rv-brand-text {
+    display: grid;
+    line-height: 1;
+  }
+
+  .rv-brand-text strong {
+    font-family: var(--rv-display);
+    font-size: 1.02rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+  }
+
+  .rv-brand-text em {
+    font-style: normal;
+    font-size: 0.56rem;
+    letter-spacing: 0.24em;
+    color: var(--rv-dim);
+    margin-top: 0.25rem;
+  }
+
+  .rv-nav-links {
+    display: flex;
+    align-items: center;
+    gap: clamp(0.4rem, 1.4vw, 1.2rem);
+    margin-left: auto;
+    font-size: 0.86rem;
+    color: var(--rv-dim);
+  }
+
+  .rv-nav-links a {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    padding: 0.45rem 0.2rem;
+    border-bottom: 1px solid transparent;
+    transition: color 0.18s ease, border-color 0.18s ease;
+    white-space: nowrap;
+  }
+
+  .rv-nav-links a span {
+    font-family: var(--rv-display);
+    font-size: 0.62rem;
+    color: rgba(255, 255, 255, 0.35);
+  }
+
+  .rv-nav-links a:hover,
+  .rv-nav-links a.is-active {
+    color: var(--rv-text);
+    border-bottom-color: var(--rv-red);
+  }
+
+  .rv-nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex: 0 0 auto;
+  }
+
+  .rv-nav-toggle {
+    display: none;
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--rv-line-strong);
+    border-radius: 12px;
+    position: relative;
+  }
+
+  .rv-nav-toggle span,
+  .rv-nav-toggle span::before,
+  .rv-nav-toggle span::after {
+    position: absolute;
+    left: 50%;
+    width: 18px;
+    height: 1.5px;
+    background: var(--rv-text);
+    transform: translateX(-50%);
+    transition: transform 0.2s ease, opacity 0.2s ease;
+  }
+
+  .rv-nav-toggle span {
+    top: 50%;
+    margin-top: -0.75px;
+  }
+
+  .rv-nav-toggle span::before,
+  .rv-nav-toggle span::after {
+    content: "";
+    left: 0;
+    transform: none;
+  }
+
+  .rv-nav-toggle span::before {
+    top: -6px;
+  }
+
+  .rv-nav-toggle span::after {
+    top: 6px;
+  }
+
+  .rv-nav.is-open .rv-nav-toggle span {
+    background: transparent;
+  }
+
+  .rv-nav.is-open .rv-nav-toggle span::before {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  .rv-nav.is-open .rv-nav-toggle span::after {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  .rv-nav-sheet {
+    width: min(var(--rv-max), 100% - var(--rv-pad));
+    margin: 0 auto;
+    padding: 0.4rem 0 1.2rem;
+    display: grid;
+    gap: 0.2rem;
+  }
+
+  .rv-nav-sheet nav {
+    display: grid;
+    gap: 0.1rem;
+  }
+
+  .rv-nav-sheet nav a {
+    display: flex;
+    align-items: baseline;
+    gap: 0.7rem;
+    padding: 0.75rem 0.2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    font-size: 1.05rem;
+    color: var(--rv-text);
+  }
+
+  .rv-nav-sheet nav a span {
+    font-family: var(--rv-display);
+    font-size: 0.72rem;
+    color: var(--rv-red);
+  }
+
+  .rv-nav-sheet-cta {
+    display: grid;
+    gap: 0.6rem;
+    margin-top: 0.9rem;
+  }
+
+  /* ------------------------------------------------------------- HERO */
+  .rv-hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: min(calc(100svh - 63px), 940px);
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .rv-hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 72% center;
+    z-index: -2;
+    filter: blur(2px) brightness(0.82) saturate(1.05);
+    transform: scale(1.04);
+  }
+
+  .rv-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(180deg, rgba(5, 6, 10, 0.88) 0%, rgba(5, 6, 10, 0.42) 30%, rgba(5, 6, 10, 0.76) 68%, #05060a 100%),
+      linear-gradient(90deg, rgba(5, 6, 10, 0.94) 0%, rgba(5, 6, 10, 0.52) 48%, rgba(5, 6, 10, 0.12) 100%);
+  }
+
+  .rv-hero-glow {
+    position: absolute;
+    inset: auto 0 -30% 0;
+    height: 60%;
+    z-index: -1;
+    background: radial-gradient(60% 100% at 25% 100%, rgba(255, 47, 61, 0.28), transparent 70%);
+    pointer-events: none;
+  }
+
+  .rv-hero-inner {
+    width: min(var(--rv-max), 100% - var(--rv-pad));
+    margin: 0 auto;
+    padding: clamp(3.2rem, 11vh, 7rem) 0 clamp(1.6rem, 3.6vh, 2.6rem);
+  }
+
+  .rv-hero-kicker {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--rv-display);
+    font-size: 0.7rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--rv-dim);
+  }
+
+  .rv-hero-kicker span + span::before {
+    content: "·";
+    margin-right: 0.6rem;
+    color: var(--rv-red);
+  }
+
+  .rv-hero-title {
+    margin: 1.1rem 0 0;
+    font-family: var(--rv-display);
+    font-weight: 600;
+    font-size: clamp(3.3rem, 12.5vw, 8.4rem);
+    line-height: 0.82;
+    letter-spacing: 0.005em;
+    text-transform: uppercase;
+    background: linear-gradient(178deg, #ffffff 4%, #dfe7f2 38%, #8f9bad 62%, #f4f7fb 96%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 18px 40px rgba(0, 0, 0, 0.6));
+  }
+
+  .rv-hero-title span {
+    display: block;
+  }
+
+  .rv-hero-title span:last-child {
+    background: linear-gradient(180deg, #ffe9ea 0%, #ff5f6a 40%, #b3121f 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .rv-hero-tagline {
+    margin-top: 1rem;
+    font-family: var(--rv-display);
+    font-size: clamp(1.05rem, 2.4vw, 1.5rem);
+    letter-spacing: 0.08em;
+    color: var(--rv-silver);
+  }
+
+  .rv-hero-slogan {
+    margin-top: 0.35rem;
+    font-size: clamp(0.9rem, 1.9vw, 1.06rem);
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: #d9e1ec;
+    word-break: keep-all;
+  }
+
+  .rv-hero-lead {
+    margin-top: 0.9rem;
+    max-width: 34rem;
+    font-size: clamp(0.94rem, 1.6vw, 1.06rem);
+    line-height: 1.72;
+    color: #cfd6e2;
+    word-break: keep-all;
+  }
+
+  .rv-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin-top: 1.7rem;
+  }
+
+  .rv-hero-next {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    font-size: 0.86rem;
+    color: var(--rv-dim);
+  }
+
+  .rv-hero-next strong {
+    color: var(--rv-text);
+    font-weight: 700;
+  }
+
+  .rv-hero-next em {
+    font-style: normal;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 47, 61, 0.5);
+    background: rgba(255, 47, 61, 0.12);
+    color: #ffb3b8;
+    font-size: 0.74rem;
+    font-weight: 700;
+  }
+
+  .rv-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--rv-red);
+    box-shadow: 0 0 0 4px rgba(255, 47, 61, 0.18);
+    animation: rv-pulse 2.4s ease-in-out infinite;
+  }
+
+  @keyframes rv-pulse {
+    0%,
+    100% {
+      box-shadow: 0 0 0 3px rgba(255, 47, 61, 0.16);
+    }
+    50% {
+      box-shadow: 0 0 0 7px rgba(255, 47, 61, 0.04);
+    }
+  }
+
+  .rv-hero-bar {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--rv-line);
+    background: rgba(5, 6, 10, 0.66);
+    backdrop-filter: blur(14px);
+  }
+
+  .rv-hero-bar > div {
+    display: grid;
+    gap: 0.28rem;
+    padding: 1.05rem clamp(1rem, 3vw, 2.4rem);
+    border-right: 1px solid var(--rv-line);
+    min-width: 0;
+  }
+
+  .rv-hero-bar > div:last-child {
+    border-right: 0;
+  }
+
+  .rv-hero-bar span {
+    font-family: var(--rv-display);
+    font-size: 0.62rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--rv-dim);
+  }
+
+  .rv-hero-bar strong {
+    font-family: var(--rv-display);
+    font-size: clamp(1rem, 1.9vw, 1.4rem);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    color: var(--rv-text);
+    overflow-wrap: anywhere;
+  }
+
+  .rv-hero-bar em {
+    font-style: normal;
+    font-size: 0.76rem;
+    color: var(--rv-dim);
+  }
+
+  /* ------------------------------------------------------------- SECTION */
+  .rv-sec {
+    scroll-margin-top: 68px;
+    width: min(var(--rv-max), 100% - var(--rv-pad));
+    margin: 0 auto;
+    padding: clamp(3.2rem, 7vw, 5.6rem) 0;
+  }
+
+  .rv-sec-head {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 0.95fr);
+    align-items: end;
+    gap: clamp(0.8rem, 2.4vw, 2rem);
+    padding-bottom: clamp(1.4rem, 3vw, 2.2rem);
+    border-bottom: 1px solid var(--rv-line);
+    margin-bottom: clamp(1.6rem, 4vw, 2.8rem);
+  }
+
+  .rv-sec-num {
+    font-family: var(--rv-display);
+    font-size: clamp(2.6rem, 6.4vw, 4.8rem);
+    line-height: 0.78;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3);
+  }
+
+  .rv-sec-heading h2 {
+    margin-top: 0.5rem;
+    font-size: clamp(1.65rem, 3.6vw, 2.7rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.16;
+    word-break: keep-all;
+  }
+
+  .rv-sec-lead {
+    font-size: 0.92rem;
+    line-height: 1.72;
+    color: var(--rv-dim);
+    word-break: keep-all;
+  }
+
+  .rv-panel {
+    border: 1px solid var(--rv-line);
+    border-radius: 20px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
+    padding: clamp(1.1rem, 2.6vw, 1.7rem);
+    min-width: 0;
+  }
+
+  /* ------------------------------------------------------------- NEWS */
+  .rv-news-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(0.9rem, 2vw, 1.4rem);
+    align-items: start;
+  }
+
+  .rv-xcard {
+    display: grid;
+    gap: 1rem;
+    align-content: start;
+  }
+
+  .rv-xcard-head {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+
+  .rv-xcard-mark {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+  }
+
+  .rv-xcard-head div {
+    display: grid;
+    line-height: 1.25;
+    min-width: 0;
+  }
+
+  .rv-xcard-head strong {
+    font-size: 0.98rem;
+  }
+
+  .rv-xcard-head span {
+    font-size: 0.8rem;
+    color: var(--rv-dim);
+  }
+
+  .rv-xcard-head a {
+    margin-left: auto;
+  }
+
+  .rv-notice-list {
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  .rv-notice-list a {
+    display: grid;
+    gap: 0.2rem;
+    padding: 0.85rem 0.95rem;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.025);
+    transition: border-color 0.18s ease, background 0.18s ease;
+  }
+
+  .rv-notice-list a:hover {
+    border-color: rgba(255, 255, 255, 0.26);
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .rv-notice-date {
+    font-family: var(--rv-display);
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    color: var(--rv-red);
+  }
+
+  .rv-notice-list strong {
+    font-size: 0.98rem;
+  }
+
+  .rv-notice-list p {
+    font-size: 0.83rem;
+    line-height: 1.6;
+    color: var(--rv-dim);
+    word-break: keep-all;
+  }
+
+  .rv-xcard-note {
+    margin-top: 0.8rem;
+    font-size: 0.75rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.4);
+  }
+
+  .rv-xcard-embed {
+    border-radius: 14px;
+    overflow: hidden;
+    border-top: 1px solid var(--rv-line);
+    padding-top: 1rem;
+  }
+
+  .rv-xcard-label {
+    font-family: var(--rv-display);
+    font-size: 0.66rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.45);
+    margin-bottom: 0.5rem;
+  }
+
+  .rv-news-stack {
+    display: grid;
+    gap: clamp(0.9rem, 2vw, 1.4rem);
+    min-width: 0;
+  }
+
+  .rv-next {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(70% 120% at 100% 0%, rgba(255, 47, 61, 0.22), transparent 62%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
+  }
+
+  .rv-next-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .rv-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    background: rgba(255, 47, 61, 0.16);
+    border: 1px solid rgba(255, 47, 61, 0.4);
+    color: #ffc2c6;
+  }
+
+  .rv-live.is-live {
+    background: rgba(255, 47, 61, 0.9);
+    color: #fff;
+  }
+
+  .rv-next h3 {
+    margin-top: 0.7rem;
+    font-family: var(--rv-display);
+    font-size: clamp(1.7rem, 4vw, 2.4rem);
+    font-weight: 500;
+    letter-spacing: 0.03em;
+  }
+
+  .rv-next-time {
+    margin-top: 0.2rem;
+    font-size: 0.9rem;
+    color: var(--rv-dim);
+  }
+
+  .rv-next-time span {
+    font-family: var(--rv-display);
+    font-size: 0.74rem;
+    letter-spacing: 0.18em;
+  }
+
+  .rv-next-time strong {
+    color: #ffc2c6;
+  }
+
+  .rv-next-note {
+    margin-top: 0.8rem;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: var(--rv-dim);
+    word-break: keep-all;
+  }
+
+  .rv-next-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 1rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--rv-line);
+  }
+
+  .rv-next-foot span {
+    font-family: var(--rv-display);
+    letter-spacing: 0.16em;
+    font-size: 0.95rem;
+  }
+
+  .rv-next-follow {
+    margin-top: 0.6rem;
+    font-size: 0.76rem;
+    color: rgba(255, 255, 255, 0.42);
+  }
+
+  /* YouTube */
+  .rv-yt {
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .rv-yt-head {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    flex-wrap: wrap;
+  }
+
+  .rv-yt-head h3 {
+    font-size: 1.05rem;
+    font-weight: 800;
+  }
+
+  .rv-yt-head a {
+    margin-left: auto;
+  }
+
+  .rv-yt-stage {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #000;
+  }
+
+  .rv-yt-stage iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .rv-yt-facade {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .rv-yt-facade img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 38%;
+    transform: scale(1.02);
+    transition: transform 0.6s ease;
+  }
+
+  .rv-yt-facade:hover img {
+    transform: scale(1.06);
+  }
+
+  .rv-yt-veil {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(5, 6, 10, 0.1), rgba(5, 6, 10, 0.85));
+  }
+
+  .rv-yt-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: clamp(52px, 9vw, 74px);
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.8);
+  }
+
+  .rv-yt-play::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 54%;
+    transform: translate(-50%, -50%);
+    border-style: solid;
+    border-width: 10px 0 10px 16px;
+    border-color: transparent transparent transparent #0b0e15;
+  }
+
+  .rv-yt-caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: grid;
+    gap: 0.15rem;
+    padding: 1rem 1.1rem;
+    text-align: left;
+  }
+
+  .rv-yt-caption strong {
+    font-size: 0.98rem;
+  }
+
+  .rv-yt-caption em {
+    font-style: normal;
+    font-size: 0.76rem;
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .rv-yt-fallback {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    gap: 0.4rem;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--rv-dim);
+    background: rgba(5, 6, 10, 0.9);
+    padding: 1rem;
+  }
+
+  .rv-yt-fallback a {
+    color: #ffc2c6;
+    font-weight: 700;
+  }
+
+  .rv-yt-chips {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .rv-yt-chip {
+    display: grid;
+    gap: 0.15rem;
+    padding: 0.6rem 0.7rem;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.025);
+    text-align: left;
+    transition: border-color 0.18s ease, background 0.18s ease;
+  }
+
+  .rv-yt-chip strong {
+    font-size: 0.8rem;
+    line-height: 1.35;
+  }
+
+  .rv-yt-chip span {
+    font-size: 0.68rem;
+    color: var(--rv-dim);
+    line-height: 1.4;
+  }
+
+  .rv-yt-chip:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+  }
+
+  .rv-yt-chip[aria-pressed="true"] {
+    border-color: rgba(255, 47, 61, 0.6);
+    background: rgba(255, 47, 61, 0.12);
+  }
+
+  /* ------------------------------------------------------------- HIGHLIGHTS */
+  .rv-highlights {
+    margin-top: clamp(1.6rem, 4vw, 2.6rem);
+  }
+
+  .rv-hl-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(0.6rem, 1.4vw, 0.9rem);
+  }
+
+  .rv-hl-card {
+    display: grid;
+    gap: 0.55rem;
+    text-align: left;
+    min-width: 0;
+  }
+
+  .rv-hl-media {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--rv-line);
+    background: #000;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .rv-hl-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease, opacity 0.3s ease;
+    opacity: 0.92;
+  }
+
+  .rv-hl-card:hover .rv-hl-media {
+    border-color: rgba(255, 255, 255, 0.34);
+    transform: translateY(-2px);
+  }
+
+  .rv-hl-card:hover .rv-hl-media img {
+    transform: scale(1.04);
+    opacity: 1;
+  }
+
+  .rv-hl-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px;
+    height: 44px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.9);
+  }
+
+  .rv-hl-play::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 54%;
+    transform: translate(-50%, -50%);
+    border-style: solid;
+    border-width: 8px 0 8px 13px;
+    border-color: transparent transparent transparent #0b0e15;
+  }
+
+  .rv-hl-tag {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.64rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    background: rgba(5, 6, 10, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    backdrop-filter: blur(4px);
+  }
+
+  .rv-hl-foot {
+    display: grid;
+    gap: 0.1rem;
+    min-width: 0;
+  }
+
+  .rv-hl-foot strong {
+    font-size: 0.86rem;
+    font-weight: 700;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .rv-hl-foot em {
+    font-style: normal;
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.45);
+  }
+
+  .rv-hl-note {
+    margin-top: 0.8rem;
+    font-size: 0.76rem;
+    color: rgba(255, 255, 255, 0.42);
+  }
+
+  .rv-hl-note a {
+    color: #ffc2c6;
+    font-weight: 700;
+  }
+
+  /* ------------------------------------------------------------- VIDEO MODAL */
+  .rv-video {
+    position: fixed;
+    inset: 0;
+    z-index: 210;
+    display: grid;
+    place-items: center;
+    padding: clamp(0.8rem, 3vw, 2rem);
+  }
+
+  .rv-video-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(3, 4, 7, 0.94);
+    backdrop-filter: blur(10px);
+  }
+
+  .rv-video-panel {
+    position: relative;
+    width: min(1000px, 100%);
+    display: grid;
+    gap: 0.7rem;
+    padding: clamp(0.8rem, 2vw, 1.2rem);
+    border-radius: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: #080a0f;
+  }
+
+  .rv-video-head {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-width: 0;
+  }
+
+  .rv-video-kind {
+    font-family: var(--rv-display);
+    font-size: 0.66rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--rv-red);
+  }
+
+  .rv-video-head strong {
+    font-size: 0.95rem;
+    overflow-wrap: anywhere;
+    min-width: 0;
+  }
+
+  .rv-video-head button {
+    margin-left: auto;
+  }
+
+  .rv-video-stage {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #000;
+  }
+
+  .rv-video-stage iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .rv-video-note {
+    font-size: 0.74rem;
+    color: rgba(255, 255, 255, 0.42);
+  }
+
+  .rv-video-note a {
+    color: #ffc2c6;
+    font-weight: 700;
+  }
+
+  /* ------------------------------------------------------------- ROSTER */
+  .rv-roster {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(0.7rem, 1.6vw, 1.05rem);
+  }
+
+  .rv-member {
+    position: relative;
+    display: grid;
+    gap: 0.85rem;
+    align-content: start;
+    padding: 0.75rem;
+    border-radius: 18px;
+    border: 1px solid var(--rv-line);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.012));
+    min-width: 0;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .rv-member:hover {
+    border-color: rgba(255, 255, 255, 0.24);
+    transform: translateY(-2px);
+  }
+
+  .rv-member--lead {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+    align-items: stretch;
+    padding: 0.85rem;
+    background:
+      radial-gradient(80% 120% at 0% 0%, rgba(255, 47, 61, 0.16), transparent 60%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
+  }
+
+  .rv-member-media {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    border-radius: 13px;
+    overflow: hidden;
+    background:
+      radial-gradient(70% 70% at 50% 30%, rgba(138, 180, 255, 0.18), transparent 70%),
+      linear-gradient(160deg, #161b26, #0a0d13);
+  }
+
+  .rv-member--lead .rv-member-media {
+    aspect-ratio: auto;
+    min-height: 230px;
+  }
+
+  .rv-member-media img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .rv-member-media.is-broken img {
+    display: none;
+  }
+
+  .rv-member-initials {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-family: var(--rv-display);
+    font-size: 2.2rem;
+    letter-spacing: 0.12em;
+    color: rgba(255, 255, 255, 0.34);
+  }
+
+  .rv-member-role {
+    position: absolute;
+    top: 0.55rem;
+    left: 0.55rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    background: rgba(5, 6, 10, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(6px);
+  }
+
+  .rv-member--lead .rv-member-role {
+    background: var(--rv-red);
+    border-color: transparent;
+  }
+
+  .rv-member-body {
+    display: grid;
+    gap: 0.5rem;
+    align-content: start;
+    min-width: 0;
+    padding: 0 0.25rem 0.25rem;
+  }
+
+  .rv-member--lead .rv-member-body {
+    padding: 0.5rem 0.5rem 0.5rem 0.4rem;
+    align-content: center;
+  }
+
+  .rv-member-body h3 {
+    font-size: 1.02rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  .rv-member-body h3 small {
+    display: block;
+    margin-top: 0.15rem;
+    font-size: 0.74rem;
+    font-weight: 500;
+    color: var(--rv-dim);
+    letter-spacing: 0.02em;
+    overflow-wrap: anywhere;
+  }
+
+  .rv-member--lead .rv-member-body h3 {
+    font-size: clamp(1.35rem, 2.6vw, 1.9rem);
+    font-family: var(--rv-display);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+
+  .rv-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+
+  .rv-chips li {
+    padding: 0.14rem 0.5rem;
+    border-radius: 999px;
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  .rv-member--lead .rv-chips li {
+    color: #ffc9cd;
+    border-color: rgba(255, 47, 61, 0.34);
+    background: rgba(255, 47, 61, 0.1);
+  }
+
+  .rv-member-body p {
+    font-size: 0.82rem;
+    line-height: 1.65;
+    color: var(--rv-dim);
+    word-break: keep-all;
+  }
+
+  .rv-member--lead .rv-member-body p {
+    font-size: 0.92rem;
+    max-width: 46rem;
+  }
+
+  .rv-member-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin-top: 0.15rem;
+  }
+
+  .rv-member-links a {
+    padding: 0.2rem 0.55rem;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.78);
+    transition: background 0.18s ease, color 0.18s ease;
+  }
+
+  .rv-member-links a:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+  }
+
+  .rv-staff-note {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.55rem;
+    margin-top: 1.1rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+    font-size: 0.8rem;
+    color: var(--rv-dim);
+  }
+
+  .rv-staff-note span {
+    font-family: var(--rv-display);
+    font-size: 0.66rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--rv-red);
+  }
+
+  /* ------------------------------------------------------------- WORLD */
+  .rv-world {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(1rem, 3vw, 2.2rem);
+    align-items: center;
+  }
+
+  .rv-world-copy {
+    display: grid;
+    gap: 1.2rem;
+    justify-items: start;
+  }
+
+  .rv-official {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.32rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 47, 61, 0.42);
+    background: rgba(255, 47, 61, 0.1);
+    color: #ffc2c6;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+
+  .rv-points {
+    display: grid;
+    gap: 0.8rem;
+  }
+
+  .rv-points li {
+    position: relative;
+    padding-left: 1.4rem;
+    font-size: 0.94rem;
+    line-height: 1.75;
+    color: #cdd5e2;
+    word-break: keep-all;
+  }
+
+  .rv-points li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 7px;
+    height: 7px;
+    border-radius: 2px;
+    background: var(--rv-red);
+    box-shadow: 0 0 10px rgba(255, 47, 61, 0.6);
+  }
+
+  .rv-world-facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.6rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--rv-line);
+  }
+
+  .rv-world-facts div {
+    display: grid;
+    gap: 0.15rem;
+    min-width: 0;
+  }
+
+  .rv-world-facts strong {
+    font-family: var(--rv-display);
+    font-size: clamp(1.3rem, 3vw, 1.9rem);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+
+  .rv-world-facts span {
+    font-size: 0.74rem;
+    color: var(--rv-dim);
+  }
+
+  .rv-world-art {
+    position: relative;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid var(--rv-line);
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .rv-world-art img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+
+  /* 언어 탭 */
+  .rv-lang {
+    margin-top: clamp(1.4rem, 4vw, 2.6rem);
+    border: 1px solid var(--rv-line);
+    border-radius: 22px;
+    padding: clamp(1.1rem, 3vw, 2rem);
+    background:
+      radial-gradient(70% 100% at 100% 0%, rgba(138, 180, 255, 0.12), transparent 60%),
+      linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.012));
+  }
+
+  .rv-lang-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .rv-lang-head h3 {
+    margin-top: 0.4rem;
+    font-size: clamp(1.2rem, 2.6vw, 1.6rem);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+
+  .rv-tabs {
+    display: inline-flex;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border-radius: 999px;
+    border: 1px solid var(--rv-line);
+    background: rgba(0, 0, 0, 0.4);
+  }
+
+  .rv-tab {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.35rem;
+    padding: 0.5rem 0.9rem;
+    border-radius: 999px;
+    color: var(--rv-dim);
+    transition: background 0.18s ease, color 0.18s ease;
+  }
+
+  .rv-tab span {
+    font-family: var(--rv-display);
+    font-size: 0.86rem;
+    letter-spacing: 0.12em;
+  }
+
+  .rv-tab em {
+    font-style: normal;
+    font-size: 0.7rem;
+  }
+
+  .rv-tab:hover {
+    color: var(--rv-text);
+  }
+
+  .rv-tab[aria-selected="true"] {
+    background: #f2f5fa;
+    color: #07090e;
+  }
+
+  .rv-lang-panels {
+    margin-top: 1.3rem;
+  }
+
+  .rv-lang-panel {
+    display: grid;
+    gap: 1rem;
+    animation: rv-fade 0.3s ease;
+  }
+
+  @keyframes rv-fade {
+    from {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .rv-lang-quote {
+    display: grid;
+    gap: 0.55rem;
+    padding-left: clamp(0.8rem, 2vw, 1.2rem);
+    border-left: 2px solid rgba(255, 47, 61, 0.6);
+  }
+
+  .rv-lang-title {
+    font-family: var(--rv-display);
+    font-size: clamp(1.4rem, 3.4vw, 2.1rem);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+  }
+
+  .rv-lang-body {
+    max-width: 52rem;
+    font-size: 0.94rem;
+    line-height: 1.78;
+    color: #ccd5e2;
+    word-break: keep-all;
+  }
+
+  .rv-lang-points {
+    display: grid;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    color: var(--rv-dim);
+    line-height: 1.6;
+  }
+
+  .rv-lang-points li::before {
+    content: "— ";
+    color: rgba(255, 47, 61, 0.8);
+  }
+
+  .rv-lang-panel .rv-btn {
+    justify-self: start;
+  }
+
+  /* ------------------------------------------------------------- STEPS */
+  .rv-steps {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(0.7rem, 1.8vw, 1.3rem);
+  }
+
+  .rv-step {
+    position: relative;
+    display: grid;
+    gap: 0.4rem;
+    align-content: start;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    min-width: 0;
+  }
+
+  .rv-step::before {
+    content: "";
+    position: absolute;
+    top: -4px;
+    left: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--rv-red);
+    box-shadow: 0 0 14px 2px rgba(255, 47, 61, 0.55);
+  }
+
+  .rv-step-num {
+    font-family: var(--rv-display);
+    font-size: 0.78rem;
+    letter-spacing: 0.24em;
+    color: var(--rv-red);
+  }
+
+  .rv-step strong {
+    font-size: 1.05rem;
+    font-weight: 800;
+  }
+
+  .rv-step p {
+    font-size: 0.82rem;
+    line-height: 1.65;
+    color: var(--rv-dim);
+    word-break: keep-all;
+  }
+
+  /* ------------------------------------------------------------- GALLERY */
+  .rv-gallery-group + .rv-gallery-group {
+    margin-top: clamp(1.6rem, 4vw, 2.6rem);
+  }
+
+  .rv-gallery-label {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.8rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  .rv-gallery-label span {
+    font-family: var(--rv-display);
+    font-size: 0.78rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--rv-silver);
+  }
+
+  .rv-gallery-label p {
+    font-size: 0.76rem;
+    color: rgba(255, 255, 255, 0.4);
+  }
+
+  .rv-gallery-grid {
+    display: grid;
+    gap: clamp(0.6rem, 1.4vw, 0.9rem);
+  }
+
+  .rv-gallery-grid--posters {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .rv-gallery-grid--wide {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .rv-tile {
+    display: grid;
+    gap: 0.55rem;
+    padding: 0;
+    text-align: left;
+    min-width: 0;
+  }
+
+  .rv-tile-media {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: 14px;
+    border: 1px solid var(--rv-line);
+    background: #0a0d13;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+  }
+
+  .rv-tile--poster .rv-tile-media {
+    aspect-ratio: 3 / 4;
+  }
+
+  .rv-tile--wide .rv-tile-media {
+    aspect-ratio: 16 / 9;
+  }
+
+  .rv-tile-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease, opacity 0.3s ease;
+  }
+
+  .rv-tile--poster .rv-tile-media img {
+    object-fit: contain;
+    background: #0a0d13;
+  }
+
+  .rv-tile:hover .rv-tile-media {
+    border-color: rgba(255, 255, 255, 0.34);
+    transform: translateY(-2px);
+  }
+
+  .rv-tile:hover .rv-tile-media img {
+    transform: scale(1.03);
+  }
+
+  .rv-tile-foot {
+    display: grid;
+    gap: 0.1rem;
+    min-width: 0;
+  }
+
+  .rv-tile-meta {
+    font-family: var(--rv-display);
+    font-size: 0.66rem;
+    letter-spacing: 0.14em;
+    color: rgba(255, 255, 255, 0.45);
+  }
+
+  .rv-tile-foot strong {
+    font-size: 0.86rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+
+  /* ------------------------------------------------------------- JOIN */
+  .rv-join-hero {
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px;
+    border: 1px solid var(--rv-line);
+    isolation: isolate;
+  }
+
+  .rv-join-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+    opacity: 0.95;
+  }
+
+  .rv-join-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(90deg, rgba(5, 6, 10, 0.94) 10%, rgba(5, 6, 10, 0.7) 55%, rgba(5, 6, 10, 0.35) 100%),
+      linear-gradient(180deg, rgba(5, 6, 10, 0.4), rgba(5, 6, 10, 0.85));
+  }
+
+  .rv-join-body {
+    padding: clamp(1.4rem, 5vw, 3.2rem);
+    display: grid;
+    gap: 0.9rem;
+    max-width: 44rem;
+  }
+
+  .rv-join-body h3 {
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    font-weight: 800;
+    line-height: 1.24;
+    letter-spacing: -0.02em;
+    word-break: keep-all;
+  }
+
+  .rv-join-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 0.4rem;
+  }
+
+  .rv-code {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem 0.8rem;
+    margin-top: 0.6rem;
+    padding: 0.7rem 0.9rem;
+    border-radius: 14px;
+    border: 1px dashed rgba(255, 255, 255, 0.28);
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(6px);
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  .rv-code-label {
+    font-family: var(--rv-display);
+    font-size: 0.64rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--rv-dim);
+  }
+
+  .rv-code strong {
+    font-family: var(--rv-display);
+    font-size: clamp(1.05rem, 2.6vw, 1.4rem);
+    letter-spacing: 0.14em;
+    font-weight: 500;
+  }
+
+  .rv-channels {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.6rem, 1.4vw, 0.9rem);
+    margin-top: clamp(1rem, 2.5vw, 1.6rem);
+  }
+
+  .rv-channel {
+    display: grid;
+    gap: 0.2rem;
+    padding: 1rem 1.1rem;
+    border-radius: 16px;
+    border: 1px solid var(--rv-line);
+    background: rgba(255, 255, 255, 0.03);
+    transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+    min-width: 0;
+  }
+
+  .rv-channel:hover {
+    border-color: rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.06);
+    transform: translateY(-2px);
+  }
+
+  .rv-channel-label {
+    font-family: var(--rv-display);
+    font-size: 0.66rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rv-red);
+  }
+
+  .rv-channel strong {
+    font-size: 1.02rem;
+    overflow-wrap: anywhere;
+  }
+
+  .rv-channel em {
+    font-style: normal;
+    font-size: 0.78rem;
+    color: var(--rv-dim);
+  }
+
+  .rv-channel-go {
+    margin-top: 0.35rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.55);
+  }
+
+  .rv-join-bottom {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.6fr);
+    gap: clamp(0.8rem, 2vw, 1.4rem);
+    margin-top: clamp(1rem, 2.5vw, 1.6rem);
+  }
+
+  .rv-rules,
+  .rv-contact {
+    border: 1px solid var(--rv-line);
+    border-radius: 18px;
+    padding: clamp(1rem, 2.4vw, 1.6rem);
+    background: rgba(255, 255, 255, 0.02);
+  }
+
+  .rv-rules h3,
+  .rv-contact h3 {
+    font-size: 0.95rem;
+    font-weight: 800;
+    margin-bottom: 0.8rem;
+  }
+
+  .rv-rules ul {
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  .rv-rules li {
+    position: relative;
+    padding-left: 1.3rem;
+    font-size: 0.86rem;
+    line-height: 1.65;
+    color: var(--rv-dim);
+    word-break: keep-all;
+  }
+
+  .rv-rules li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    top: 0;
+    color: rgba(255, 47, 61, 0.9);
+    font-size: 0.8rem;
+  }
+
+  .rv-contact dl {
+    display: grid;
+    gap: 0.4rem;
+  }
+
+  .rv-contact dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.8rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  .rv-contact dt {
+    font-family: var(--rv-display);
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--rv-dim);
+  }
+
+  .rv-contact dd {
+    font-size: 0.86rem;
+    font-weight: 700;
+  }
+
+  .rv-contact p {
+    margin-top: 0.8rem;
+    font-size: 0.78rem;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.45);
+  }
+
+  /* ------------------------------------------------------------- FOOTER */
+  .rv-footer {
+    width: min(var(--rv-max), 100% - var(--rv-pad));
+    margin: 0 auto;
+    padding: clamp(2rem, 4vw, 3rem) 0 clamp(3rem, 6vw, 4rem);
+    border-top: 1px solid var(--rv-line);
+    display: grid;
+    gap: 1.2rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .rv-footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    min-width: 0;
+  }
+
+  .rv-footer-brand img {
+    width: 42px;
+    height: 42px;
+      object-fit: contain;
+  }
+
+  .rv-footer-brand strong {
+    display: block;
+    font-family: var(--rv-display);
+    font-size: 1rem;
+    letter-spacing: 0.14em;
+  }
+
+  .rv-footer-brand span {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 0.74rem;
+    color: var(--rv-dim);
+  }
+
+  .rv-footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    font-size: 0.8rem;
+    color: var(--rv-dim);
+  }
+
+  .rv-footer-links a:hover {
+    color: var(--rv-text);
+  }
+
+  .rv-footer-note {
+    grid-column: 1 / -1;
+    font-size: 0.72rem;
+    color: rgba(255, 255, 255, 0.32);
+    letter-spacing: 0.06em;
+  }
+
+  /* ------------------------------------------------------------- LIGHTBOX */
+  .rv-lb {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: grid;
+    place-items: center;
+    padding: clamp(0.6rem, 2vw, 1.5rem);
+  }
+
+  .rv-lb-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(3, 4, 7, 0.94);
+    backdrop-filter: blur(10px);
+  }
+
+  .rv-lb-panel {
+    position: relative;
+    width: min(1080px, 100%);
+    max-height: 100%;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(0.3rem, 1.4vw, 1rem);
+  }
+
+  .rv-lb-figure {
+    display: grid;
+    gap: 0.7rem;
+    min-width: 0;
+    animation: rv-fade 0.25s ease;
+  }
+
+  .rv-lb-stage {
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #000;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .rv-lb-stage img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: min(72vh, 760px);
+    object-fit: contain;
+  }
+
+  .rv-lb-caption {
+    display: grid;
+    gap: 0.35rem;
+    padding: 0.85rem 1rem;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  .rv-lb-caption-head {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    font-family: var(--rv-display);
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    color: var(--rv-red);
+  }
+
+  .rv-lb-count {
+    color: rgba(255, 255, 255, 0.45);
+  }
+
+  .rv-lb-caption strong {
+    font-size: 1.05rem;
+  }
+
+  .rv-lb-caption p {
+    font-size: 0.85rem;
+    line-height: 1.62;
+    color: var(--rv-dim);
+    word-break: keep-all;
+  }
+
+  .rv-lb-close {
+    position: absolute;
+    top: -0.2rem;
+    right: 0;
+    transform: translateY(-100%);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.08);
+    display: grid;
+    place-items: center;
+    font-size: 1rem;
+    transition: background 0.18s ease;
+  }
+
+  .rv-lb-close:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .rv-lb-arrow {
+    width: clamp(38px, 5vw, 52px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.06);
+    display: grid;
+    place-items: center;
+    font-size: 1.5rem;
+    line-height: 1;
+    transition: background 0.18s ease, transform 0.18s ease;
+  }
+
+  .rv-lb-arrow:hover {
+    background: rgba(255, 255, 255, 0.18);
+    transform: scale(1.05);
+  }
+
+  /* ------------------------------------------------------------- TOAST */
+  .rv-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 1.6rem;
+    transform: translate(-50%, 140%);
+    z-index: 300;
+    padding: 0.7rem 1.1rem;
+    border-radius: 999px;
+    background: #f2f5fa;
+    color: #07090e;
+    font-size: 0.84rem;
+    font-weight: 700;
+    box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.8);
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    opacity: 0;
+    pointer-events: none;
+    max-width: calc(100% - 2rem);
+    text-align: center;
+  }
+
+  .rv-toast.is-on {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+
+  /* ------------------------------------------------------------- 반응형 */
+  @media (max-width: 1080px) {
+    .rv-nav-links {
+      display: none;
+    }
+
+    .rv-nav-toggle {
+      display: block;
+    }
+
+    .rv-roster {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .rv-steps {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      row-gap: 1.6rem;
+    }
+
+    .rv-gallery-grid--posters {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .rv-hl-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .rv-channels {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 900px) {
+    .rv-sec-head {
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: start;
+      row-gap: 0.8rem;
+    }
+
+    .rv-sec-lead {
+      grid-column: 1 / -1;
+    }
+
+    .rv-news-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rv-world {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rv-world-art {
+      order: -1;
+    }
+
+    .rv-member--lead {
+      grid-template-columns: minmax(0, 220px) minmax(0, 1fr);
+    }
+
+    .rv-join-bottom {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rv-footer {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (max-width: 720px) {
+    .rv-hero {
+      min-height: min(88svh, 760px);
+    }
+
+    .rv-hero-bg {
+      object-position: center 28%;
+    }
+
+    .rv-hero-bar {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rv-hero-bar > div {
+      border-right: 0;
+      border-bottom: 1px solid var(--rv-line);
+      padding: 0.8rem clamp(1rem, 4vw, 1.4rem);
+      grid-template-columns: auto 1fr;
+      align-items: baseline;
+      gap: 0.4rem 0.8rem;
+    }
+
+    .rv-hero-bar > div:last-child {
+      border-bottom: 0;
+    }
+
+    .rv-hero-bar span {
+      grid-column: 1;
+    }
+
+    .rv-hero-bar strong {
+      grid-column: 2;
+      justify-self: end;
+      text-align: right;
+    }
+
+    .rv-hero-bar em {
+      grid-column: 2;
+      justify-self: end;
+      text-align: right;
+    }
+
+    .rv-roster {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .rv-member--lead {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rv-member--lead .rv-member-media {
+      min-height: 0;
+      aspect-ratio: 16 / 10;
+    }
+
+    .rv-steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .rv-gallery-grid--posters {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .rv-gallery-grid--wide {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .rv-yt-chips {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rv-channels {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rv-tabs {
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    .rv-tab {
+      flex: 1;
+      justify-content: center;
+      padding: 0.5rem 0.5rem;
+    }
+
+    .rv-tab em {
+      display: none;
+    }
+
+    .rv-world-facts {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .rv-lb-panel {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "figure";
+    }
+
+    .rv-lb-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+      background: rgba(5, 6, 10, 0.8);
+    }
+
+    .rv-lb-arrow--prev {
+      left: 0.2rem;
+    }
+
+    .rv-lb-arrow--next {
+      right: 0.2rem;
+    }
+
+    .rv-lb-arrow:hover {
+      transform: translateY(-50%);
+    }
+
+    .rv-lb-close {
+      top: 0.2rem;
+      right: 0.2rem;
+      transform: none;
+      z-index: 3;
+    }
+
+    .rv-lb-stage img {
+      max-height: 62vh;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .rv-roster {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rv-member:not(.rv-member--lead) {
+      grid-template-columns: 108px minmax(0, 1fr);
+      align-items: start;
+      gap: 0.8rem;
+    }
+
+    .rv-member:not(.rv-member--lead) .rv-member-media {
+      aspect-ratio: 1 / 1.2;
+    }
+
+    .rv-member:not(.rv-member--lead) .rv-member-body {
+      padding-bottom: 0.3rem;
+    }
+
+    .rv-steps {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rv-gallery-grid--posters {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .rv-hero-title {
+      font-size: clamp(3rem, 17vw, 4.4rem);
+    }
+
+    .rv-hero-actions {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.55rem;
+    }
+
+    .rv-hero-actions .rv-btn {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .rv-join-body {
+      padding: 1.2rem;
+    }
+
+    .rv-code {
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    .rv-sec-num {
+      font-size: 2.4rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rv-page *,
+    .rv-page *::before,
+    .rv-page *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+
+    html {
+      scroll-behavior: auto;
+    }
+  }
+</style>
+
+<script>
+  const page = document.querySelector(".rv-page");
+  if (page) {
+    const base: string = import.meta.env.BASE_URL;
+
+    const $ = <T extends Element = Element>(sel: string, root: ParentNode = document) =>
+      root.querySelector<T>(sel);
+    const $$ = <T extends Element = Element>(sel: string, root: ParentNode = document) =>
+      Array.from(root.querySelectorAll<T>(sel));
+
+    /* ---------------------------------------------------------- toast */
+    let toastTimer: number | undefined;
+    const toast = $("[data-toast]");
+    function say(message: string) {
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.add("is-on");
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => toast.classList.remove("is-on"), 2200);
+    }
+
+    /* ---------------------------------------------------------- nav */
+    const nav = $("[data-nav]");
+    const sheet = $<HTMLElement>("[data-nav-sheet]");
+    const navToggle = $<HTMLButtonElement>("[data-nav-toggle]");
+
+    function setSheet(open: boolean) {
+      if (!sheet || !navToggle || !nav) return;
+      sheet.hidden = !open;
+      navToggle.setAttribute("aria-expanded", String(open));
+      navToggle.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
+      nav.classList.toggle("is-open", open);
+      document.body.classList.toggle("rv-no-scroll", open);
+    }
+
+    navToggle?.addEventListener("click", () => setSheet(Boolean(sheet?.hidden)));
+    $$("[data-nav-link]").forEach((link) => link.addEventListener("click", () => setSheet(false)));
+    window.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && sheet && !sheet.hidden) setSheet(false);
+    });
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 1080 && sheet && !sheet.hidden) setSheet(false);
+    });
+
+    if (nav) {
+      const onScroll = () => nav.classList.toggle("is-scrolled", window.scrollY > 24);
+      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
+    }
+
+    /* ---------------------------------------------------------- active section */
+    const navLinks = $$<HTMLAnchorElement>(".rv-nav-links a");
+    const sections = ["news", "team", "world", "training", "gallery", "join"]
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el));
+
+    if ("IntersectionObserver" in window && sections.length) {
+      const spy = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            navLinks.forEach((link) => {
+              link.classList.toggle("is-active", link.getAttribute("href") === `#${entry.target.id}`);
+            });
+          });
+        },
+        { rootMargin: "-45% 0px -50% 0px", threshold: 0 }
+      );
+      sections.forEach((section) => spy.observe(section));
+    }
+
+    /* ---------------------------------------------------------- language tabs */
+    const langTabs = $$<HTMLButtonElement>("[data-lang-tab]");
+    const langPanels = $$<HTMLElement>("[data-lang-panel]");
+    const langStorageKey = "rv-lang";
+
+    function selectLang(id: string, focus = false) {
+      langTabs.forEach((tab) => {
+        const on = tab.dataset.langTab === id;
+        tab.setAttribute("aria-selected", String(on));
+        tab.tabIndex = on ? 0 : -1;
+        if (on && focus) tab.focus();
+      });
+      langPanels.forEach((panel) => {
+        panel.hidden = panel.dataset.langPanel !== id;
+      });
+      try {
+        window.localStorage.setItem(langStorageKey, id);
+      } catch {
+        /* 저장이 막힌 환경은 무시 */
+      }
+    }
+
+    if (langTabs.length) {
+      langTabs.forEach((tab, index) => {
+        tab.addEventListener("click", () => selectLang(tab.dataset.langTab ?? "ko"));
+        tab.addEventListener("keydown", (event) => {
+          const keys = ["ArrowRight", "ArrowLeft", "Home", "End"];
+          if (!keys.includes(event.key)) return;
+          event.preventDefault();
+          let next = index;
+          if (event.key === "ArrowRight") next = (index + 1) % langTabs.length;
+          if (event.key === "ArrowLeft") next = (index - 1 + langTabs.length) % langTabs.length;
+          if (event.key === "Home") next = 0;
+          if (event.key === "End") next = langTabs.length - 1;
+          const target = langTabs[next];
+          selectLang(target.dataset.langTab ?? "ko", true);
+        });
+      });
+
+      let saved: string | null = null;
+      try {
+        saved = window.localStorage.getItem(langStorageKey);
+      } catch {
+        saved = null;
+      }
+      if (saved && langTabs.some((tab) => tab.dataset.langTab === saved)) {
+        selectLang(saved);
+      }
+    }
+
+    /* ---------------------------------------------------------- schedule */
+    type Session = { start: Date; end: Date; label: string };
+
+    function upcoming(now: Date): Session {
+      const KST = 9 * 60 * 60 * 1000;
+      const day = new Date(now.getTime() + KST);
+      day.setUTCHours(0, 0, 0, 0);
+      const weekdayKorean = ["일", "월", "화", "수", "목", "금", "토"];
+      // 2026-11-05 공지: 1월 초까지 토요일만, 이후 월·토 병행
+      const saturdayOnlyCutover = Date.parse("2027-01-04T00:00:00+09:00");
+      for (let i = 0; i < 28; i += 1) {
+        const cursor = new Date(day.getTime() + i * 86400000);
+        const weekday = cursor.getUTCDay();
+        const practiceDay =
+          cursor.getTime() < saturdayOnlyCutover ? weekday === 6 : weekday === 1 || weekday === 6;
+        if (!practiceDay) continue;
+        const start = new Date(cursor.getTime() + 12 * 3600000);
+        const end = new Date(start.getTime() + 2 * 3600000);
+        if (end.getTime() <= now.getTime()) continue;
+        const kstDate = new Date(start.getTime() + KST);
+        return {
+          start,
+          end,
+          label: `${kstDate.getUTCMonth() + 1}월 ${kstDate.getUTCDate()}일 (${weekdayKorean[kstDate.getUTCDay()]})`
+        };
+      }
+      return { start: new Date(now), end: new Date(now), label: "일정 확인 중" };
+    }
+
+    function countdownLabel(session: Session, now: Date): string {
+      if (now >= session.start && now < session.end) return "진행 중";
+      const diff = session.start.getTime() - now.getTime();
+      if (diff <= 0) return "종료";
+      const hours = Math.floor(diff / 3600000);
+      if (diff < 86400000) {
+        const minutes = Math.floor((diff % 3600000) / 60000);
+        return hours >= 1 ? `${hours}시간 ${minutes}분 뒤` : `${minutes}분 뒤`;
+      }
+      const days = Math.ceil(diff / 86400000);
+      return `D-${days}`;
+    }
+
+    const nextDateEls = $$<HTMLElement>("[data-next-date]");
+    const nextCountEls = $$<HTMLElement>("[data-next-count]");
+    const nextStateEls = $$<HTMLElement>("[data-next-state]");
+
+    function paintSchedule(session: Session) {
+      const now = new Date();
+      const label = countdownLabel(session, now);
+      nextDateEls.forEach((el) => (el.textContent = session.label));
+      nextCountEls.forEach((el) => (el.textContent = label));
+      nextStateEls.forEach((el) => {
+        el.textContent = label === "진행 중" ? "LIVE" : "정기 연습";
+        el.classList.toggle("is-live", label === "진행 중");
+      });
+    }
+
+    paintSchedule(upcoming(new Date()));
+    window.setInterval(() => paintSchedule(upcoming(new Date())), 30000);
+
+    // 서버(Cloudflare Pages Functions)가 있으면 그 값을 우선 사용한다.
+    const apiUrl = `${base.replace(/\/$/, "")}/api/relay-vanguard`;
+    fetch(apiUrl, { headers: { accept: "application/json" } })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data) => {
+        const iso = data?.nextSession?.startIso;
+        if (!iso) return;
+        const start = new Date(iso);
+        if (Number.isNaN(start.getTime())) return;
+        paintSchedule({ start, end: new Date(start.getTime() + 2 * 3600000), label: data.nextSession.label });
+      })
+      .catch(() => {
+        /* 정적 배포(GitHub Pages)에서는 함수가 없으므로 조용히 무시한다. */
+      });
+
+    /* ---------------------------------------------------------- copy & share */
+    async function copyText(text: string): Promise<boolean> {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
+      } catch {
+        try {
+          const helper = document.createElement("textarea");
+          helper.value = text;
+          helper.setAttribute("readonly", "");
+          helper.style.position = "fixed";
+          helper.style.top = "-1000px";
+          document.body.appendChild(helper);
+          helper.select();
+          const ok = document.execCommand("copy");
+          helper.remove();
+          return ok;
+        } catch {
+          return false;
+        }
+      }
+    }
+
+    $$<HTMLElement>("[data-copy]").forEach((button) => {
+      button.addEventListener("click", async () => {
+        const value = button.dataset.copy ?? "";
+        const ok = await copyText(value);
+        say(ok ? `그룹 코드 ${value} 복사됨` : `복사가 막혔습니다. 코드: ${value}`);
+      });
+    });
+
+    $<HTMLElement>("[data-share]")?.addEventListener("click", async () => {
+      const url = window.location.href.split("#")[0];
+      const nav = navigator as Navigator & { share?: (data: ShareData) => Promise<void> };
+      if (nav.share) {
+        try {
+          await nav.share({ title: document.title, text: "Relay Vanguard · VRC Boxing 방송팀", url });
+          return;
+        } catch {
+          /* 사용자가 취소했거나 공유를 지원하지 않음 */
+        }
+      }
+      const ok = await copyText(url);
+      say(ok ? "페이지 주소를 복사했습니다" : "주소를 복사하지 못했습니다");
+    });
+
+    /* ---------------------------------------------------------- avatars */
+    $$<HTMLImageElement>("[data-avatar]").forEach((image) => {
+      const fail = () => image.closest("[data-media]")?.classList.add("is-broken");
+      image.addEventListener("error", fail);
+      if (image.complete && image.naturalWidth === 0) fail();
+    });
+
+    /* ---------------------------------------------------------- YouTube */
+    const ytStage = $<HTMLElement>("[data-yt-stage]");
+    const ytFallback = $<HTMLElement>("[data-yt-fallback]");
+    let ytFrame: HTMLIFrameElement | null = null;
+
+    function mountVideo(id: string) {
+      if (!ytStage) return;
+      if (ytFallback) ytFallback.hidden = true;
+      if (ytFrame) {
+        ytFrame.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+        return;
+      }
+      const facade = $("[data-yt-facade]", ytStage);
+      const frame = document.createElement("iframe");
+      frame.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+      frame.title = "Relay Vanguard YouTube 영상";
+      frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      frame.allowFullscreen = true;
+      frame.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+      frame.addEventListener("load", () => {
+        frame.dataset.loaded = "1";
+      });
+      facade?.remove();
+      ytStage.appendChild(frame);
+      ytFrame = frame;
+      window.setTimeout(() => {
+        if (ytFallback && frame.dataset.loaded !== "1") ytFallback.hidden = false;
+      }, 6000);
+    }
+
+    $<HTMLElement>("[data-yt-facade]")?.addEventListener("click", () => {
+      const id = $<HTMLElement>("[data-yt-facade]")?.dataset.ytVideo;
+      if (id) mountVideo(id);
+    });
+
+    $$<HTMLButtonElement>(".rv-yt-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const id = chip.dataset.ytVideo;
+        if (!id) return;
+        $$(".rv-yt-chip").forEach((other) =>
+          other.setAttribute("aria-pressed", String(other === chip))
+        );
+        mountVideo(id);
+      });
+    });
+
+    /* ---------------------------------------------------------- X embed */
+    const xCard = $<HTMLElement>(".rv-xcard");
+    const xEmbed = $<HTMLElement>("[data-x-embed]");
+    let xRequested = false;
+
+    function revealXTimeline() {
+      const frame = xEmbed?.querySelector("iframe");
+      if (!frame) return false;
+      const rect = frame.getBoundingClientRect();
+      if (rect.height < 200) return false;
+      xEmbed?.removeAttribute("hidden");
+      return true;
+    }
+
+    function loadXTimeline() {
+      if (xRequested || !xCard || !xEmbed) return;
+      xRequested = true;
+
+      const script = document.createElement("script");
+      script.src = "https://platform.twitter.com/widgets.js";
+      script.async = true;
+      script.charset = "utf-8";
+      script.addEventListener("load", () => {
+        const widgets = (window as unknown as {
+          twttr?: { widgets?: { load?: (el?: Element) => Promise<unknown> } };
+        }).twttr;
+        widgets?.widgets?.load?.(xEmbed);
+      });
+      script.addEventListener("error", () => {
+        /* 스크립트가 막히면 요약 카드만 남는다. */
+      });
+      document.head.appendChild(script);
+
+      // 타임라인이 실제로 그려졌을 때만 노출한다. 실패하면 요약 카드만 남는다.
+      let tries = 0;
+      const poll = window.setInterval(() => {
+        tries += 1;
+        if (revealXTimeline() || tries > 12) {
+          window.clearInterval(poll);
+          if (!revealXTimeline()) xEmbed?.setAttribute("hidden", "");
+        }
+      }, 700);
+    }
+
+    if (xCard && "IntersectionObserver" in window) {
+      const xObserver = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            loadXTimeline();
+            xObserver.disconnect();
+          }
+        },
+        { rootMargin: "300px 0px" }
+      );
+      xObserver.observe(xCard);
+    } else {
+      loadXTimeline();
+    }
+
+    /* ---------------------------------------------------------- lightbox */
+    const tiles = $$<HTMLButtonElement>("[data-lb-src]");
+    const lbRoot = $<HTMLElement>("[data-lightbox-root]");
+    const lbImage = lbRoot ? $<HTMLImageElement>("[data-lb-img]", lbRoot) : null;
+    const lbTitle = lbRoot ? $<HTMLElement>("[data-lb-title]", lbRoot) : null;
+    const lbText = lbRoot ? $<HTMLElement>("[data-lb-text]", lbRoot) : null;
+    const lbMeta = lbRoot ? $<HTMLElement>("[data-lb-meta]", lbRoot) : null;
+    const lbCount = lbRoot ? $<HTMLElement>("[data-lb-count]", lbRoot) : null;
+    let lbIndex = 0;
+    let lbReturnFocus: HTMLElement | null = null;
+
+    function renderLb(index: number) {
+      const tile = tiles[index];
+      if (!tile || !lbImage) return;
+      lbIndex = index;
+      lbImage.src = tile.dataset.lbSrc ?? "";
+      lbImage.alt = tile.dataset.lbAlt ?? "";
+      if (lbTitle) lbTitle.textContent = tile.dataset.lbTitle ?? "";
+      if (lbText) lbText.textContent = tile.dataset.lbText ?? "";
+      if (lbMeta) lbMeta.textContent = tile.dataset.lbMeta ?? "";
+      if (lbCount) lbCount.textContent = `${index + 1} / ${tiles.length}`;
+      lbRoot?.classList.toggle("is-single", tiles.length <= 1);
+
+      const previous = tiles[(index - 1 + tiles.length) % tiles.length];
+      const next = tiles[(index + 1) % tiles.length];
+      [previous, next].forEach((neighbor) => {
+        if (!neighbor) return;
+        const preload = new Image();
+        preload.src = neighbor.dataset.lbSrc ?? "";
+      });
+    }
+
+    function openLb(index: number, trigger: HTMLElement) {
+      if (!lbRoot) return;
+      lbReturnFocus = trigger;
+      renderLb(index);
+      lbRoot.hidden = false;
+      document.body.classList.add("rv-no-scroll");
+      (lbRoot ? $<HTMLButtonElement>(".rv-lb-close", lbRoot) : null)?.focus();
+    }
+
+    function closeLb() {
+      if (!lbRoot || lbRoot.hidden) return;
+      lbRoot.hidden = true;
+      document.body.classList.remove("rv-no-scroll");
+      lbReturnFocus?.focus();
+    }
+
+    function stepLb(delta: number) {
+      if (!tiles.length) return;
+      renderLb((lbIndex + delta + tiles.length) % tiles.length);
+    }
+
+    tiles.forEach((tile, index) => {
+      tile.addEventListener("click", () => openLb(index, tile));
+    });
+
+    $$("[data-lb-close]").forEach((el) => el.addEventListener("click", closeLb));
+    $("[data-lb-prev]")?.addEventListener("click", () => stepLb(-1));
+    $("[data-lb-next]")?.addEventListener("click", () => stepLb(1));
+
+    window.addEventListener("keydown", (event) => {
+      if (!lbRoot || lbRoot.hidden) return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeLb();
+      }
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        stepLb(-1);
+      }
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        stepLb(1);
+      }
+      if (event.key === "Tab") {
+        const focusables = $$<HTMLElement>(
+          "button, [href], input, select, textarea, [tabindex]:not([tabindex='-1'])",
+          lbRoot
+        );
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        } else if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        }
+      }
+    });
+
+
+    /* ---------------------------------------------------------- video modal */
+    const videoModal = $("[data-video-modal]");
+    const videoStage = $("[data-video-stage]");
+    const videoLabel = $("[data-video-label]");
+    const videoKindEl = $("[data-video-kind]");
+    let videoReturnFocus: HTMLElement | null = null;
+
+    function openVideo(id: string, title: string, kind: string) {
+      if (!videoModal || !videoStage) return;
+      videoReturnFocus = document.activeElement as HTMLElement | null;
+      videoStage.innerHTML = "";
+      const frame = document.createElement("iframe");
+      frame.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+      frame.title = title;
+      frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      frame.allowFullscreen = true;
+      frame.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+      videoStage.appendChild(frame);
+      if (videoLabel) videoLabel.textContent = title;
+      if (videoKindEl) videoKindEl.textContent = kind || "영상";
+      videoModal.hidden = false;
+      document.body.classList.add("rv-no-scroll");
+      videoModal.querySelector<HTMLButtonElement>(".rv-video-head button")?.focus();
+    }
+
+    function closeVideo() {
+      if (!videoModal || videoModal.hidden) return;
+      videoModal.hidden = true;
+      if (videoStage) videoStage.innerHTML = "";
+      document.body.classList.remove("rv-no-scroll");
+      videoReturnFocus?.focus();
+    }
+
+    $$<HTMLButtonElement>("[data-video-id]").forEach((card) => {
+      card.addEventListener("click", () =>
+        openVideo(card.dataset.videoId ?? "", card.dataset.videoTitle ?? "", card.dataset.videoKind ?? "")
+      );
+    });
+    $$("[data-video-close]").forEach((el) => el.addEventListener("click", closeVideo));
+    window.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && videoModal && !videoModal.hidden) closeVideo();
+    });
+
+    let touchStartX = 0;
+    lbRoot?.addEventListener(
+      "touchstart",
+      (event) => {
+        touchStartX = event.changedTouches[0]?.clientX ?? 0;
+      },
+      { passive: true }
+    );
+    lbRoot?.addEventListener(
+      "touchend",
+      (event) => {
+        const endX = event.changedTouches[0]?.clientX ?? 0;
+        const delta = endX - touchStartX;
+        if (Math.abs(delta) > 50) stepLb(delta > 0 ? -1 : 1);
+      },
+      { passive: true }
+    );
+  }
+</script>
