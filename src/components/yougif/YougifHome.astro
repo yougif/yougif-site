@@ -104,7 +104,7 @@ const svgDiscord =
                       decoding="async"
                     />
                   </span>
-                  <span class="yg-simulcast-name">{channel.item.name}</span>
+                  {channel.wordmark ? null : <span class="yg-simulcast-name">{channel.item.name}</span>}
                 </a>
               ))}
             </div>

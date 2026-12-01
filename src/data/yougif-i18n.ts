@@ -248,7 +248,7 @@ const ko: HomeCopy = {
       { name: "씨미", note: "동시 송출 라이브" },
       { name: "트위치", note: "해외 시청자 라이브" },
       { name: "YouTube", note: "영상과 숏츠" },
-      { name: "X", note: "공지는 @vrc_yougif" },
+      { name: "X", note: "방송 공지와 업데이트" },
       { name: "Discord", note: "배그 시참은 디스코드로" }
     ],
     team: {
@@ -403,7 +403,7 @@ const en: HomeCopy = {
       { name: "CIME", note: "simulcast live" },
       { name: "Twitch", note: "international live audience" },
       { name: "YouTube", note: "videos and Shorts" },
-      { name: "X", note: "notices on @vrc_yougif" },
+      { name: "X", note: "notices and updates" },
       { name: "Discord", note: "PUBG play-along via Discord" }
     ],
     team: {
@@ -558,7 +558,7 @@ const ja: HomeCopy = {
       { name: "CIME", note: "同時配信ライブ" },
       { name: "Twitch", note: "海外のライブ視聴者向け" },
       { name: "YouTube", note: "動画とShorts" },
-      { name: "X", note: "告知は @vrc_yougif" },
+      { name: "X", note: "告知と更新" },
       { name: "Discord", note: "PUBG参加はDiscordで" }
     ],
     team: {

@@ -74,12 +74,14 @@ export type ChannelBase = {
   logo?: ChannelLogo;
   /** 이미지 대신 쓸 인라인 SVG 아이콘. */
   icon?: "x" | "discord";
+  /** 로고에 플랫폼 이름이 함께 들어 있어 글자 이름을 따로 쓰지 않는다. */
+  wordmark?: boolean;
   href: string;
 };
 
 export const channelBase: ChannelBase[] = [
   { id: "chzzk", role: "LIVE", handle: "유기프", accent: "#00ffa3", live: true, logo: logo("chzzk", 93, 96), href: linkOf("CHZZK") },
-  { id: "soop", role: "LIVE · VOD", handle: "yougif", accent: "#3ba3ff", live: true, logo: logo("soop", 244, 72), href: linkOf("SOOP") },
+  { id: "soop", role: "LIVE · VOD", handle: "yougif", accent: "#3ba3ff", live: true, wordmark: true, logo: logo("soop", 244, 72), href: linkOf("SOOP") },
   {
     id: "cime",
     role: "LIVE",
