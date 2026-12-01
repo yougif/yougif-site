@@ -36,6 +36,7 @@ export type HomeCopy = {
   nav: { href: string; label: string; no: string }[];
   navAria: string;
   headerCta: string;
+  headerCtaShort: string;
   hero: {
     eyebrow: string;
     region: string;
@@ -121,6 +122,7 @@ const ko: HomeCopy = {
   langSwitchAria: "언어 선택",
   navAria: "페이지 섹션",
   headerCta: "생방송 · 동시송출",
+  headerCtaShort: "생방송",
   nav: [
     { no: "01", label: "배그", href: "#track-pubg" },
     { no: "02", label: "복싱", href: "#track-vrc" },
@@ -276,6 +278,7 @@ const en: HomeCopy = {
   langSwitchAria: "Choose language",
   navAria: "Page sections",
   headerCta: "Live · Simulcast",
+  headerCtaShort: "Live",
   nav: [
     { no: "01", label: "PUBG", href: "#track-pubg" },
     { no: "02", label: "Boxing", href: "#track-vrc" },
@@ -431,6 +434,7 @@ const ja: HomeCopy = {
   langSwitchAria: "言語を選択",
   navAria: "ページセクション",
   headerCta: "ライブ・同時配信",
+  headerCtaShort: "ライブ",
   nav: [
     { no: "01", label: "PUBG", href: "#track-pubg" },
     { no: "02", label: "ボクシング", href: "#track-vrc" },

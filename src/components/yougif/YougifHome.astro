@@ -65,7 +65,9 @@ const svgDiscord =
         ))}
       </div>
       <a class="yg-header-cta" href="#links">
-        <span class="yg-header-live" aria-hidden="true"></span>{t.headerCta}
+        <span class="yg-header-live" aria-hidden="true"></span>
+        <span class="yg-cta-long">{t.headerCta}</span>
+        <span class="yg-cta-short">{t.headerCtaShort}</span>
       </a>
     </header>
 
@@ -513,6 +515,10 @@ const svgDiscord =
     font-size: 0.82rem;
     font-weight: 700;
     white-space: nowrap;
+  }
+
+  .yg-cta-short {
+    display: none;
   }
 
   .yg-lang {
@@ -1872,12 +1878,16 @@ const svgDiscord =
   }
 
   @media (max-width: 760px) {
-    .yg-header-cta span {
+    .yg-header {
+      gap: 0.55rem;
+    }
+
+    .yg-cta-long {
       display: none;
     }
 
-    .yg-header {
-      gap: 0.55rem;
+    .yg-cta-short {
+      display: inline;
     }
 
     .yg-lang a {
