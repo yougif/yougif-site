@@ -11,6 +11,11 @@ const base = import.meta.env.BASE_URL.endsWith("/")
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
 const still = (path: string) => `${base}assets/media/yg/${path}`;
+const logo = (name: string, width: number, height: number): ChannelLogo => ({
+  src: `${base}assets/media/logos/${name}.webp`,
+  width,
+  height
+});
 
 function linkOf(label: string): string {
   const channel = channels.find((item) => item.label === label);
@@ -51,14 +56,54 @@ export const clipBase = [
   { tag: "VRC BOXING", image: still("clip-boxing-upper.webp"), href: "https://www.youtube.com/shorts/Xa2SRWkYxVA" }
 ];
 
-export const channelBase = [
-  { id: "chzzk", role: "LIVE", handle: "유기프", accent: "#00ffa3", href: linkOf("CHZZK") },
-  { id: "soop", role: "LIVE · VOD", handle: "yougif", accent: "#3ba3ff", href: linkOf("SOOP") },
-  { id: "youtube", role: "VIDEO", handle: "@yougif_official", accent: "#ff3b30", href: linkOf("Yougif YouTube") },
-  { id: "x", role: "NEWS", handle: "@vrc_yougif", accent: "#e8eef8", href: linkOf("X") },
-  { id: "cime", role: "VOD", handle: "ci.me/@yougif", accent: "#a78bfa", href: linkOf("CIME") },
-  { id: "discord", role: "JOIN", handle: "yougif", accent: "#5865f2", href: "https://discord.gg/ubQ7jSs9pF" }
+/**
+ * 채널 목록. 순서가 `yougif-i18n.ts`의 `channels.items` 순서와 같아야 한다.
+ * `live: true`인 네 곳은 같은 방송을 동시에 내보내는 플랫폼이고,
+ * 히어로의 동시 송출 바는 이 값으로 만들어진다.
+ */
+export type ChannelLogo = { src: string; width: number; height: number };
+
+export type ChannelBase = {
+  id: string;
+  role: string;
+  handle: string;
+  accent: string;
+  /** 동시 송출 플랫폼이면 true. */
+  live?: boolean;
+  /** 플랫폼 로고 이미지 (public/assets/media/logos). */
+  logo?: ChannelLogo;
+  /** 이미지 대신 쓸 인라인 SVG 아이콘. */
+  icon?: "x" | "discord";
+  href: string;
+};
+
+export const channelBase: ChannelBase[] = [
+  { id: "chzzk", role: "LIVE", handle: "유기프", accent: "#00ffa3", live: true, logo: logo("chzzk", 93, 96), href: linkOf("CHZZK") },
+  { id: "soop", role: "LIVE · VOD", handle: "yougif", accent: "#3ba3ff", live: true, logo: logo("soop", 244, 72), href: linkOf("SOOP") },
+  {
+    id: "cime",
+    role: "LIVE",
+    handle: "ci.me/@yougif",
+    accent: "#a78bfa",
+    live: true,
+    logo: logo("cime", 138, 96),
+    href: linkOf("CIME")
+  },
+  { id: "twitch", role: "LIVE", handle: "yougifu", accent: "#9146ff", live: true, logo: logo("twitch", 92, 96), href: linkOf("Twitch") },
+  {
+    id: "youtube",
+    role: "VIDEO · SHORTS",
+    handle: "@yougif_official",
+    accent: "#ff3b30",
+    logo: logo("youtube", 136, 96),
+    href: linkOf("Yougif YouTube")
+  },
+  { id: "x", role: "NEWS", handle: "@vrc_yougif", accent: "#e8eef8", icon: "x", href: linkOf("X") },
+  { id: "discord", role: "JOIN", handle: "yougif", accent: "#5865f2", icon: "discord", href: "https://discord.gg/ubQ7jSs9pF" }
 ];
+
+/** 동시 송출 4개 플랫폼만 (히어로 동시 송출 바에서 사용). */
+export const simulcastBase = channelBase.filter((channel) => channel.live);
 
 export const galleryBase = [
   { src: still("pubg-hero.webp") },

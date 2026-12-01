@@ -64,21 +64,21 @@ export const projects = [
     image: asset("assets/media/youtube-waiting.png"),
     summary: "유기프 아바타와 방송 대기화면을 중심으로 한 라이브 패키지.",
     detail:
-      "불꽃 스웨터, 뿔, 붉은 머리 아바타를 중심으로 YouTube, 치지직, SOOP, Twitch에 맞는 대기화면과 썸네일 톤을 만든다.",
+      "불꽃 스웨터, 뿔, 붉은 머리 아바타를 중심으로 치지직·SOOP·씨미·트위치 동시 송출 화면과 YouTube 썸네일 톤을 만든다.",
     href: `${base}projects/broadcast/`,
     intro:
-      "유기프 방송은 VRChat 아바타, PUBG 플레이, VRC Boxing 훈련을 한 캐릭터 채널 안에서 운영하는 라이브 프로젝트다. 플랫폼별로 흩어진 방송을 하나의 허브에서 설명하고, 시청자가 어디서 무엇을 보면 되는지 분명하게 만든다.",
+      "유기프 방송은 VRChat 아바타, PUBG 플레이, VRC Boxing 훈련을 한 캐릭터 채널 안에서 운영하는 라이브 프로젝트다. 한 방송을 치지직·SOOP·씨미·트위치 네 곳에 동시 송출하고, 플랫폼별로 흩어진 채널을 하나의 허브에서 설명해 시청자가 보던 곳에서 그대로 이어 보게 만든다.",
     highlights: [
-      "YouTube, 치지직, SOOP, Twitch, CIME를 역할별로 분리해 운영한다.",
+      "치지직·SOOP·씨미·트위치 네 곳에 동시 송출하고, YouTube·X·Discord는 역할별로 분리해 운영한다.",
       "PUBG 대기화면과 VRC Boxing 대기화면을 콘텐츠 성격에 맞게 교체한다.",
       "아바타, 썸네일, 대기화면을 반복 노출해 유기프라는 방송 정체성을 만든다."
     ],
     platforms: [
+      ["치지직 · SOOP · 씨미 · 트위치", "같은 방송을 네 곳에 동시 송출. 보던 플랫폼에서 그대로 이어 봅니다."],
       ["YouTube", "편집 영상, Shorts, 장기적으로 검색 유입을 받을 콘텐츠의 중심."],
-      ["CHZZK", "한국 시청자와 실시간으로 만나는 라이브 채널."],
-      ["SOOP / Twitch / CIME", "라이브 백업, VOD, 외부 유입을 보완하는 채널 묶음."]
+      ["X / Discord", "방송 공지와 배그 시참, 커뮤니티가 모이는 곳."]
     ],
-    channelLabels: ["Yougif YouTube", "CHZZK", "SOOP", "Twitch", "CIME"],
+    channelLabels: ["CHZZK", "SOOP", "CIME", "Twitch", "Yougif YouTube"],
     nextSteps: ["플랫폼별 방송 설명 문구 통일", "PUBG와 VRC Boxing 대기화면 상태 전환 체크리스트 정리", "VOD에서 Shorts 후보로 넘어가는 경로 자동화"]
   },
   {

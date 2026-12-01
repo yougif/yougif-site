@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { copy, localeMeta, locales, type Locale } from "../../data/yougif-i18n";
-import { channelBase, clipBase, galleryBase, heroBase, relayTeam, trackBase } from "../../data/yougif-home";
+import { channelBase, clipBase, galleryBase, heroBase, relayTeam, simulcastBase, trackBase } from "../../data/yougif-home";
 
 type Props = { locale: Locale };
 const { locale } = Astro.props as Props;
@@ -18,10 +18,19 @@ const alternates = locales.map((target) => ({
   href: `${base}${localeMeta[target].path}`
 }));
 
-const chzzk = channelBase[0];
-const youtube = channelBase[2];
-const xChannel = channelBase[3];
+const channelById = new Map(channelBase.map((channel) => [channel.id, channel]));
+const youtube = channelById.get("youtube")!;
+const xChannel = channelById.get("x")!;
 const galleryTeamImage = galleryBase[3];
+/** 히어로 동시 송출 바: 동시 송출 4곳의 로고와 이름 (이름은 i18n의 channels.items와 같은 순서). */
+const simulcast = simulcastBase.map((channel) => ({
+  ...channel,
+  item: t.channels.items[channelBase.indexOf(channel)]
+}));
+const svgX =
+  "M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z";
+const svgDiscord =
+  "M20.317 4.37a19.79 19.79 0 0 0-4.885-1.516.074.074 0 0 0-.079.037c-.21.375-.444.865-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.028C.533 9.046-.32 13.58.099 18.058a.082.082 0 0 0 .031.056 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.099.246.198.373.292a.077.077 0 0 1-.006.128 12.3 12.3 0 0 1-1.873.891.077.077 0 0 0-.041.107c.36.698.772 1.363 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.839-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z";
 ---
 <BaseLayout
   title={t.title}
@@ -55,8 +64,8 @@ const galleryTeamImage = galleryBase[3];
           </a>
         ))}
       </div>
-      <a class="yg-header-cta" href={chzzk.href} target="_blank" rel="noopener">
-        {t.headerCta}<span aria-hidden="true">↗</span>
+      <a class="yg-header-cta" href="#links">
+        <span class="yg-header-live" aria-hidden="true"></span>{t.headerCta}
       </a>
     </header>
 
@@ -71,11 +80,47 @@ const galleryTeamImage = galleryBase[3];
           </h1>
           <p class="yg-hero-line">{t.hero.line.pre}<em class="ember">{t.hero.line.ember}</em>{t.hero.line.mid}<em class="ice">{t.hero.line.ice}</em>{t.hero.line.post}</p>
           <p class="yg-hero-lead">{t.hero.lead}</p>
+          <nav class="yg-simulcast" aria-label={t.hero.simulcastAria}>
+            <p class="yg-simulcast-label">
+              <span class="yg-live-dot" aria-hidden="true"></span>{t.hero.simulcastLabel}
+            </p>
+            <div class="yg-simulcast-row">
+              {simulcast.map((channel) => (
+                <a
+                  class="yg-simulcast-item"
+                  href={channel.href}
+                  target="_blank"
+                  rel="noopener"
+                  style={`--accent:${channel.accent}`}
+                  aria-label={`${channel.item.name} — ${channel.handle}`}
+                >
+                  <span class="yg-simulcast-logo">
+                    <img
+                      src={channel.logo!.src}
+                      alt=""
+                      width={channel.logo!.width}
+                      height={channel.logo!.height}
+                      loading="eager"
+                      decoding="async"
+                    />
+                  </span>
+                  <span class="yg-simulcast-name">{channel.item.name}</span>
+                </a>
+              ))}
+            </div>
+          </nav>
           <div class="yg-hero-actions">
-            <a class="yg-btn yg-btn--live" href={chzzk.href} target="_blank" rel="noopener">
-              {t.hero.ctaLive}<span aria-hidden="true">↗</span>
+            <a class="yg-btn yg-btn--ghost" href={youtube.href} target="_blank" rel="noopener">
+              <img
+                class="yg-btn-logo"
+                src={youtube.logo!.src}
+                alt=""
+                width={youtube.logo!.width}
+                height={youtube.logo!.height}
+                loading="lazy"
+              />
+              {t.hero.ctaYoutube}
             </a>
-            <a class="yg-btn yg-btn--ghost" href={youtube.href} target="_blank" rel="noopener">{t.hero.ctaYoutube}</a>
             <a class="yg-btn yg-btn--text" href={xChannel.href} target="_blank" rel="noopener">
               {t.hero.ctaX} <span class="yg-handle">{t.hero.ctaXHandle}</span>
             </a>
@@ -268,9 +313,26 @@ const galleryTeamImage = galleryBase[3];
         <div class="yg-channel-grid">
           {channelBase.map((channel, index) => {
             const item = t.channels.items[index];
+            const iconPath = channel.icon === "x" ? svgX : channel.icon === "discord" ? svgDiscord : null;
             return (
               <a class={`yg-channel yg-channel--${channel.id}`} href={channel.href} target="_blank" rel="noopener" style={`--accent:${channel.accent}`}>
-                <span class="yg-channel-role">{channel.role}</span>
+                <span class="yg-channel-top">
+                  <span class="yg-channel-role">{channel.role}</span>
+                  <span class="yg-channel-logo">
+                    {iconPath ? (
+                      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d={iconPath} fill="currentColor" /></svg>
+                    ) : (
+                      <img
+                        src={channel.logo!.src}
+                        alt=""
+                        width={channel.logo!.width}
+                        height={channel.logo!.height}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    )}
+                  </span>
+                </span>
                 <strong>{item.name}</strong>
                 <em>{channel.handle}</em>
                 <span class="yg-channel-note">{item.note}</span>
@@ -431,10 +493,18 @@ const galleryTeamImage = galleryBase[3];
     color: #fff;
   }
 
+  .yg-header-live {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #fff;
+    animation: yg-pulse 2.4s ease-out infinite;
+  }
+
   .yg-header-cta {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
+    gap: 0.45rem;
     padding: 0.52rem 0.95rem;
     border-radius: 999px;
     background: linear-gradient(135deg, var(--ember), #ff3d1f);
@@ -590,7 +660,111 @@ const galleryTeamImage = galleryBase[3];
     flex-wrap: wrap;
     align-items: center;
     gap: 0.6rem;
-    margin-top: clamp(1.5rem, 3vw, 2.2rem);
+    margin-top: 0.85rem;
+  }
+
+  .yg-btn-logo {
+    height: 1.05rem;
+    width: auto;
+  }
+
+  /* ------------------------------------------------------------- simulcast */
+
+  @keyframes yg-pulse {
+    0% {
+      box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.5);
+    }
+    70% {
+      box-shadow: 0 0 0 7px rgba(255, 255, 255, 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
+    }
+  }
+
+  .yg-simulcast {
+    margin-top: clamp(1.4rem, 2.6vw, 2rem);
+    padding: 0.85rem 0.9rem 0.95rem;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.012));
+  }
+
+  .yg-simulcast-label {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0 0 0.7rem;
+    color: #cfd7e4;
+    font-family: "Oswald YG", "Inter YG", "Inter", sans-serif;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  .yg-live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ff3d1f;
+    animation: yg-pulse-red 2.4s ease-out infinite;
+  }
+
+  @keyframes yg-pulse-red {
+    0% {
+      box-shadow: 0 0 0 0 rgba(255, 61, 31, 0.6);
+    }
+    70% {
+      box-shadow: 0 0 0 7px rgba(255, 61, 31, 0);
+    }
+    100% {
+      box-shadow: 0 0 0 0 rgba(255, 61, 31, 0);
+    }
+  }
+
+  .yg-simulcast-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .yg-simulcast-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.85rem 0.5rem 0.65rem;
+    border: 1px solid color-mix(in srgb, var(--accent) 34%, rgba(255, 255, 255, 0.12));
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--accent) 10%, rgba(255, 255, 255, 0.02));
+    transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+  }
+
+  .yg-simulcast-item:hover,
+  .yg-simulcast-item:focus-visible {
+    border-color: color-mix(in srgb, var(--accent) 68%, #ffffff 12%);
+    background: color-mix(in srgb, var(--accent) 18%, rgba(255, 255, 255, 0.03));
+    transform: translateY(-2px);
+  }
+
+  .yg-simulcast-logo {
+    display: inline-flex;
+    align-items: center;
+    height: 1.25rem;
+  }
+
+  .yg-simulcast-logo img {
+    height: 100%;
+    width: auto;
+    max-width: 4rem;
+    object-fit: contain;
+  }
+
+  .yg-simulcast-name {
+    font-size: 0.84rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
   }
 
   .yg-btn {
@@ -1420,7 +1594,7 @@ const galleryTeamImage = galleryBase[3];
 
   .yg-channel-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: clamp(0.6rem, 1.4vw, 0.9rem);
   }
 
@@ -1428,7 +1602,7 @@ const galleryTeamImage = galleryBase[3];
     position: relative;
     display: grid;
     gap: 0.28rem;
-    padding: 1.15rem 1.25rem 1.25rem;
+    padding: 1rem 1.25rem 1.25rem;
     overflow: hidden;
     border: 1px solid var(--line);
     border-radius: 14px;
@@ -1455,6 +1629,34 @@ const galleryTeamImage = galleryBase[3];
     transform: translateY(-2px);
   }
 
+  .yg-channel-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 1.9rem;
+  }
+
+  .yg-channel-logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    height: 1.55rem;
+  }
+
+  .yg-channel-logo img {
+    height: 100%;
+    width: auto;
+    max-width: 4.4rem;
+    object-fit: contain;
+  }
+
+  .yg-channel-logo svg {
+    height: 1.15rem;
+    width: 1.15rem;
+    color: var(--accent);
+  }
+
   .yg-channel-role {
     color: color-mix(in srgb, var(--accent) 70%, #ffffff 30%);
     font-family: "Oswald YG", "Inter YG", sans-serif;
@@ -1476,6 +1678,7 @@ const galleryTeamImage = galleryBase[3];
   }
 
   .yg-channel-note {
+    padding-right: 1.1rem;
     color: var(--muted);
     font-size: 0.78rem;
     word-break: var(--yg-wb, keep-all);
@@ -1483,7 +1686,7 @@ const galleryTeamImage = galleryBase[3];
 
   .yg-channel-arrow {
     position: absolute;
-    top: 1rem;
+    bottom: 1.1rem;
     right: 1.1rem;
     color: #6f7a8b;
     font-size: 0.95rem;
@@ -1777,6 +1980,19 @@ const galleryTeamImage = galleryBase[3];
       display: grid;
       grid-template-columns: minmax(0, 1fr);
       gap: 0.5rem;
+    }
+
+    .yg-simulcast {
+      padding: 0.75rem 0.75rem 0.85rem;
+    }
+
+    .yg-simulcast-item {
+      flex: 1 1 calc(50% - 0.45rem);
+      justify-content: flex-start;
+    }
+
+    .yg-simulcast-logo {
+      height: 1.15rem;
     }
 
     .yg-hero-actions .yg-btn {

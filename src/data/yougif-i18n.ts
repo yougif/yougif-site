@@ -44,7 +44,8 @@ export type HomeCopy = {
     role: string;
     line: { pre: string; ember: string; mid: string; ice: string; post: string };
     lead: string;
-    ctaLive: string;
+    simulcastLabel: string;
+    simulcastAria: string;
     ctaYoutube: string;
     ctaX: string;
     ctaXHandle: string;
@@ -119,7 +120,7 @@ const ko: HomeCopy = {
     "유기프(Yougif) 공식 페이지. 배틀그라운드 스쿼드 방송과 VRChat 복싱(Relay Vanguard) 두 트랙의 라이브, 하이라이트, 숏츠, 채널 링크를 한 곳에.",
   langSwitchAria: "언어 선택",
   navAria: "페이지 섹션",
-  headerCta: "치지직",
+  headerCta: "생방송 · 동시송출",
   nav: [
     { no: "01", label: "배그", href: "#track-pubg" },
     { no: "02", label: "복싱", href: "#track-vrc" },
@@ -135,7 +136,8 @@ const ko: HomeCopy = {
     role: "버튜버 · 스트리머",
     line: { pre: "배그는 ", ember: "화력", mid: ", 복싱은 ", ice: "리듬", post: "." },
     lead: "스쿼드로 뜨는 배틀그라운드, 링 위에서 치고 받는 VRChat 복싱. 성격이 다른 두 방송을 같은 채널에서 이어 갑니다.",
-    ctaLive: "치지직에서 보기",
+    simulcastLabel: "동시 송출",
+    simulcastAria: "동시 송출 플랫폼 — 같은 방송을 네 곳에서",
     ctaYoutube: "YouTube",
     ctaX: "X",
     ctaXHandle: "@vrc_yougif",
@@ -149,7 +151,7 @@ const ko: HomeCopy = {
   },
   facts: [
     { label: "TWO TRACKS", value: "PUBG · VRC 복싱", note: "성격은 달라도 채널은 하나" },
-    { label: "LIVE", value: "치지직 · SOOP", note: "라이브는 여기서" },
+    { label: "LIVE", value: "치지직 · SOOP · 씨미 · 트위치", note: "네 곳 동시 송출" },
     { label: "CLIPS", value: "YouTube · X", note: "하이라이트는 숏츠로" }
   ],
   tracks: {
@@ -171,7 +173,7 @@ const ko: HomeCopy = {
           { title: "교전 하이라이트", body: "살아남는 판, 칼만 들고 뛰는 판 — 그날 터진 장면이 그대로 숏츠로." },
           { title: "대기화면부터 유기프", body: "불꽃 스웨터 아바타로 방송 시작 전부터 분위기를 깔아 둡니다." }
         ],
-        primary: "치지직에서 보기",
+        primary: "치지직 라이브",
         secondary: ["SOOP 다시보기", "YouTube 숏츠"]
       },
       {
@@ -230,7 +232,7 @@ const ko: HomeCopy = {
     lead: "공지로 시작해서 클립으로 끝납니다. 다음 방송은 그 클립에서 다시 이어집니다.",
     steps: [
       { no: "01", title: "공지", body: "오늘 뭐 하는지는 X에 먼저. 배그인지, 링 위인지." },
-      { no: "02", title: "라이브", body: "치지직에서 라이브. 끝난 방송은 SOOP과 CIME에 다시보기로." },
+      { no: "02", title: "라이브", body: "치지직·SOOP·씨미·트위치로 동시 송출. 끝난 방송은 다시보기로 남습니다." },
       { no: "03", title: "하이라이트", body: "녹화본에서 그날 터진 장면만 골라냅니다." },
       { no: "04", title: "클립", body: "세로로 잘라 YouTube 숏츠와 X로. 다음 방송 전에 한 번 더." }
     ]
@@ -239,13 +241,14 @@ const ko: HomeCopy = {
     kicker: "Live & Channels",
     titleA: "어디서 보면",
     titleB: "되는지",
-    lead: "라이브는 치지직, 다시보기는 SOOP과 CIME. 짧은 건 YouTube와 X에 올라옵니다.",
+    lead: "라이브는 치지직·SOOP·씨미·트위치 네 곳에 동시에 나갑니다. 짧은 건 YouTube와 X에 올라옵니다.",
     items: [
-      { name: "치지직", note: "주력 라이브" },
-      { name: "SOOP", note: "다시보기 아카이브" },
-      { name: "YouTube", note: "하이라이트와 숏츠" },
-      { name: "X", note: "방송 공지는 @streamer_yougif" },
-      { name: "CIME", note: "다시보기와 링크" },
+      { name: "치지직", note: "한국 시청자 라이브" },
+      { name: "SOOP", note: "라이브와 다시보기" },
+      { name: "씨미", note: "동시 송출 라이브" },
+      { name: "트위치", note: "해외 시청자 라이브" },
+      { name: "YouTube", note: "영상과 숏츠" },
+      { name: "X", note: "공지는 @vrc_yougif" },
       { name: "Discord", note: "배그 시참은 디스코드로" }
     ],
     team: {
@@ -272,7 +275,7 @@ const en: HomeCopy = {
     "The official Yougif page: PUBG squad streams and VRChat boxing with Relay Vanguard. Live channels, highlights, Shorts and every link in one place.",
   langSwitchAria: "Choose language",
   navAria: "Page sections",
-  headerCta: "CHZZK",
+  headerCta: "Live · Simulcast",
   nav: [
     { no: "01", label: "PUBG", href: "#track-pubg" },
     { no: "02", label: "Boxing", href: "#track-vrc" },
@@ -288,7 +291,8 @@ const en: HomeCopy = {
     role: "VTuber · Streamer",
     line: { pre: "PUBG is ", ember: "firepower", mid: ". Boxing is ", ice: "rhythm", post: "." },
     lead: "Squad drops in Battlegrounds, trading punches on a VRChat ring. Two very different shows, carried on one channel.",
-    ctaLive: "Watch on CHZZK",
+    simulcastLabel: "Simulcast",
+    simulcastAria: "Simulcast platforms — one stream, four places",
     ctaYoutube: "YouTube",
     ctaX: "X",
     ctaXHandle: "@vrc_yougif",
@@ -302,7 +306,7 @@ const en: HomeCopy = {
   },
   facts: [
     { label: "TWO TRACKS", value: "PUBG · VRC Boxing", note: "different moods, one channel" },
-    { label: "LIVE", value: "CHZZK · SOOP", note: "live happens here" },
+    { label: "LIVE", value: "CHZZK · SOOP · CIME · Twitch", note: "simulcast on four platforms" },
     { label: "CLIPS", value: "YouTube · X", note: "highlights become Shorts" }
   ],
   tracks: {
@@ -324,7 +328,7 @@ const en: HomeCopy = {
           { title: "Fight highlights", body: "Rounds we survive, rounds we run in with only a knife — whatever popped that night becomes a Short." },
           { title: "Yougif from standby", body: "The flame-sweater avatar sets the tone before the stream even starts." }
         ],
-        primary: "Watch on CHZZK",
+        primary: "CHZZK live",
         secondary: ["SOOP replays", "YouTube Shorts"]
       },
       {
@@ -383,7 +387,7 @@ const en: HomeCopy = {
     lead: "It starts with a post and ends as a clip. The next stream picks up from that clip.",
     steps: [
       { no: "01", title: "Notice", body: "What we're playing goes to X first. Battlegrounds, or the ring." },
-      { no: "02", title: "Live", body: "Live on CHZZK. Finished streams land on SOOP and CIME as replays." },
+      { no: "02", title: "Live", body: "Straight to CHZZK, SOOP, CIME and Twitch at once. What is finished stays as a replay." },
       { no: "03", title: "Highlights", body: "From the recording, only the moments that actually landed." },
       { no: "04", title: "Clips", body: "Cut vertical for YouTube Shorts and X. Once more before the next stream." }
     ]
@@ -392,13 +396,14 @@ const en: HomeCopy = {
     kicker: "Live & Channels",
     titleA: "Where to",
     titleB: "watch",
-    lead: "Live on CHZZK, replays on SOOP and CIME. The short stuff goes up on YouTube and X.",
+    lead: "Live goes out on CHZZK, SOOP, CIME and Twitch at the same time. The short stuff lands on YouTube and X.",
     items: [
-      { name: "CHZZK", note: "main live" },
-      { name: "SOOP", note: "replay archive" },
-      { name: "YouTube", note: "highlights and Shorts" },
-      { name: "X", note: "notices on @streamer_yougif" },
-      { name: "CIME", note: "replays and links" },
+      { name: "CHZZK", note: "Korean live audience" },
+      { name: "SOOP", note: "live and replays" },
+      { name: "CIME", note: "simulcast live" },
+      { name: "Twitch", note: "international live audience" },
+      { name: "YouTube", note: "videos and Shorts" },
+      { name: "X", note: "notices on @vrc_yougif" },
       { name: "Discord", note: "PUBG play-along via Discord" }
     ],
     team: {
@@ -425,7 +430,7 @@ const ja: HomeCopy = {
     "Yougif公式ページ。PUBGのスクワッド配信とVRChatボクシング（Relay Vanguard）のライブ、ハイライト、Shorts、各チャンネルへのリンクをまとめています。",
   langSwitchAria: "言語を選択",
   navAria: "ページセクション",
-  headerCta: "CHZZK",
+  headerCta: "ライブ・同時配信",
   nav: [
     { no: "01", label: "PUBG", href: "#track-pubg" },
     { no: "02", label: "ボクシング", href: "#track-vrc" },
@@ -441,7 +446,8 @@ const ja: HomeCopy = {
     role: "VTuber · ストリーマー",
     line: { pre: "PUBGは", ember: "火力", mid: "、ボクシングは", ice: "リズム", post: "。" },
     lead: "スクワッドで降りるPUBG、リングで打ち合うVRChatボクシング。性格の違う二つの配信を、同じチャンネルで続けています。",
-    ctaLive: "CHZZKで見る",
+    simulcastLabel: "同時配信",
+    simulcastAria: "同時配信プラットフォーム — 同じ配信を4か所で",
     ctaYoutube: "YouTube",
     ctaX: "X",
     ctaXHandle: "@vrc_yougif",
@@ -455,7 +461,7 @@ const ja: HomeCopy = {
   },
   facts: [
     { label: "TWO TRACKS", value: "PUBG · VRCボクシング", note: "性格は違ってもチャンネルは一つ" },
-    { label: "LIVE", value: "CHZZK · SOOP", note: "ライブはここで" },
+    { label: "LIVE", value: "CHZZK · SOOP · CIME · Twitch", note: "4か所で同時配信" },
     { label: "CLIPS", value: "YouTube · X", note: "ハイライトはShortsに" }
   ],
   tracks: {
@@ -477,7 +483,7 @@ const ja: HomeCopy = {
           { title: "交戦ハイライト", body: "生き残る試合、ナイフだけで突っ込む試合——その日の一本がそのままShortsに。" },
           { title: "待機画面からYougif", body: "炎のセーターのアバターで、配信前から空気を作ります。" }
         ],
-        primary: "CHZZKで見る",
+        primary: "CHZZKライブ",
         secondary: ["SOOPアーカイブ", "YouTubeショート"]
       },
       {
@@ -536,7 +542,7 @@ const ja: HomeCopy = {
     lead: "告知から始まってクリップで終わります。次の配信はそのクリップからまた続きます。",
     steps: [
       { no: "01", title: "告知", body: "今日やることはまずXで。PUBGか、リングか。" },
-      { no: "02", title: "配信", body: "CHZZKでライブ。終わった配信はSOOPとCIMEにアーカイブとして残ります。" },
+      { no: "02", title: "配信", body: "CHZZK・SOOP・CIME・Twitchへ同時配信。終わった配信はアーカイブに残ります。" },
       { no: "03", title: "ハイライト", body: "録画から、その日決まった場面だけを選びます。" },
       { no: "04", title: "クリップ", body: "縦に切ってYouTube ShortsとXへ。次の配信の前にもう一度。" }
     ]
@@ -545,13 +551,14 @@ const ja: HomeCopy = {
     kicker: "Live & Channels",
     titleA: "どこで",
     titleB: "見るか",
-    lead: "ライブはCHZZK、アーカイブはSOOPとCIME。短いものはYouTubeとXに上がります。",
+    lead: "ライブはCHZZK・SOOP・CIME・Twitchの4か所で同時配信。短いものはYouTubeとXに上がります。",
     items: [
-      { name: "CHZZK", note: "メイン配信" },
-      { name: "SOOP", note: "アーカイブ" },
-      { name: "YouTube", note: "ハイライトとShorts" },
-      { name: "X", note: "告知は @streamer_yougif" },
-      { name: "CIME", note: "アーカイブとリンク" },
+      { name: "CHZZK", note: "韓国のライブ視聴者向け" },
+      { name: "SOOP", note: "ライブとアーカイブ" },
+      { name: "CIME", note: "同時配信ライブ" },
+      { name: "Twitch", note: "海外のライブ視聴者向け" },
+      { name: "YouTube", note: "動画とShorts" },
+      { name: "X", note: "告知は @vrc_yougif" },
       { name: "Discord", note: "PUBG参加はDiscordで" }
     ],
     team: {
