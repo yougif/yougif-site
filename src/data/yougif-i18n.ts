@@ -128,7 +128,8 @@ const ko: HomeCopy = {
     { no: "02", label: "복싱", href: "#track-vrc" },
     { no: "03", label: "클립", href: "#automation" },
     { no: "04", label: "스틸", href: "#gallery" },
-    { no: "05", label: "채널", href: "#links" }
+    { no: "05", label: "채널", href: "#links" },
+    { no: "06", label: "로그", href: "worklog/" }
   ],
   hero: {
     eyebrow: "VRChat · PUBG · VRC Boxing",
@@ -284,7 +285,8 @@ const en: HomeCopy = {
     { no: "02", label: "Boxing", href: "#track-vrc" },
     { no: "03", label: "Clips", href: "#automation" },
     { no: "04", label: "Stills", href: "#gallery" },
-    { no: "05", label: "Channels", href: "#links" }
+    { no: "05", label: "Channels", href: "#links" },
+    { no: "06", label: "Log", href: "worklog/" }
   ],
   hero: {
     eyebrow: "VRChat · PUBG · VRC Boxing",
@@ -440,7 +442,8 @@ const ja: HomeCopy = {
     { no: "02", label: "ボクシング", href: "#track-vrc" },
     { no: "03", label: "クリップ", href: "#automation" },
     { no: "04", label: "スチル", href: "#gallery" },
-    { no: "05", label: "チャンネル", href: "#links" }
+    { no: "05", label: "チャンネル", href: "#links" },
+    { no: "06", label: "ログ", href: "worklog/" }
   ],
   hero: {
     eyebrow: "VRChat · PUBG · VRC Boxing",
