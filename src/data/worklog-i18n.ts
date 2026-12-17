@@ -188,7 +188,7 @@ const ko: WorklogCopy = {
       id: "log-ndmf",
       no: "03",
       category: "AVATAR · QA",
-      date: "2026-12-12 ~ 12-17",
+      date: "2026-12",
       title: "NDMF 비파괴 최적화와 검수 기준",
       lead: "아바타를 직접 깎지 않고 빌드 시점에만 정리합니다. 대신 무엇을 줄이고 무엇을 남길지 기준을 먼저 정해 두고, 매 빌드마다 같은 순서로 확인합니다.",
       statusLabel: "기준 확정 · 계속 적용",
@@ -305,8 +305,8 @@ const ko: WorklogCopy = {
     aria: "트래커별 추적 상실 건수 막대 그래프",
     rows: [
       { label: "트래커 A", value: 0, note: "머리 · 기준 트래커" },
-      { label: "트래커 B", value: 10, note: "왼발" },
-      { label: "트래커 C", value: 9, note: "허리" },
+      { label: "트래커 B", value: 10, note: "세션 시작부터 참여" },
+      { label: "트래커 C", value: 9, note: "세션 시작부터 참여 · 01:07 연결 끊김" },
       { label: "트래커 D", value: 33, note: "늦게 합류 · 스케일 보정 누락" }
     ],
     foot: "막대는 상실 건수, 괄호 안은 그중 자세 불일치 재획득 건수입니다."
@@ -496,7 +496,7 @@ const en: WorklogCopy = {
       id: "log-ndmf",
       no: "03",
       category: "AVATAR · QA",
-      date: "2026-12-12 ~ 12-17",
+      date: "2026-12",
       title: "Non-destructive NDMF optimization and a QA baseline",
       lead: "Nothing is carved out of the avatar itself; cleanup happens at build time. What to cut and what to keep is decided first, then checked in the same order on every build.",
       statusLabel: "Baseline settled · in use",
@@ -613,8 +613,8 @@ const en: WorklogCopy = {
     aria: "Bar chart of tracking losses per tracker",
     rows: [
       { label: "Tracker A", value: 0, note: "head · reference tracker" },
-      { label: "Tracker B", value: 10, note: "left foot" },
-      { label: "Tracker C", value: 9, note: "waist" },
+      { label: "Tracker B", value: 10, note: "present from the start" },
+      { label: "Tracker C", value: 9, note: "present from the start · disconnected 01:07" },
       { label: "Tracker D", value: 33, note: "joined late · scale correction missing" }
     ],
     foot: "Bars are loss counts; the note names where each tracker is worn."
@@ -804,7 +804,7 @@ const ja: WorklogCopy = {
       id: "log-ndmf",
       no: "03",
       category: "AVATAR · QA",
-      date: "2026-12-12 ~ 12-17",
+      date: "2026-12",
       title: "NDMFの非破壊最適化と検収基準",
       lead: "アバター本体は削らず、ビルド時だけ整えます。代わりに何を減らし何を残すかを先に決め、ビルドのたびに同じ順番で確認します。",
       statusLabel: "基準確定 · 継続適用",
@@ -921,8 +921,8 @@ const ja: WorklogCopy = {
     aria: "トラッカー別の追跡喪失件数の棒グラフ",
     rows: [
       { label: "トラッカー A", value: 0, note: "頭 · 基準トラッカー" },
-      { label: "トラッカー B", value: 10, note: "左足" },
-      { label: "トラッカー C", value: 9, note: "腰" },
+      { label: "トラッカー B", value: 10, note: "セッション開始から参加" },
+      { label: "トラッカー C", value: 9, note: "開始から参加 · 01:07に切断" },
       { label: "トラッカー D", value: 33, note: "遅れて参加 · スケール補正なし" }
     ],
     foot: "棒は喪失件数、注記は装着位置です。"
