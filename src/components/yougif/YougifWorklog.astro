@@ -19,7 +19,8 @@ const alternates = locales.map((target) => ({
 }));
 
 const toneLabel: Record<LogEntry["tone"], string> = { done: "DONE", partial: "PARTIAL", wip: "WIP" };
-const order: LogEntry[] = [...t.entries, t.progress];
+const progress = t.progress;
+const order: LogEntry[] = progress ? [...t.entries, progress] : [...t.entries];
 const maxLoss = Math.max(...t.chart.rows.map((row) => row.value));
 const total = t.entries.length;
 ---
@@ -174,28 +175,30 @@ const total = t.entries.length;
         ))}
       </section>
 
-      <section class={`wl-progress is-${t.progress.tone}`} id={t.progress.id} aria-labelledby="worklog-progress-title">
-        <div class="wl-progress-head">
-          <span class="wl-entry-no" aria-hidden="true">{t.progress.no}</span>
-          <div>
-            <p class="wl-entry-meta">
-              <span class="wl-entry-cat">{t.progress.category}</span>
-              <span class="wl-entry-date">{t.progress.date}</span>
-            </p>
-            <h2 id="worklog-progress-title">{t.progress.title}</h2>
-            <p class="wl-entry-lead">{t.progress.lead}</p>
+      {progress && (
+        <section class={`wl-progress is-${progress.tone}`} id={progress.id} aria-labelledby="worklog-progress-title">
+          <div class="wl-progress-head">
+            <span class="wl-entry-no" aria-hidden="true">{progress.no}</span>
+            <div>
+              <p class="wl-entry-meta">
+                <span class="wl-entry-cat">{progress.category}</span>
+                <span class="wl-entry-date">{progress.date}</span>
+              </p>
+              <h2 id="worklog-progress-title">{progress.title}</h2>
+              <p class="wl-entry-lead">{progress.lead}</p>
+            </div>
+            <span class="wl-status"><i aria-hidden="true"></i>{progress.statusLabel}</span>
           </div>
-          <span class="wl-status"><i aria-hidden="true"></i>{t.progress.statusLabel}</span>
-        </div>
-        <div class="wl-progress-body">
-          {t.progress.points.map((point) => (
-            <article>
-              <strong>{point.title}</strong>
-              <p>{point.body}</p>
-            </article>
-          ))}
-        </div>
-      </section>
+          <div class="wl-progress-body">
+            {progress.points.map((point) => (
+              <article>
+                <strong>{point.title}</strong>
+                <p>{point.body}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section class="wl-rules" aria-labelledby="worklog-rules-title">
         <header class="wl-sec-head">
@@ -226,7 +229,9 @@ const total = t.entries.length;
           <a href="https://x.com/vrc_yougif" target="_blank" rel="noopener">{t.footer.x}</a>
         </nav>
       </div>
-      <p class="wl-footer-tone" aria-hidden="true">{total} ENTRIES · 1 IN PROGRESS · UPDATED 2026-12-17</p>
+      <p class="wl-footer-tone" aria-hidden="true">
+        {total} ENTRIES{progress ? " · 1 IN PROGRESS" : ""} · UPDATED 2026-12-17
+      </p>
     </footer>
   </div>
 </BaseLayout>

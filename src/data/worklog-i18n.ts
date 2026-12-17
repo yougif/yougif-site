@@ -56,7 +56,8 @@ export type WorklogCopy = {
     rows: { label: string; value: number; note: string }[];
     foot: string;
   };
-  progress: LogEntry;
+  /** Only while an item is still running. Omitted once every entry is closed. */
+  progress?: LogEntry;
   principles: { kicker: string; title: string; lead: string; items: { title: string; body: string }[] };
   footer: { note: string; home: string; relay: string; youtube: string; x: string };
 };
@@ -73,21 +74,22 @@ const ko: WorklogCopy = {
   h1Latin: "WORKLOG",
   h1Korean: "세팅은 기록으로 남는다",
   lead: "링 위에서 쓰는 아바타와 송출 환경을 어떻게 만들었는지, 어떤 수치를 넣었고 어디까지 확인했는지 남깁니다. 확인된 것과 아직 모르는 것을 나눠 적고, 계정·경로·키는 싣지 않습니다.",
-  chips: ["최근 갱신 2026-12-17", "기록 5건 · 진행 1건", "수치와 검증 상태 표기"],
+  chips: ["최근 갱신 2026-12-17", "기록 6건", "수치와 검증 상태 표기"],
   navAria: "작업 로그 목차",
   nav: [
     { no: "01", label: "키 170cm", href: "#log-170" },
     { no: "02", label: "밝기 통일", href: "#log-llc" },
     { no: "03", label: "최적화 QA", href: "#log-ndmf" },
     { no: "04", label: "단독 송출", href: "#log-obs" },
-    { no: "05", label: "트래킹 로그", href: "#log-tracking" }
+    { no: "05", label: "트래킹 로그", href: "#log-tracking" },
+    { no: "06", label: "대회 준비", href: "#log-rbc3" }
   ],
   langSwitchAria: "언어 선택",
   homeLabel: "홈",
   index: {
     kicker: "Index",
-    title: "다섯 개의 기록",
-    lead: "아바타 세팅 두 건, 최적화 기준, 송출과 트래킹. 아래로 내려가면 수치와 근거까지 붙어 있습니다.",
+    title: "여섯 개의 기록",
+    lead: "아바타 세팅 두 건, 최적화 기준, 송출과 트래킹, 그리고 대회 준비 파이프라인. 아래로 내려가면 수치와 근거까지 붙어 있습니다.",
     aria: "기록 목록"
   },
   labels: { points: "한 일과 배운 것", specs: "수치", status: "상태", total: "기록" },
@@ -295,6 +297,60 @@ const ko: WorklogCopy = {
         { label: "USB · 수신기 이벤트", value: "0건" },
         { label: "판정", value: "상관관계까지 · 원인 미확정" }
       ]
+    },
+    {
+      id: "log-rbc3",
+      no: "06",
+      category: "CONTEST · PIPELINE",
+      date: "2026-12-17",
+      title: "RBC 대회 아바타 두 종과 자동 QA 파이프라인",
+      lead: "대회 규정은 아바타 성능 등급과 송출 조건을 숫자로 요구합니다. 규정 확인·아바타 준비·송출 프로필 생성을 한 흐름으로 묶고, 빌드마다 같은 검사를 도는 자동 QA까지 붙였습니다.",
+      statusLabel: "완료 · 키르슈 정밀 피팅 2차 진행",
+      tone: "done",
+      points: [
+        {
+          title: "등급은 숫자로 맞춘다",
+          body: "대회용 사본에서 마누카는 63,330 트라이·슬롯 13으로 PC Medium(70,000 트라이·16 슬롯) 안에 들어왔고, 키르슈는 69,988 트라이·슬롯 15로 한도까지 12 트라이를 남겼습니다. 둘 다 업로드 뒤 API에서 등급과 파일 크기를 다시 읽어 확인했습니다. 꼬리 토글(RBC_Tail)은 기본 OFF로 두고 가슴·엉덩이 PhysBone은 대회복 위에서 끄고 빌드했습니다."
+        },
+        {
+          title: "스폰서는 레이어로 얹고 레이어로 뗀다",
+          body: "스폰서 로고 3종을 PSD 레이어(본체·로고·합성)로 나눠 올렸고, 되돌리기 메뉴 한 번으로 로고만 떼어낼 수 있게 했습니다. 원본 텍스처는 SHA-256으로 무변경을 확인했습니다."
+        },
+        {
+          title: "키르슈는 무료 공식복으로",
+          body: "구매나 외부 피팅 툴 없이 무료 공식복 프리팹을 Modular Avatar의 Setup Outfit으로 입히고 손목 띠·이너·부츠 장식을 걷어냈습니다. 4K 투명 PNG 두 장(두상 4096×4096, 전신 2160×3840)도 같은 씬에서 렌더했습니다."
+        },
+        {
+          title: "남은 흠은 숨기지 않는다",
+          body: "키르슈 전신 렌더에서 상의 어깨끈이 뜨고 트렁크 허리밴드가 몸에서 벌어지는 것이 보였습니다. 이미 가진 변환 툴과 무료 밀착 툴로 2차 정밀 피팅을 진행 중이고, 끝나기 전에는 완료로 적지 않습니다."
+        },
+        {
+          title: "QA는 렌더 12장까지 자동으로",
+          body: "백업 → 비파괴 수정 → 자동 QA 순서로 도는 스크립트를 만들었습니다. QA는 트라이·슬롯·머티리얼·동기화 비트(203/256)·표정·viseme 15/15·렌더 12장을 한 번에 확인합니다."
+        },
+        {
+          title: "FAIL이면 되돌리고 업로드를 막는다",
+          body: "기준선과 비교해 어긋나면 자동으로 원복하고 업로드 단계로 넘어가지 않습니다. 기준선이 없을 때 FAIL(123초), 직전 결과와 비교할 때 PASS(119초)로 회귀 테스트를 실제로 돌려 확인했습니다."
+        },
+        {
+          title: "스텝은 실시간으로 남는다",
+          body: "단계마다 상태 파일과 작업 큐 행(현재 스텝·진행률·마지막 갱신·요약)이 갱신됩니다. 외부 기록이 실패해도 파이프라인은 멈추지 않게 했습니다."
+        },
+        {
+          title: "아직 안 되는 것",
+          body: "Android Medium 한도는 15,000 트라이라 이 형태로는 4분의 1로 줄일 수 없습니다. Quest에서는 아바타 표시로 보이게 하고, 빌드 QA와 머티리얼 변환은 아직 툴에 넣지 않았습니다. 업로드 경로도 드라이런까지만 돌려 봤습니다."
+        }
+      ],
+      specs: [
+        { label: "마누카 PC", value: "Medium · 63,330 트라이 / 13 슬롯" },
+        { label: "키르슈 PC", value: "Medium · 69,988 트라이 / 15 슬롯" },
+        { label: "동기화 비트", value: "203 / 256" },
+        { label: "표정 · viseme", value: "4종 · 15 / 15" },
+        { label: "QA 렌더", value: "12장" },
+        { label: "회귀 테스트", value: "FAIL 123초 · PASS 119초" },
+        { label: "4K PNG", value: "4096×4096 · 2160×3840" },
+        { label: "Android", value: "Very Poor · 표시용" }
+      ]
     }
   ],
   chart: {
@@ -310,34 +366,6 @@ const ko: WorklogCopy = {
       { label: "트래커 D", value: 33, note: "늦게 합류 · 스케일 보정 누락" }
     ],
     foot: "막대는 그 세션의 추적 상실 건수입니다."
-  },
-  progress: {
-    id: "in-progress",
-    no: "06",
-    category: "TOOL · IN PROGRESS",
-    date: "2026-12-17 ~",
-    title: "RBC 대회규격 & 플로우 툴",
-    lead: "대회 규정을 매번 다시 읽지 않도록, 규정 확인·아바타 준비·송출 설정을 한 흐름으로 묶는 도구를 만들고 있습니다.",
-    statusLabel: "진행 중",
-    tone: "wip",
-    points: [
-      {
-        title: "지금 되는 것",
-        body: "규정 체크리스트, 대회용 프로필 이미지 렌더(직교 카메라·투명 배경·아바타 레이어만), 단독 송출 OBS 프로필 생성까지."
-      },
-      {
-        title: "남은 것",
-        body: "인게임에서 아바타 성능 등급과 메뉴 동작 확인, 대회 당일 순서표 자동 생성."
-      },
-      {
-        title: "표기 원칙",
-        body: "확인 전에는 '진행 중'으로만 표시하고, 확인되면 이 자리에 수치와 함께 옮깁니다."
-      }
-    ],
-    specs: [
-      { label: "상태", value: "진행 중" },
-      { label: "범위", value: "규정 · 아바타 · 송출" }
-    ]
   },
   principles: {
     kicker: "Ground rules",
@@ -381,21 +409,22 @@ const en: WorklogCopy = {
   h1Latin: "WORKLOG",
   h1Korean: "Setup becomes a record",
   lead: "How the avatar and the broadcast rig for the ring were built, which numbers went in, and how far each step was verified. What is confirmed and what is still open are kept apart, and accounts, local paths and keys stay out.",
-  chips: ["Last update 2026-12-17", "5 entries · 1 in progress", "Numbers and verification state"],
+  chips: ["Last update 2026-12-17", "6 entries", "Numbers and verification state"],
   navAria: "Worklog index",
   nav: [
     { no: "01", label: "170cm", href: "#log-170" },
     { no: "02", label: "Lighting", href: "#log-llc" },
     { no: "03", label: "Optimize QA", href: "#log-ndmf" },
     { no: "04", label: "Solo stream", href: "#log-obs" },
-    { no: "05", label: "Tracking logs", href: "#log-tracking" }
+    { no: "05", label: "Tracking logs", href: "#log-tracking" },
+    { no: "06", label: "Contest kit", href: "#log-rbc3" }
   ],
   langSwitchAria: "Language",
   homeLabel: "Home",
   index: {
     kicker: "Index",
-    title: "Five records",
-    lead: "Two avatar setups, one QA baseline, one broadcast rig and one tracking investigation. Scroll on for the numbers and the evidence.",
+    title: "Six records",
+    lead: "Two avatar setups, one QA baseline, one broadcast rig, one tracking investigation and one contest pipeline. Scroll on for the numbers and the evidence.",
     aria: "Entry list"
   },
   labels: { points: "What was done and learned", specs: "Numbers", status: "Status", total: "Entries" },
@@ -603,6 +632,60 @@ const en: WorklogCopy = {
         { label: "USB · receiver events", value: "0" },
         { label: "Verdict", value: "correlation only · cause unconfirmed" }
       ]
+    },
+    {
+      id: "log-rbc3",
+      no: "06",
+      category: "CONTEST · PIPELINE",
+      date: "2026-12-17",
+      title: "Two contest avatars and an automatic QA pipeline",
+      lead: "The contest rules put avatar performance rank and stream conditions in numbers. Rule checks, avatar prep and the stream profile now run as one flow, with an automatic QA pass that runs the same checks on every build.",
+      statusLabel: "Done · Kirsch refit in progress",
+      tone: "done",
+      points: [
+        {
+          title: "Ranks, matched in numbers",
+          body: "On the contest copies, Manuka comes in at 63,330 tris and 13 slots inside PC Medium (70,000 tris, 16 slots), and Kirsch at 69,988 tris and 15 slots, twelve tris under the line. Both ranks and file sizes were read back from the API after upload. The tail toggle (RBC_Tail) stays off by default and the chest and hip PhysBones are disabled on the contest outfit before the build."
+        },
+        {
+          title: "Sponsors as layers, removable in one menu",
+          body: "Three sponsor logos were composited from layered PSDs (base, logo, composite), and one revert menu strips the logos again. The source textures were confirmed unchanged by SHA-256."
+        },
+        {
+          title: "Kirsch on the free official uniform",
+          body: "The free uniform prefab was fitted with Modular Avatar Setup Outfit, with no purchase and no external fitting tool, and the wrist band, inner layer and boot eyelets were removed. The two 4K transparent PNGs (head 4096×4096, full body 2160×3840) were rendered from the same scene."
+        },
+        {
+          title: "What is still off stays visible",
+          body: "The Kirsch full-body render shows the shoulder straps floating and the trunk waistband standing away from the body. A second precision fit is running with a converter already owned plus a free fitting tool, and this entry does not call it done until that lands."
+        },
+        {
+          title: "QA, down to twelve renders",
+          body: "A script runs backup, non-destructive fixes and QA in that order. QA checks tris, slots, materials, synced bits (203/256), expressions, viseme 15/15 and twelve renders in one pass."
+        },
+        {
+          title: "On FAIL it reverts and blocks the upload",
+          body: "Any mismatch against the baseline reverts the build and stops before upload. The regression test was run for real: FAIL with no baseline (123s), PASS against the previous result (119s)."
+        },
+        {
+          title: "Every step leaves a trail",
+          body: "Status files and the work-queue row (current step, progress, last update, summary) update per step, and a failing external record does not stop the pipeline."
+        },
+        {
+          title: "What it does not do yet",
+          body: "Android Medium allows 15,000 tris, a quarter of what this shape needs, so Quest shows the avatar as a display model. Build QA and material conversion are not in the tool yet, and the upload path has only been exercised as a dry run."
+        }
+      ],
+      specs: [
+        { label: "Manuka PC", value: "Medium · 63,330 tris / 13 slots" },
+        { label: "Kirsch PC", value: "Medium · 69,988 tris / 15 slots" },
+        { label: "Synced bits", value: "203 / 256" },
+        { label: "Expressions · viseme", value: "4 · 15 / 15" },
+        { label: "QA renders", value: "12" },
+        { label: "Regression test", value: "FAIL 123s · PASS 119s" },
+        { label: "4K PNG", value: "4096×4096 · 2160×3840" },
+        { label: "Android", value: "Very Poor · display only" }
+      ]
     }
   ],
   chart: {
@@ -618,34 +701,6 @@ const en: WorklogCopy = {
       { label: "Tracker D", value: 33, note: "joined late · scale correction missing" }
     ],
     foot: "Bars are tracking-loss counts for that session."
-  },
-  progress: {
-    id: "in-progress",
-    no: "06",
-    category: "TOOL · IN PROGRESS",
-    date: "2026-12-17 ~",
-    title: "RBC contest rules & flow tool",
-    lead: "A tool that ties rule checks, avatar prep and stream setup into one flow, so the rules do not have to be re-read for every contest.",
-    statusLabel: "In progress",
-    tone: "wip",
-    points: [
-      {
-        title: "Working now",
-        body: "A rules checklist, contest profile image renders (orthographic camera, transparent background, avatar layer only) and generation of a single-platform OBS profile."
-      },
-      {
-        title: "Still open",
-        body: "Confirming avatar performance rank and menu behaviour in game, and generating the contest-day run sheet."
-      },
-      {
-        title: "How it is marked",
-        body: "Shown only as 'in progress' until verified, then moved here with its numbers."
-      }
-    ],
-    specs: [
-      { label: "Status", value: "in progress" },
-      { label: "Scope", value: "rules · avatar · stream" }
-    ]
   },
   principles: {
     kicker: "Ground rules",
@@ -689,21 +744,22 @@ const ja: WorklogCopy = {
   h1Latin: "WORKLOG",
   h1Korean: "セッティングは記録に残る",
   lead: "リングで使うアバターと配信環境をどう作り、どの数値を入れ、どこまで確認したのかを残します。確認できたことと未確認のことを分けて書き、アカウント・パス・キーは載せません。",
-  chips: ["最終更新 2026-12-17", "記録5件 · 進行中1件", "数値と検証状態を明記"],
+  chips: ["最終更新 2026-12-17", "記録6件", "数値と検証状態を明記"],
   navAria: "ワークログ目次",
   nav: [
     { no: "01", label: "170cm", href: "#log-170" },
     { no: "02", label: "明るさ", href: "#log-llc" },
     { no: "03", label: "最適化QA", href: "#log-ndmf" },
     { no: "04", label: "単独配信", href: "#log-obs" },
-    { no: "05", label: "トラッキング", href: "#log-tracking" }
+    { no: "05", label: "トラッキング", href: "#log-tracking" },
+    { no: "06", label: "大会準備", href: "#log-rbc3" }
   ],
   langSwitchAria: "言語",
   homeLabel: "ホーム",
   index: {
     kicker: "Index",
-    title: "5つの記録",
-    lead: "アバター設定が2件、最適化の基準、配信とトラッキング。スクロールすると数値と根拠まで続きます。",
+    title: "6つの記録",
+    lead: "アバター設定が2件、最適化の基準、配信とトラッキング、そして大会準備のパイプライン。スクロールすると数値と根拠まで続きます。",
     aria: "記録一覧"
   },
   labels: { points: "やったこと・学んだこと", specs: "数値", status: "状態", total: "記録" },
@@ -911,6 +967,60 @@ const ja: WorklogCopy = {
         { label: "USB · 受信機イベント", value: "0件" },
         { label: "判定", value: "相関まで · 原因未確定" }
       ]
+    },
+    {
+      id: "log-rbc3",
+      no: "06",
+      category: "CONTEST · PIPELINE",
+      date: "2026-12-17",
+      title: "RBC大会アバター2体と自動QAパイプライン",
+      lead: "大会規定はアバターの性能ランクと配信条件を数値で求めます。規定確認・アバター準備・配信プロファイル生成を一つの流れにまとめ、ビルドのたびに同じ検査を回す自動QAまで付けました。",
+      statusLabel: "完了 · キルシュ精密フィッティング2次進行中",
+      tone: "done",
+      points: [
+        {
+          title: "ランクは数値で合わせる",
+          body: "大会用コピーで、マヌカは63,330トライ・13スロットでPC Medium(70,000トライ・16スロット)に収まり、キルシュは69,988トライ・15スロットで残り12トライまで詰めました。どちらもアップロード後にAPIでランクとファイルサイズを読み直して確認しています。尻尾トグル(RBC_Tail)は既定OFF、胸と腰のPhysBoneは大会衣装の上で切ってビルドしました。"
+        },
+        {
+          title: "スポンサーはレイヤーで載せ、レイヤーで外す",
+          body: "スポンサーのロゴ3種をPSDレイヤー(本体・ロゴ・合成)に分けて合成し、戻すメニュー一回でロゴだけを外せるようにしました。元のテクスチャはSHA-256で無変更を確認しています。"
+        },
+        {
+          title: "キルシュは無料の公式衣装で",
+          body: "購入も外部フィッティングツールもなしに、無料の公式衣装プレハブへModular AvatarのSetup Outfitで着せ、手首バンド・インナー・ブーツのアイレットを外しました。4K透過PNG2枚(頭部4096×4096、全身2160×3840)も同じシーンでレンダーしました。"
+        },
+        {
+          title: "残った難は隠さない",
+          body: "キルシュの全身レンダーで、トップスの肩紐が浮き、トランクスの腰バンドが体から離れて見えました。すでに所持している変換ツールと無料の密着ツールで2次の精密フィッティング中で、終わるまでは完了とは書きません。"
+        },
+        {
+          title: "QAはレンダー12枚まで自動",
+          body: "バックアップ → 非破壊修正 → 自動QAの順に回すスクリプトを作りました。QAはトライ・スロット・マテリアル・同期ビット(203/256)・表情・viseme 15/15・レンダー12枚を一度に確認します。"
+        },
+        {
+          title: "FAILなら戻してアップロードを止める",
+          body: "基準線と比べてずれていれば自動で元に戻し、アップロード段階へ進みません。基準線がないときはFAIL(123秒)、直前の結果と比べるとPASS(119秒)になることを、実際の回帰テストで確かめました。"
+        },
+        {
+          title: "ステップはリアルタイムに残る",
+          body: "段階ごとに状態ファイルと作業キューの行(現在のステップ・進捗・最終更新・要約)が更新され、外部の記録が失敗してもパイプラインは止まりません。"
+        },
+        {
+          title: "まだできないこと",
+          body: "Android Mediumの上限は15,000トライで、この形のまま4分の1にはできません。Questではアバター表示として見せ、ビルドQAとマテリアル変換はまだツールに入れていません。アップロードもドライランまでです。"
+        }
+      ],
+      specs: [
+        { label: "マヌカ PC", value: "Medium · 63,330トライ / 13スロット" },
+        { label: "キルシュ PC", value: "Medium · 69,988トライ / 15スロット" },
+        { label: "同期ビット", value: "203 / 256" },
+        { label: "表情 · viseme", value: "4種 · 15 / 15" },
+        { label: "QAレンダー", value: "12枚" },
+        { label: "回帰テスト", value: "FAIL 123秒 · PASS 119秒" },
+        { label: "4K PNG", value: "4096×4096 · 2160×3840" },
+        { label: "Android", value: "Very Poor · 表示用" }
+      ]
     }
   ],
   chart: {
@@ -926,34 +1036,6 @@ const ja: WorklogCopy = {
       { label: "トラッカー D", value: 33, note: "遅れて参加 · スケール補正なし" }
     ],
     foot: "棒はそのセッションの追跡喪失件数です。"
-  },
-  progress: {
-    id: "in-progress",
-    no: "06",
-    category: "TOOL · IN PROGRESS",
-    date: "2026-12-17 ~",
-    title: "RBC大会規定 & フローツール",
-    lead: "大会規定を毎回読み直さずに済むよう、規定確認・アバター準備・配信設定を一つの流れにまとめるツールを作っています。",
-    statusLabel: "進行中",
-    tone: "wip",
-    points: [
-      {
-        title: "いま動くもの",
-        body: "規定チェックリスト、大会用プロフィール画像のレンダー(正投影カメラ・透明背景・アバターレイヤーのみ)、単独配信OBSプロファイルの生成まで。"
-      },
-      {
-        title: "残っているもの",
-        body: "ゲーム内でのアバター性能ランクとメニュー動作の確認、大会当日の進行表の自動生成。"
-      },
-      {
-        title: "表記の原則",
-        body: "確認前は「進行中」とのみ表示し、確認できたら数値とともにここへ移します。"
-      }
-    ],
-    specs: [
-      { label: "状態", value: "進行中" },
-      { label: "範囲", value: "規定 · アバター · 配信" }
-    ]
   },
   principles: {
     kicker: "Ground rules",
