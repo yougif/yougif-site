@@ -110,7 +110,14 @@ export type HomeCopy = {
     copyright: string;
     note: string;
     navAria: string;
-    links: { channels: string; relay: string; workflow: string; twitch: string; instagram: string };
+    links: {
+      channels: string;
+      relay: string;
+      workflow: string;
+      buildLog: string;
+      twitch: string;
+      instagram: string;
+    };
   };
   lightbox: { aria: string; close: string };
 };
@@ -267,7 +274,14 @@ const ko: HomeCopy = {
     copyright: "© 2026 유기프 · Yougif",
     note: "이미지와 영상은 유기프 채널의 방송 화면입니다.",
     navAria: "그 외 링크",
-    links: { channels: "채널", relay: "Relay Vanguard", workflow: "작업기", twitch: "Twitch", instagram: "Instagram" }
+    links: {
+      channels: "채널",
+      relay: "Relay Vanguard",
+      workflow: "작업기",
+      buildLog: "공개 로그",
+      twitch: "Twitch",
+      instagram: "Instagram"
+    }
   },
   lightbox: { aria: "이미지 미리보기", close: "이미지 닫기" }
 };
@@ -424,7 +438,14 @@ const en: HomeCopy = {
     copyright: "© 2026 Yougif",
     note: "Images and video come from Yougif's own streams.",
     navAria: "Other links",
-    links: { channels: "Channels", relay: "Relay Vanguard", workflow: "Worklog", twitch: "Twitch", instagram: "Instagram" }
+    links: {
+      channels: "Channels",
+      relay: "Relay Vanguard",
+      workflow: "Worklog",
+      buildLog: "Build log",
+      twitch: "Twitch",
+      instagram: "Instagram"
+    }
   },
   lightbox: { aria: "Image preview", close: "Close image" }
 };
@@ -581,7 +602,14 @@ const ja: HomeCopy = {
     copyright: "© 2026 Yougif",
     note: "画像と映像はYougifの配信画面です。",
     navAria: "その他のリンク",
-    links: { channels: "チャンネル", relay: "Relay Vanguard", workflow: "作業ログ", twitch: "Twitch", instagram: "Instagram" }
+    links: {
+      channels: "チャンネル",
+      relay: "Relay Vanguard",
+      workflow: "作業ログ",
+      buildLog: "ビルドログ",
+      twitch: "Twitch",
+      instagram: "Instagram"
+    }
   },
   lightbox: { aria: "画像プレビュー", close: "画像を閉じる" }
 };
