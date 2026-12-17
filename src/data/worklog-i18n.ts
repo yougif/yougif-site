@@ -309,7 +309,7 @@ const ko: WorklogCopy = {
       { label: "트래커 C", value: 9, note: "세션 시작부터 참여 · 01:07 연결 끊김" },
       { label: "트래커 D", value: 33, note: "늦게 합류 · 스케일 보정 누락" }
     ],
-    foot: "막대는 상실 건수, 괄호 안은 그중 자세 불일치 재획득 건수입니다."
+    foot: "막대는 그 세션의 추적 상실 건수입니다."
   },
   progress: {
     id: "in-progress",
@@ -617,7 +617,7 @@ const en: WorklogCopy = {
       { label: "Tracker C", value: 9, note: "present from the start · disconnected 01:07" },
       { label: "Tracker D", value: 33, note: "joined late · scale correction missing" }
     ],
-    foot: "Bars are loss counts; the note names where each tracker is worn."
+    foot: "Bars are tracking-loss counts for that session."
   },
   progress: {
     id: "in-progress",
@@ -925,7 +925,7 @@ const ja: WorklogCopy = {
       { label: "トラッカー C", value: 9, note: "開始から参加 · 01:07に切断" },
       { label: "トラッカー D", value: 33, note: "遅れて参加 · スケール補正なし" }
     ],
-    foot: "棒は喪失件数、注記は装着位置です。"
+    foot: "棒はそのセッションの追跡喪失件数です。"
   },
   progress: {
     id: "in-progress",
