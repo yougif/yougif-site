@@ -74,7 +74,7 @@ const ko: WorklogCopy = {
   h1Latin: "WORKLOG",
   h1Korean: "세팅은 기록으로 남는다",
   lead: "링 위에서 쓰는 아바타와 송출 환경을 어떻게 만들었는지, 어떤 수치를 넣었고 어디까지 확인했는지 남깁니다. 확인된 것과 아직 모르는 것을 나눠 적고, 계정·경로·키는 싣지 않습니다.",
-  chips: ["최근 갱신 2026-12-17", "기록 6건", "수치와 검증 상태 표기"],
+  chips: ["최근 갱신 2026-12-18", "기록 7건", "수치와 검증 상태 표기"],
   navAria: "작업 로그 목차",
   nav: [
     { no: "01", label: "키 170cm", href: "#log-170" },
@@ -82,14 +82,15 @@ const ko: WorklogCopy = {
     { no: "03", label: "최적화 QA", href: "#log-ndmf" },
     { no: "04", label: "단독 송출", href: "#log-obs" },
     { no: "05", label: "트래킹 로그", href: "#log-tracking" },
-    { no: "06", label: "대회 준비", href: "#log-rbc3" }
+    { no: "06", label: "대회 준비", href: "#log-rbc3" },
+    { no: "07", label: "Doorman 통합", href: "#log-doorman" }
   ],
   langSwitchAria: "언어 선택",
   homeLabel: "홈",
   index: {
     kicker: "Index",
-    title: "여섯 개의 기록",
-    lead: "아바타 세팅 두 건, 최적화 기준, 송출과 트래킹, 그리고 대회 준비 파이프라인. 아래로 내려가면 수치와 근거까지 붙어 있습니다.",
+    title: "일곱 개의 기록",
+    lead: "아바타 세팅 두 건, 최적화 기준, 송출과 트래킹, 대회 준비 파이프라인, 그리고 Doorman 트래커 통합. 아래로 내려가면 수치와 근거까지 붙어 있습니다.",
     aria: "기록 목록"
   },
   labels: { points: "한 일과 배운 것", specs: "수치", status: "상태", total: "기록" },
@@ -351,6 +352,39 @@ const ko: WorklogCopy = {
         { label: "4K PNG", value: "4096×4096 · 2160×3840" },
         { label: "Android", value: "Very Poor · 표시용" }
       ]
+    },
+    {
+      id: "log-doorman",
+      no: "07",
+      category: "TRACKING · DOORMAN",
+      date: "2026-12-18",
+      title: "Doorman 4대 유선 플래싱과 단일 모듈 통합 페어링",
+      lead: "VIVE 트래커 4대를 Doorman 펌웨어로 유선 플래싱하고 무선으로 페어링했습니다. 처음에는 4개 모듈에 한 대씩 붙여 손실률이 17.3%까지 올라갔지만, 한 모듈에 4대를 몰아 붙이자 1.7%로 내려왔습니다.",
+      statusLabel: "페어링 완료 · 인게임 확인 대기",
+      tone: "done",
+      points: [
+        {
+          title: "주황불은 충전 중일 뿐, 전원이 아니다",
+          body: "USB에 꽂혀 주황불이 들어와 있어도 트래커 전원이 꺼져 있으면 Windows PnP 장치로 열거되지 않아 유선 플래싱 목록에 올라오지 않습니다. 케이블을 빼고 전원 버튼을 눌러 파란불(전원 ON) 상태로 만든 뒤 다시 꽂아야 플래싱 대상으로 잡힙니다."
+        },
+        {
+          title: "4개 모듈에 1대씩 → 한 모듈에 4대",
+          body: "처음에는 4대를 서로 다른 무선 모듈 1~4에 하나씩 붙였습니다. 네 대 모두 '연결됨 · 키 정상'인데도 전체 무선 손실(재전송)률은 17.3%, 개별로는 10.5~17.5%였습니다. 페어링을 풀고 무선 모듈 1의 슬롯 0~3에 4대를 다시 몰아 붙이자 전체 1.7%(50.7 kB/s), 슬롯별 0.7~2.9%로 떨어졌습니다."
+        },
+        {
+          title: "아직 확인 중인 것",
+          body: "남는 빈 라디오 모듈 6개의 비활성화 전후 비교와, 기존 Space Calibrator 대신 OpenVR-SpaceSync로 전환할지는 별도 확인 단계입니다. 실제 플레이 중 손실률도 아직 측정 전입니다."
+        }
+      ],
+      specs: [
+        { label: "트래커", value: "VIVE Tracker 3.0 × 4" },
+        { label: "유선 플래싱", value: "Doorman · 4대 완료" },
+        { label: "모듈 분산 (1대씩)", value: "17.3% · 개별 10.5~17.5%" },
+        { label: "모듈 1 집중 (슬롯 0~3)", value: "1.7% · 슬롯별 0.7~2.9%" },
+        { label: "대역폭", value: "50.7 kB/s" },
+        { label: "연결 상태", value: "4 / 4 · 키 정상" },
+        { label: "인게임 손실률", value: "미측정 · 대기" }
+      ]
     }
   ],
   chart: {
@@ -409,7 +443,7 @@ const en: WorklogCopy = {
   h1Latin: "WORKLOG",
   h1Korean: "Setup becomes a record",
   lead: "How the avatar and the broadcast rig for the ring were built, which numbers went in, and how far each step was verified. What is confirmed and what is still open are kept apart, and accounts, local paths and keys stay out.",
-  chips: ["Last update 2026-12-17", "6 entries", "Numbers and verification state"],
+  chips: ["Last update 2026-12-18", "7 entries", "Numbers and verification state"],
   navAria: "Worklog index",
   nav: [
     { no: "01", label: "170cm", href: "#log-170" },
@@ -417,14 +451,15 @@ const en: WorklogCopy = {
     { no: "03", label: "Optimize QA", href: "#log-ndmf" },
     { no: "04", label: "Solo stream", href: "#log-obs" },
     { no: "05", label: "Tracking logs", href: "#log-tracking" },
-    { no: "06", label: "Contest kit", href: "#log-rbc3" }
+    { no: "06", label: "Contest kit", href: "#log-rbc3" },
+    { no: "07", label: "Doorman pairing", href: "#log-doorman" }
   ],
   langSwitchAria: "Language",
   homeLabel: "Home",
   index: {
     kicker: "Index",
-    title: "Six records",
-    lead: "Two avatar setups, one QA baseline, one broadcast rig, one tracking investigation and one contest pipeline. Scroll on for the numbers and the evidence.",
+    title: "Seven records",
+    lead: "Two avatar setups, one QA baseline, one broadcast rig, one tracking investigation, one contest pipeline and one Doorman tracker setup. Scroll on for the numbers and the evidence.",
     aria: "Entry list"
   },
   labels: { points: "What was done and learned", specs: "Numbers", status: "Status", total: "Entries" },
@@ -686,6 +721,39 @@ const en: WorklogCopy = {
         { label: "4K PNG", value: "4096×4096 · 2160×3840" },
         { label: "Android", value: "Very Poor · display only" }
       ]
+    },
+    {
+      id: "log-doorman",
+      no: "07",
+      category: "TRACKING · DOORMAN",
+      date: "2026-12-18",
+      title: "Four Doorman trackers flashed over USB and paired on one module",
+      lead: "Four VIVE trackers were flashed to Doorman firmware over USB and paired wirelessly. Split one per module across four modules first, overall loss climbed to 17.3%; piled onto a single module, it fell to 1.7%.",
+      statusLabel: "Paired · in-game check pending",
+      tone: "done",
+      points: [
+        {
+          title: "An orange light means charging, not power",
+          body: "With a tracker plugged into USB and showing orange, a powered-off unit is not enumerated as a Windows PnP device and never appears in the wired flash list. Unplug it, press the power button until it shows blue (power on), then plug it back in and the flasher sees it."
+        },
+        {
+          title: "One per module, then all four on one",
+          body: "At first the four trackers sat one each on wireless modules 1–4. All four showed connected with keys healthy, yet overall wireless loss (retransmits) was 17.3%, with 10.5–17.5% per tracker. After unpairing and pairing all four onto slots 0–3 of wireless module 1, overall loss dropped to 1.7% (50.7 kB/s), and 0.7–2.9% per slot."
+        },
+        {
+          title: "Still being checked",
+          body: "Measuring loss with the six unused radio modules disabled, and whether to switch from Space Calibrator to OpenVR-SpaceSync, are separate steps. Loss during actual play has not been measured yet."
+        }
+      ],
+      specs: [
+        { label: "Trackers", value: "VIVE Tracker 3.0 × 4" },
+        { label: "Wired flashing", value: "Doorman · 4 done" },
+        { label: "Split across modules", value: "17.3% · 10.5–17.5% each" },
+        { label: "Module 1 (slots 0–3)", value: "1.7% · 0.7–2.9% per slot" },
+        { label: "Throughput", value: "50.7 kB/s" },
+        { label: "Link state", value: "4 / 4 · keys healthy" },
+        { label: "In-game loss", value: "not measured · pending" }
+      ]
     }
   ],
   chart: {
@@ -744,7 +812,7 @@ const ja: WorklogCopy = {
   h1Latin: "WORKLOG",
   h1Korean: "セッティングは記録に残る",
   lead: "リングで使うアバターと配信環境をどう作り、どの数値を入れ、どこまで確認したのかを残します。確認できたことと未確認のことを分けて書き、アカウント・パス・キーは載せません。",
-  chips: ["最終更新 2026-12-17", "記録6件", "数値と検証状態を明記"],
+  chips: ["最終更新 2026-12-18", "記録7件", "数値と検証状態を明記"],
   navAria: "ワークログ目次",
   nav: [
     { no: "01", label: "170cm", href: "#log-170" },
@@ -752,14 +820,15 @@ const ja: WorklogCopy = {
     { no: "03", label: "最適化QA", href: "#log-ndmf" },
     { no: "04", label: "単独配信", href: "#log-obs" },
     { no: "05", label: "トラッキング", href: "#log-tracking" },
-    { no: "06", label: "大会準備", href: "#log-rbc3" }
+    { no: "06", label: "大会準備", href: "#log-rbc3" },
+    { no: "07", label: "Doorman統合", href: "#log-doorman" }
   ],
   langSwitchAria: "言語",
   homeLabel: "ホーム",
   index: {
     kicker: "Index",
-    title: "6つの記録",
-    lead: "アバター設定が2件、最適化の基準、配信とトラッキング、そして大会準備のパイプライン。スクロールすると数値と根拠まで続きます。",
+    title: "7つの記録",
+    lead: "アバター設定が2件、最適化の基準、配信とトラッキング、大会準備のパイプライン、そしてDoormanトラッカーの統合。スクロールすると数値と根拠まで続きます。",
     aria: "記録一覧"
   },
   labels: { points: "やったこと・学んだこと", specs: "数値", status: "状態", total: "記録" },
@@ -1020,6 +1089,39 @@ const ja: WorklogCopy = {
         { label: "回帰テスト", value: "FAIL 123秒 · PASS 119秒" },
         { label: "4K PNG", value: "4096×4096 · 2160×3840" },
         { label: "Android", value: "Very Poor · 表示用" }
+      ]
+    },
+    {
+      id: "log-doorman",
+      no: "07",
+      category: "TRACKING · DOORMAN",
+      date: "2026-12-18",
+      title: "Doorman 4台の有線フラッシュと単一モジュール統合ペアリング",
+      lead: "VIVEトラッカー4台をDoormanファームウェアへ有線フラッシュし、無線でペアリングしました。最初は4つのモジュールに1台ずつ付けて損失率が17.3%まで上がりましたが、1つのモジュールに4台を集めると1.7%まで下がりました。",
+      statusLabel: "ペアリング完了 · ゲーム内確認待ち",
+      tone: "done",
+      points: [
+        {
+          title: "オレンジの点灯は充電中で、電源ではない",
+          body: "USBに挿してオレンジが点いていても、トラッカーの電源が切れているとWindowsのPnPデバイスとして列挙されず、有線フラッシュの一覧に出てきません。ケーブルを抜き、電源ボタンを押して青(電源ON)にしてから挿し直すとフラッシュ対象になります。"
+        },
+        {
+          title: "4モジュールに1台ずつ → 1モジュールに4台",
+          body: "最初は4台を別々の無線モジュール1〜4に1台ずつ付けました。4台とも「接続済み・キー正常」なのに、全体の無線損失(再送)率は17.3%、個別では10.5〜17.5%でした。ペアリングを解除し、無線モジュール1のスロット0〜3に4台をまとめて付け直すと、全体1.7%(50.7 kB/s)、スロット別0.7〜2.9%まで下がりました。"
+        },
+        {
+          title: "まだ確認中のこと",
+          body: "残りの空きラジオモジュール6個を無効化した前後の比較と、Space CalibratorからOpenVR-SpaceSyncへ切り替えるかは別の確認段階です。実際のプレイ中の損失率もまだ未計測です。"
+        }
+      ],
+      specs: [
+        { label: "トラッカー", value: "VIVE Tracker 3.0 × 4" },
+        { label: "有線フラッシュ", value: "Doorman · 4台完了" },
+        { label: "モジュール分散 (1台ずつ)", value: "17.3% · 個別10.5〜17.5%" },
+        { label: "モジュール1集約 (スロット0〜3)", value: "1.7% · スロット別0.7〜2.9%" },
+        { label: "帯域", value: "50.7 kB/s" },
+        { label: "接続状態", value: "4 / 4 · キー正常" },
+        { label: "ゲーム内損失率", value: "未計測 · 待ち" }
       ]
     }
   ],
